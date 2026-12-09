@@ -302,6 +302,678 @@ a{text-underline-offset:3px}
 #v-nxcalc .nxs>b{font-family:var(--num);font-weight:400;font-size:88px;line-height:1}
 #v-nxcalc .nxs>b.nv-ok{color:var(--lime)}#v-nxcalc .nxs>b.nv-mid{color:var(--copper)}#v-nxcalc .nxs>b.nv-bad{color:var(--mist)}
 @media (max-width:560px){#v-nxcalc table.nxt thead{display:none}#v-nxcalc table.nxt tr{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:8px 0;border-bottom:1px solid rgba(216,208,194,.18)}#v-nxcalc table.nxt td{border:0;padding:2px 0}#v-nxcalc table.nxt td:nth-child(2){grid-column:1/-1;grid-row:2}#v-nxcalc table.nxt td:nth-child(3){grid-row:1;grid-column:2}#v-nxcalc table.nxt td:nth-child(4){grid-column:1/-1;font-size:12px;color:var(--mist)}}
+
+
+.leaflet-pane,
+.leaflet-tile,
+.leaflet-marker-icon,
+.leaflet-marker-shadow,
+.leaflet-tile-container,
+.leaflet-pane > svg,
+.leaflet-pane > canvas,
+.leaflet-zoom-box,
+.leaflet-image-layer,
+.leaflet-layer {
+	position: absolute;
+	left: 0;
+	top: 0;
+	}
+.leaflet-container {
+	overflow: hidden;
+	}
+.leaflet-tile,
+.leaflet-marker-icon,
+.leaflet-marker-shadow {
+	-webkit-user-select: none;
+	   -moz-user-select: none;
+	        user-select: none;
+	  -webkit-user-drag: none;
+	}
+
+.leaflet-tile::selection {
+	background: transparent;
+}
+
+.leaflet-safari .leaflet-tile {
+	image-rendering: -webkit-optimize-contrast;
+	}
+
+.leaflet-safari .leaflet-tile-container {
+	width: 1600px;
+	height: 1600px;
+	-webkit-transform-origin: 0 0;
+	}
+.leaflet-marker-icon,
+.leaflet-marker-shadow {
+	display: block;
+	}
+
+
+.leaflet-container .leaflet-overlay-pane svg {
+	max-width: none !important;
+	max-height: none !important;
+	}
+.leaflet-container .leaflet-marker-pane img,
+.leaflet-container .leaflet-shadow-pane img,
+.leaflet-container .leaflet-tile-pane img,
+.leaflet-container img.leaflet-image-layer,
+.leaflet-container .leaflet-tile {
+	max-width: none !important;
+	max-height: none !important;
+	width: auto;
+	padding: 0;
+	}
+
+.leaflet-container img.leaflet-tile {
+	
+	mix-blend-mode: plus-lighter;
+}
+
+.leaflet-container.leaflet-touch-zoom {
+	-ms-touch-action: pan-x pan-y;
+	touch-action: pan-x pan-y;
+	}
+.leaflet-container.leaflet-touch-drag {
+	-ms-touch-action: pinch-zoom;
+	
+	touch-action: none;
+	touch-action: pinch-zoom;
+}
+.leaflet-container.leaflet-touch-drag.leaflet-touch-zoom {
+	-ms-touch-action: none;
+	touch-action: none;
+}
+.leaflet-container {
+	-webkit-tap-highlight-color: transparent;
+}
+.leaflet-container a {
+	-webkit-tap-highlight-color: rgba(51, 181, 229, 0.4);
+}
+.leaflet-tile {
+	filter: inherit;
+	visibility: hidden;
+	}
+.leaflet-tile-loaded {
+	visibility: inherit;
+	}
+.leaflet-zoom-box {
+	width: 0;
+	height: 0;
+	-moz-box-sizing: border-box;
+	     box-sizing: border-box;
+	z-index: 800;
+	}
+
+.leaflet-overlay-pane svg {
+	-moz-user-select: none;
+	}
+
+.leaflet-pane         { z-index: 400; }
+
+.leaflet-tile-pane    { z-index: 200; }
+.leaflet-overlay-pane { z-index: 400; }
+.leaflet-shadow-pane  { z-index: 500; }
+.leaflet-marker-pane  { z-index: 600; }
+.leaflet-tooltip-pane   { z-index: 650; }
+.leaflet-popup-pane   { z-index: 700; }
+
+.leaflet-map-pane canvas { z-index: 100; }
+.leaflet-map-pane svg    { z-index: 200; }
+
+.leaflet-vml-shape {
+	width: 1px;
+	height: 1px;
+	}
+.lvml {
+	behavior: url(#default#VML);
+	display: inline-block;
+	position: absolute;
+	}
+
+
+
+
+.leaflet-control {
+	position: relative;
+	z-index: 800;
+	pointer-events: visiblePainted; 
+	pointer-events: auto;
+	}
+.leaflet-top,
+.leaflet-bottom {
+	position: absolute;
+	z-index: 1000;
+	pointer-events: none;
+	}
+.leaflet-top {
+	top: 0;
+	}
+.leaflet-right {
+	right: 0;
+	}
+.leaflet-bottom {
+	bottom: 0;
+	}
+.leaflet-left {
+	left: 0;
+	}
+.leaflet-control {
+	float: left;
+	clear: both;
+	}
+.leaflet-right .leaflet-control {
+	float: right;
+	}
+.leaflet-top .leaflet-control {
+	margin-top: 10px;
+	}
+.leaflet-bottom .leaflet-control {
+	margin-bottom: 10px;
+	}
+.leaflet-left .leaflet-control {
+	margin-left: 10px;
+	}
+.leaflet-right .leaflet-control {
+	margin-right: 10px;
+	}
+
+
+
+
+.leaflet-fade-anim .leaflet-popup {
+	opacity: 0;
+	-webkit-transition: opacity 0.2s linear;
+	   -moz-transition: opacity 0.2s linear;
+	        transition: opacity 0.2s linear;
+	}
+.leaflet-fade-anim .leaflet-map-pane .leaflet-popup {
+	opacity: 1;
+	}
+.leaflet-zoom-animated {
+	-webkit-transform-origin: 0 0;
+	    -ms-transform-origin: 0 0;
+	        transform-origin: 0 0;
+	}
+svg.leaflet-zoom-animated {
+	will-change: transform;
+}
+
+.leaflet-zoom-anim .leaflet-zoom-animated {
+	-webkit-transition: -webkit-transform 0.25s cubic-bezier(0,0,0.25,1);
+	   -moz-transition:    -moz-transform 0.25s cubic-bezier(0,0,0.25,1);
+	        transition:         transform 0.25s cubic-bezier(0,0,0.25,1);
+	}
+.leaflet-zoom-anim .leaflet-tile,
+.leaflet-pan-anim .leaflet-tile {
+	-webkit-transition: none;
+	   -moz-transition: none;
+	        transition: none;
+	}
+
+.leaflet-zoom-anim .leaflet-zoom-hide {
+	visibility: hidden;
+	}
+
+
+
+
+.leaflet-interactive {
+	cursor: pointer;
+	}
+.leaflet-grab {
+	cursor: -webkit-grab;
+	cursor:    -moz-grab;
+	cursor:         grab;
+	}
+.leaflet-crosshair,
+.leaflet-crosshair .leaflet-interactive {
+	cursor: crosshair;
+	}
+.leaflet-popup-pane,
+.leaflet-control {
+	cursor: auto;
+	}
+.leaflet-dragging .leaflet-grab,
+.leaflet-dragging .leaflet-grab .leaflet-interactive,
+.leaflet-dragging .leaflet-marker-draggable {
+	cursor: move;
+	cursor: -webkit-grabbing;
+	cursor:    -moz-grabbing;
+	cursor:         grabbing;
+	}
+
+
+.leaflet-marker-icon,
+.leaflet-marker-shadow,
+.leaflet-image-layer,
+.leaflet-pane > svg path,
+.leaflet-tile-container {
+	pointer-events: none;
+	}
+
+.leaflet-marker-icon.leaflet-interactive,
+.leaflet-image-layer.leaflet-interactive,
+.leaflet-pane > svg path.leaflet-interactive,
+svg.leaflet-image-layer.leaflet-interactive path {
+	pointer-events: visiblePainted; 
+	pointer-events: auto;
+	}
+
+
+
+.leaflet-container {
+	background: #ddd;
+	outline-offset: 1px;
+	}
+.leaflet-container a {
+	color: #0078A8;
+	}
+.leaflet-zoom-box {
+	border: 2px dotted #38f;
+	background: rgba(255,255,255,0.5);
+	}
+
+
+
+.leaflet-container {
+	font-family: "Helvetica Neue", Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	font-size: 0.75rem;
+	line-height: 1.5;
+	}
+
+
+
+
+.leaflet-bar {
+	box-shadow: 0 1px 5px rgba(0,0,0,0.65);
+	border-radius: 4px;
+	}
+.leaflet-bar a {
+	background-color: #fff;
+	border-bottom: 1px solid #ccc;
+	width: 26px;
+	height: 26px;
+	line-height: 26px;
+	display: block;
+	text-align: center;
+	text-decoration: none;
+	color: black;
+	}
+.leaflet-bar a,
+.leaflet-control-layers-toggle {
+	background-position: 50% 50%;
+	background-repeat: no-repeat;
+	display: block;
+	}
+.leaflet-bar a:hover,
+.leaflet-bar a:focus {
+	background-color: #f4f4f4;
+	}
+.leaflet-bar a:first-child {
+	border-top-left-radius: 4px;
+	border-top-right-radius: 4px;
+	}
+.leaflet-bar a:last-child {
+	border-bottom-left-radius: 4px;
+	border-bottom-right-radius: 4px;
+	border-bottom: none;
+	}
+.leaflet-bar a.leaflet-disabled {
+	cursor: default;
+	background-color: #f4f4f4;
+	color: #bbb;
+	}
+
+.leaflet-touch .leaflet-bar a {
+	width: 30px;
+	height: 30px;
+	line-height: 30px;
+	}
+.leaflet-touch .leaflet-bar a:first-child {
+	border-top-left-radius: 2px;
+	border-top-right-radius: 2px;
+	}
+.leaflet-touch .leaflet-bar a:last-child {
+	border-bottom-left-radius: 2px;
+	border-bottom-right-radius: 2px;
+	}
+
+
+
+.leaflet-control-zoom-in,
+.leaflet-control-zoom-out {
+	font: bold 18px 'Lucida Console', Monaco, monospace;
+	text-indent: 1px;
+	}
+
+.leaflet-touch .leaflet-control-zoom-in, .leaflet-touch .leaflet-control-zoom-out  {
+	font-size: 22px;
+	}
+
+
+
+
+.leaflet-control-layers {
+	box-shadow: 0 1px 5px rgba(0,0,0,0.4);
+	background: #fff;
+	border-radius: 5px;
+	}
+.leaflet-control-layers-toggle {
+	background-image: url(images/layers.png);
+	width: 36px;
+	height: 36px;
+	}
+.leaflet-retina .leaflet-control-layers-toggle {
+	background-image: url(images/layers-2x.png);
+	background-size: 26px 26px;
+	}
+.leaflet-touch .leaflet-control-layers-toggle {
+	width: 44px;
+	height: 44px;
+	}
+.leaflet-control-layers .leaflet-control-layers-list,
+.leaflet-control-layers-expanded .leaflet-control-layers-toggle {
+	display: none;
+	}
+.leaflet-control-layers-expanded .leaflet-control-layers-list {
+	display: block;
+	position: relative;
+	}
+.leaflet-control-layers-expanded {
+	padding: 6px 10px 6px 6px;
+	color: #333;
+	background: #fff;
+	}
+.leaflet-control-layers-scrollbar {
+	overflow-y: scroll;
+	overflow-x: hidden;
+	padding-right: 5px;
+	}
+.leaflet-control-layers-selector {
+	margin-top: 2px;
+	position: relative;
+	top: 1px;
+	}
+.leaflet-control-layers label {
+	display: block;
+	font-size: 13px;
+	font-size: 1.08333em;
+	}
+.leaflet-control-layers-separator {
+	height: 0;
+	border-top: 1px solid #ddd;
+	margin: 5px -10px 5px -6px;
+	}
+
+
+.leaflet-default-icon-path { 
+	background-image: url(images/marker-icon.png);
+	}
+
+
+
+
+.leaflet-container .leaflet-control-attribution {
+	background: #fff;
+	background: rgba(255, 255, 255, 0.8);
+	margin: 0;
+	}
+.leaflet-control-attribution,
+.leaflet-control-scale-line {
+	padding: 0 5px;
+	color: #333;
+	line-height: 1.4;
+	}
+.leaflet-control-attribution a {
+	text-decoration: none;
+	}
+.leaflet-control-attribution a:hover,
+.leaflet-control-attribution a:focus {
+	text-decoration: underline;
+	}
+.leaflet-attribution-flag {
+	display: inline !important;
+	vertical-align: baseline !important;
+	width: 1em;
+	height: 0.6669em;
+	}
+.leaflet-left .leaflet-control-scale {
+	margin-left: 5px;
+	}
+.leaflet-bottom .leaflet-control-scale {
+	margin-bottom: 5px;
+	}
+.leaflet-control-scale-line {
+	border: 2px solid #777;
+	border-top: none;
+	line-height: 1.1;
+	padding: 2px 5px 1px;
+	white-space: nowrap;
+	-moz-box-sizing: border-box;
+	     box-sizing: border-box;
+	background: rgba(255, 255, 255, 0.8);
+	text-shadow: 1px 1px #fff;
+	}
+.leaflet-control-scale-line:not(:first-child) {
+	border-top: 2px solid #777;
+	border-bottom: none;
+	margin-top: -2px;
+	}
+.leaflet-control-scale-line:not(:first-child):not(:last-child) {
+	border-bottom: 2px solid #777;
+	}
+
+.leaflet-touch .leaflet-control-attribution,
+.leaflet-touch .leaflet-control-layers,
+.leaflet-touch .leaflet-bar {
+	box-shadow: none;
+	}
+.leaflet-touch .leaflet-control-layers,
+.leaflet-touch .leaflet-bar {
+	border: 2px solid rgba(0,0,0,0.2);
+	background-clip: padding-box;
+	}
+
+
+
+
+.leaflet-popup {
+	position: absolute;
+	text-align: center;
+	margin-bottom: 20px;
+	}
+.leaflet-popup-content-wrapper {
+	padding: 1px;
+	text-align: left;
+	border-radius: 12px;
+	}
+.leaflet-popup-content {
+	margin: 13px 24px 13px 20px;
+	line-height: 1.3;
+	font-size: 13px;
+	font-size: 1.08333em;
+	min-height: 1px;
+	}
+.leaflet-popup-content p {
+	margin: 17px 0;
+	margin: 1.3em 0;
+	}
+.leaflet-popup-tip-container {
+	width: 40px;
+	height: 20px;
+	position: absolute;
+	left: 50%;
+	margin-top: -1px;
+	margin-left: -20px;
+	overflow: hidden;
+	pointer-events: none;
+	}
+.leaflet-popup-tip {
+	width: 17px;
+	height: 17px;
+	padding: 1px;
+
+	margin: -10px auto 0;
+	pointer-events: auto;
+
+	-webkit-transform: rotate(45deg);
+	   -moz-transform: rotate(45deg);
+	    -ms-transform: rotate(45deg);
+	        transform: rotate(45deg);
+	}
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+	background: white;
+	color: #333;
+	box-shadow: 0 3px 14px rgba(0,0,0,0.4);
+	}
+.leaflet-container a.leaflet-popup-close-button {
+	position: absolute;
+	top: 0;
+	right: 0;
+	border: none;
+	text-align: center;
+	width: 24px;
+	height: 24px;
+	font: 16px/24px Tahoma, Verdana, sans-serif;
+	color: #757575;
+	text-decoration: none;
+	background: transparent;
+	}
+.leaflet-container a.leaflet-popup-close-button:hover,
+.leaflet-container a.leaflet-popup-close-button:focus {
+	color: #585858;
+	}
+.leaflet-popup-scrolled {
+	overflow: auto;
+	}
+
+.leaflet-oldie .leaflet-popup-content-wrapper {
+	-ms-zoom: 1;
+	}
+.leaflet-oldie .leaflet-popup-tip {
+	width: 24px;
+	margin: 0 auto;
+
+	-ms-filter: "progid:DXImageTransform.Microsoft.Matrix(M11=0.70710678, M12=0.70710678, M21=-0.70710678, M22=0.70710678)";
+	filter: progid:DXImageTransform.Microsoft.Matrix(M11=0.70710678, M12=0.70710678, M21=-0.70710678, M22=0.70710678);
+	}
+
+.leaflet-oldie .leaflet-control-zoom,
+.leaflet-oldie .leaflet-control-layers,
+.leaflet-oldie .leaflet-popup-content-wrapper,
+.leaflet-oldie .leaflet-popup-tip {
+	border: 1px solid #999;
+	}
+
+
+
+
+.leaflet-div-icon {
+	background: #fff;
+	border: 1px solid #666;
+	}
+
+
+
+
+.leaflet-tooltip {
+	position: absolute;
+	padding: 6px;
+	background-color: #fff;
+	border: 1px solid #fff;
+	border-radius: 3px;
+	color: #222;
+	white-space: nowrap;
+	-webkit-user-select: none;
+	-moz-user-select: none;
+	-ms-user-select: none;
+	user-select: none;
+	pointer-events: none;
+	box-shadow: 0 1px 3px rgba(0,0,0,0.4);
+	}
+.leaflet-tooltip.leaflet-interactive {
+	cursor: pointer;
+	pointer-events: auto;
+	}
+.leaflet-tooltip-top:before,
+.leaflet-tooltip-bottom:before,
+.leaflet-tooltip-left:before,
+.leaflet-tooltip-right:before {
+	position: absolute;
+	pointer-events: none;
+	border: 6px solid transparent;
+	background: transparent;
+	content: "";
+	}
+
+
+
+.leaflet-tooltip-bottom {
+	margin-top: 6px;
+}
+.leaflet-tooltip-top {
+	margin-top: -6px;
+}
+.leaflet-tooltip-bottom:before,
+.leaflet-tooltip-top:before {
+	left: 50%;
+	margin-left: -6px;
+	}
+.leaflet-tooltip-top:before {
+	bottom: 0;
+	margin-bottom: -12px;
+	border-top-color: #fff;
+	}
+.leaflet-tooltip-bottom:before {
+	top: 0;
+	margin-top: -12px;
+	margin-left: -6px;
+	border-bottom-color: #fff;
+	}
+.leaflet-tooltip-left {
+	margin-left: -6px;
+}
+.leaflet-tooltip-right {
+	margin-left: 6px;
+}
+.leaflet-tooltip-left:before,
+.leaflet-tooltip-right:before {
+	top: 50%;
+	margin-top: -6px;
+	}
+.leaflet-tooltip-left:before {
+	right: 0;
+	margin-right: -12px;
+	border-left-color: #fff;
+	}
+.leaflet-tooltip-right:before {
+	left: 0;
+	margin-left: -12px;
+	border-right-color: #fff;
+	}
+
+
+
+@media print {
+	
+	.leaflet-control {
+		-webkit-print-color-adjust: exact;
+		print-color-adjust: exact;
+		}
+	}
+
+.zl{display:grid;grid-template-columns:minmax(250px,330px) 1fr;gap:10px;height:min(74vh,760px)}
+.zl-list{overflow:auto;border:1px solid var(--line);border-radius:10px;background:var(--g2)}
+.zl-it{display:flex;gap:9px;align-items:flex-start;padding:9px 10px;border-bottom:1px solid var(--line);cursor:pointer}
+.zl-it>i{flex:0 0 12px;height:12px;border-radius:3px;margin-top:5px}
+.zl-it:hover,.zl-it.on{background:var(--g3)}.zl-it.on{box-shadow:inset -3px 0 0 var(--copper)}
+.zl-slot{border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#e8e4dc;min-height:300px}
+#zlmap{direction:ltr}#zlmap .leaflet-popup-content,#zlmap .leaflet-tooltip{direction:rtl;text-align:right;font-family:Mik,Arial,sans-serif;color:#1E2724}
+.zl-pop{font-size:13px;line-height:1.5}.zl-pop a{color:#A9643A;font-weight:700}
+.zl-chip{display:inline-block;color:#fff;border-radius:6px;padding:1px 8px;font-weight:700}
+@media (max-width:760px){.zl{grid-template-columns:1fr;height:auto}.zl-slot{order:-1;height:56vh}.zl-list{max-height:46vh}}
 </style>
 
 <div id="app" dir="rtl" lang="he">
@@ -1119,7 +1791,7 @@ function openMatch(id,keep){const m=matchesAll.find(z=>z.id===id),el=$("v-match"
 /* ---------- views ---------- */
 const VGROUP={me:"me",home:"me",deals:"room",deal:"room",match:"room",investors:"room",build:"room",quick:"room",coop:"room",hot:"room",news:"news",zones:"ur",renewal:"ur",nxcalc:"ur",urauth:"ur",mortgage:"mort"};
 const VIEWS=["home","deals","deal","match","news","quick","coop","hot","nxcalc","build","investors","zones","renewal","urauth","mortgage","me"];
-let zones=[],zFilt={city:"",st:"",q:""},zEdit=null,zOpen=null,zView="list",zVB=null,zSel=null,zPick=null;
+let zones=[],zFilt={city:"",st:"",q:""},zEdit=null,zOpen=null,zView="live",zVB=null,zSel=null,zPick=null;
 const bcSent=new Set(),bcSel=new Set();let viewOnly=false,navStack=[],navCur=null,navBack=false;
 function goBack(){const p=navStack.pop();if(!p){navUpd();return}navBack=true;if(p.v==="deal"&&p.deal&&(deals.some(d=>d.id===p.deal)||watchDeals.some(d=>d.id===p.deal)))openDeal(p.deal);else show(p.v==="deal"?"deals":p.v);window.scrollTo(0,0)}
 function navUpd(){const b=$("nav-back");if(b)b.hidden=!navStack.length||!!shop}
@@ -1342,7 +2014,7 @@ const hotZoneC=new Map();
 function hotZone(x){if(!x)return null;if(x.compoundId){const z=zones.find(q=>q.id===x.compoundId);if(z)return z;if(x.hot)return {id:x.compoundId,name:x.compoundName||"מתחם התחדשות"}}
   if(x.hot&&x.compoundName)return {id:"",name:x.compoundName};
   const k=(x.address||"")+"|"+(x.city||"")+"|"+zones.length;if(hotZoneC.has(k))return hotZoneC.get(k);
-  const m=(x.address&&x.city)?zMatch(x.address,x.city,""):[];const z=m.length===1?m[0]:null;hotZoneC.set(k,z);return z}
+  const f=(x.address&&x.city)?zFind(x.address,x.city):null;const z=f?f.z:null;hotZoneC.set(k,z);return z}
 let hotF={st:"",city:""};
 function renderHot(){const box=$("hot-body");if(!box)return;
   const all=[...deals,...watchDeals].filter((x,j,a)=>a.findIndex(y=>y.id===x.id)===j&&!CLOSEDF.includes(flowOf(x))&&hotZone(x));
@@ -1364,7 +2036,7 @@ const NXC_COM=[[1,"מקומית + מחוזית, הוועדה המקומית תו
 const NXC_ADD=["פוטנציאל חלוקה","חצר","זכויות בנייה","הצמדות (חניה, מחסן)"];
 const NXC_COND=[[8,"מחולקת"],[4,"משופצת"],[0,"סבירה"],[-4,"לשיפוץ קל"],[-10,"לשיפוץ מלא"]];
 const NXC_W0={mkt:18,tm:22,rent:10,stage:14,dev:14,com:10,add:3};
-let nxc={deal:"",zone:"",ask:"",mkt:"",tm:"",rent:"",stage:.45,dev:.6,com:.2,adds:[],cond:0,w:{...NXC_W0},addr:"",city:"",mktAuto:false};
+let nxc={zAuto:false,zHow:"",deal:"",zone:"",ask:"",mkt:"",tm:"",rent:"",stage:.45,dev:.6,com:.2,adds:[],cond:0,w:{...NXC_W0},addr:"",city:"",mktAuto:false};
 function nxcScore(c){const cl=x=>Math.max(0,Math.min(1,x)),W=c.w,ask=+c.ask||1,mkt=+c.mkt||0,tm=+c.tm||0,rent=+c.rent||0;
   const d=(mkt-ask)/(mkt||1),u=tm/ask,y=rent*12/ask;
   const p={mkt:mkt?cl((d+.05)/.15)*W.mkt:0,tm:tm?cl((u-1.1)/.7)*W.tm:0,rent:rent?cl((y-.02)/.02)*W.rent:0,stage:+c.stage*W.stage,dev:+c.dev*W.dev,com:+c.com*W.com,add:c.adds.length*W.add,cond:+c.cond};
@@ -1373,7 +2045,7 @@ function nxcScore(c){const cl=x=>Math.max(0,Math.min(1,x)),W=c.w,ask=+c.ask||1,m
 function nxcFromDeal(x){const q=compsCalc(x),z=hotZone(x);nxc.deal=x.id;nxc.ask=+x.price||"";nxc.rent=+x.rent||"";nxc.addr=x.address||"";nxc.city=x.city||"";
   if(q.total){nxc.mkt=Math.round(q.rng&&!q.manual?(q.lo+q.hi)/2+q.add:q.total);nxc.mktAuto=true}else{nxc.mkt=+x.asisValue||"";nxc.mktAuto=false}
   if(+x.newValue)nxc.tm=+x.newValue;nxc.cond=x.cond==="renovated"?4:x.cond==="fix"?-10:x.split?8:0;
-  if(z&&z.id)nxcFromZone(z)}
+  nxc.zAuto=false;nxc.zMan=false;nxc.zHow="";if(z&&z.id){nxcFromZone(z);if(!x.compoundId){nxc.zAuto=true;nxc.zHow="לפי כתובת העסקה"}}}
 function nxcFromZone(z){nxc.zone=z.id;if(NXC_ZST[z.stage]!=null)nxc.stage=NXC_ZST[z.stage];nxc.dev=String(z.developer||"").trim()?.6:0;if(!nxc.city)nxc.city=z.city||""}
 function renderNxc(){const box=$("nxc-body");if(!box)return;const c=nxc,r=nxcScore(c),opt=(arr,v)=>arr.map(([k,n])=>`<option value="${k}"${+k===+v?" selected":""}>${esc(n)}</option>`).join("");
   const z=zones.find(q=>q.id===c.zone),x=c.deal&&([...deals,...watchDeals].find(d=>d.id===c.deal));
@@ -1389,7 +2061,8 @@ function renderNxc(){const box=$("nxc-body");if(!box)return;const c=nxc,r=nxcSco
    <label class="f">מתחם<select id="nx-zone"><option value="">ללא מתחם (עסקה מחוץ למסלול)</option>${Object.keys(byCity).sort().map(ct=>`<optgroup label="${esc(ct)}">${byCity[ct].sort((a,b)=>String(a.name).localeCompare(String(b.name))).map(q=>`<option value="${esc(q.id)}"${q.id===c.zone?" selected":""}>${esc(q.name)} · ${esc(zStName(q.stage))}</option>`).join("")}</optgroup>`).join("")}</select></label>
   </div>
   ${z?`<div class="row" style="gap:6px;margin-top:8px"><span class="tag gold">${esc(z.name)}</span><span class="tag">${esc(zStName(z.stage)||"שלב לא ידוע")}</span>${z.planNo?`<span class="tag">תוכנית ${esc(z.planNo)}</span>`:""}<span class="tag">${z.developer?"יזם: "+esc(z.developer):"אין יזם רשום"}</span>${z.existing&&z.newUnits?`<span class="tag">${fmt(z.existing)} → ${fmt(z.newUnits)} דירות · מכפיל ${(z.newUnits/z.existing).toFixed(1)}</span>`:+z.mult?`<span class="tag">מכפיל ${esc(z.mult)}</span>`:""}</div>`:""}
-  ${!x?`<div class="grid2" style="margin-top:8px"><label class="f">כתובת (לעסקה חדשה)<input id="nx-addr" value="${esc(c.addr)}" placeholder="רחוב ומספר"></label><label class="f">עיר<input id="nx-city" value="${esc(c.city)}" list="qcities"></label></div>`:""}
+  ${z&&c.zAuto?`<div class="hint" style="margin:6px 0 0">🎯 המתחם זוהה אוטומטית: ${esc(c.zHow||"")}. לא נכון? בוחרים מתחם אחר או "ללא מתחם" ברשימה.</div>`:!z&&!x&&c.addr&&c.city?`<div class="hint" style="margin:6px 0 0">הכתובת לא נמצאה באף מתחם. אפשר לבחור מתחם ידנית.</div>`:""}
+  ${!x?`<div class="grid2" style="margin-top:8px"><label class="f">כתובת ועיר: המחשבון מזהה לבד את המתחם<input id="nx-addr" value="${esc(c.addr)}" placeholder="רחוב ומספר"></label><label class="f">עיר<input id="nx-city" value="${esc(c.city)}" list="qcities"></label></div>`:""}
   <div class="row" style="gap:6px;margin-top:8px">${x?(canEdit(x)&&!x.compsReq?`<button class="btn ghost" type="button" id="nx-comps">משיכת עסקאות מרשות המיסים לעסקה הזו</button>`:"")+`<button class="btn ghost" type="button" data-deal="${esc(x.id)}">פתיחת העסקה</button>`:(db&&canDeals()?`<button class="btn ghost" type="button" id="nx-save">שמירה כעסקה במעקב ומשיכת נתונים מרשות המיסים</button>`:"")}<span class="hint" id="nx-msg" style="margin:0"></span></div></div>
   <div class="nxc"><div class="scroll"><table class="nxt"><thead><tr><th>רכיב</th><th>הזנה</th><th class="n">ניקוד</th><th>מקסימום</th></tr></thead><tbody>
    ${row("","מחיר מבוקש","מהמודעה",num("nx-ask",c.ask,"₪"))}
@@ -1409,13 +2082,13 @@ function renderNxc(){const box=$("nxc-body");if(!box)return;const c=nxc,r=nxcSco
   <p class="hint">ניקוד מחיר שוק: מלא בהנחה של 10% ומעלה, אפס במחיר גבוה ב־5% מהשוק. תמורה: מלא ביחס 1.8 ומעלה, אפס ב־1.1. שכירות: מלא בתשואה של 4%, אפס ב־2%. המשקלות בעמודת המקסימום ניתנים לעריכה.</p>`;
   const g=id=>$(id),rer=()=>{const a=document.activeElement&&document.activeElement.id;renderNxc();if(a&&$(a)){const e=$(a);e.focus();try{const L=e.value.length;e.setSelectionRange&&e.type!=="number"&&e.setSelectionRange(L,L)}catch(_){}}};
   g("nx-deal").onchange=e=>{const d=[...deals,...watchDeals].find(y=>y.id===e.target.value);if(d)nxcFromDeal(d);else{nxc.deal="";nxc.mktAuto=false}renderNxc()};
-  g("nx-zone").onchange=e=>{const q=zones.find(y=>y.id===e.target.value);if(q)nxcFromZone(q);else nxc.zone="";renderNxc()};
+  g("nx-zone").onchange=e=>{const q=zones.find(y=>y.id===e.target.value);nxc.zAuto=false;nxc.zMan=true;nxc.zHow="";if(q)nxcFromZone(q);else nxc.zone="";renderNxc()};
   for(const [id,k] of [["nx-ask","ask"],["nx-mkt","mkt"],["nx-tm","tm"],["nx-rent","rent"]])g(id).onchange=e=>{nxc[k]=e.target.value;if(k==="mkt")nxc.mktAuto=false;rer()};
   for(const [id,k] of [["nx-stage","stage"],["nx-dev","dev"],["nx-com","com"],["nx-cond","cond"]])g(id).onchange=e=>{nxc[k]=+e.target.value;rer()};
   box.querySelectorAll("[data-nadd]").forEach(b=>b.onchange=()=>{const a=b.dataset.nadd;nxc.adds=b.checked?[...nxc.adds,a]:nxc.adds.filter(y=>y!==a);rer()});
   box.querySelectorAll("[data-nw]").forEach(b=>b.onchange=()=>{nxc.w[b.dataset.nw]=+b.value||0;rer()});
   g("nx-w0").onclick=()=>{nxc.w={...NXC_W0};renderNxc()};
-  if(g("nx-addr")){g("nx-addr").onchange=e=>{nxc.addr=e.target.value.trim();const m=nxc.city?zMatch(nxc.addr,nxc.city,""):[];if(m.length===1&&!nxc.zone){nxcFromZone(m[0]);renderNxc()}};g("nx-city").onchange=e=>{nxc.city=e.target.value.trim();const m=nxc.addr?zMatch(nxc.addr,nxc.city,""):[];if(m.length===1&&!nxc.zone){nxcFromZone(m[0]);renderNxc()}}}
+  if(g("nx-addr")){const det=()=>{const f=nxc.addr&&nxc.city?zFind(nxc.addr,nxc.city):null;if(f&&((!nxc.zone&&!nxc.zMan)||nxc.zAuto)){nxcFromZone(f.z);nxc.zAuto=true;nxc.zHow=f.how}else if(!f&&nxc.zAuto){nxc.zone="";nxc.zAuto=false;nxc.zHow=""}rer()};g("nx-addr").onchange=e=>{const v=e.target.value.trim();if(v!==nxc.addr)nxc.zMan=false;nxc.addr=v;det()};g("nx-city").onchange=e=>{const v=e.target.value.trim();if(v!==nxc.city)nxc.zMan=false;nxc.city=v;det()}}
   if(g("nx-comps"))g("nx-comps").onclick=async()=>{try{await db.collection("deals").doc(x.id).update({compsReq:{at:Date.now(),by:(profiles[me]&&profiles[me].name)||""}});toast("הבקשה נשלחה. שווי השוק יתעדכן כאן אוטומטית")}catch(e){toast("הבקשה נכשלה")}};
   if(g("nx-save"))g("nx-save").onclick=async()=>{const m=g("nx-msg");if(!nxc.addr||!nxc.city||!(+nxc.ask)){m.textContent="צריך כתובת, עיר ומחיר מבוקש";return}
     try{const pr=profiles[me]||{},now=Date.now(),ref=db.collection("deals").doc(),zz=zones.find(y=>y.id===nxc.zone);
@@ -1740,7 +2413,7 @@ function zMatch(addr,city,extra){try{const c=zNorm(city);if(!c||!zones.length)re
     let tot=0,hit=0;for(const t of n.split(" ")){if(!/[א-ת]/.test(t)||t.length<2||stop.has(t))continue;tot++;if(ws.has(t)||ws.has(strip(t))){sc+=2;hit++}}if(hit)sc+=hit/tot;
     if(sc&&num)for(const m of String(z.name).matchAll(/(\d+)\s*-\s*(\d+)/g))if(num>=+m[1]&&num<=+m[2])sc+=3;
     return {z,sc}}).filter(x=>x.sc>0).sort((a,b)=>b.sc-a.sc).slice(0,3).map(x=>x.z)}catch(e){return[]}}
-function zHint(){try{const h=$("zhint");if(!h)return;const m=zMatch($("f-address").value,$("f-city").value,$("f-subject")&&$("f-subject").value);
+function zHint(){try{const h=$("zhint");if(!h)return;const f=zFind($("f-address").value,$("f-city").value);let m=zMatch($("f-address").value,$("f-city").value,$("f-subject")&&$("f-subject").value);if(f)m=[f.z,...m.filter(q=>q.id!==f.z.id)].slice(0,3);
   h.innerHTML=m.length?`<div style="border:1px solid var(--gold);border-radius:10px;padding:8px 10px;font-size:13px"><b style="color:var(--gold2)">נמצא ברשימת המתחמים:</b>${m.map(z=>`<div style="margin-top:4px">${esc(z.name)} · ${esc(z.city)} · ${esc(zStName(z.stage))}${z.newUnits?` · ${fmt(z.newUnits)} דירות מתוכננות`:""} <a href="#" data-zuse="${esc(z.id)}" style="color:var(--gold2)">להשתמש בנתוני המתחם בניתוח</a></div>`).join("")}</div>`:""}catch(e){}}
 function zApply(z){const set=(k,v)=>{const el=$("f-"+k);if(el&&v!==undefined&&v!==null&&v!==""){el.value=v}};
   set("kind","ur");set("city",z.city);set("existing",z.existing||0);set("newUnits",z.newUnits||0);set("signed",z.signed||0);
@@ -2173,7 +2846,7 @@ document.addEventListener("click",async e=>{const t=e.target;if(!t.closest||!t.c
   const sv=t.closest("#zmap");if(sv&&zPick){const pt=sv.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const q=pt.matrixTransform(sv.getScreenCTM().inverse());const [la,lo]=zLL(q.x,q.y);const id=zPick;zPick=null;
     try{await db.collection("compounds").doc(id).update({lat:+la.toFixed(5),lng:+lo.toFixed(5),locSet:true,updatedAt:Date.now()});toast("המיקום עודכן")}catch(err){toast("העדכון נכשל")}return}
   const g=t.closest("[data-zpt]");if(g){zSel=g.dataset.zpt;zOpen=null;renderZones();return}
-  const zs=t.closest("[data-zshow]");if(zs){e.preventDefault();const z=zones.find(x=>x.id===zs.dataset.zshow);if(!z)return;zView="map";zSel=z.id;zOpen=null;zFilt.city="";const [x,y]=zPx(...zPos(z).slice(0,2)),w=160;zVB=[x-w/2,y-w/2*ZB.H/ZB.W,w,w*ZB.H/ZB.W];show("zones");renderZones();setTimeout(()=>{const m=$("zcard")||$("zmap");if(m)m.scrollIntoView({block:"start",behavior:"smooth"})},60);return}});
+  const zs=t.closest("[data-zshow]");if(zs){e.preventDefault();const z=zones.find(x=>x.id===zs.dataset.zshow);if(!z)return;zView="map";zSel=z.id;zOpen=null;zFilt.city="";const [x,y]=zPx(...zPos(z).slice(0,2)),w=160;zVB=[x-w/2,y-w/2*ZB.H/ZB.W,w,w*ZB.H/ZB.W];show("zones");renderZones();setTimeout(()=>{const m=$("zl-slot")||$("zcard")||$("zmap");if(m)m.scrollIntoView({block:"start",behavior:"smooth"})},60);return}});
 function zAddr(z){let n=String(z.name||"").replace(/\(.*?\)/g,"").replace(/^(?:מתחמים|מתחם)\s+(\d+\s*-\s*\d+\s+)?(ברחוב\s+)?/,"").replace(/^רחוב\s+/,"").split(/,| ו-| פינת |(?<=\d)\s+ו/)[0].trim();n=n.replace(/(\d+)\s*-\s*\d+/,"$1").replace(/^\d+\s+/,"");return `${n}, ${z.city}`}
 /* nadav 2026-12-06: no links out to the data source site; NEXSUS map view + the plan on mavat instead */
 const zNote=z=>String(z.notes||"").replace(/\s*נתונים: The Group Invest[^.]*\./g,"").trim();
@@ -2195,6 +2868,72 @@ function zMediaBox(z){const m=z.media||[],can=!!db;
 async function zSaveMedia(id,m){await db.collection("compounds").doc(id).update({media:m,updatedAt:Date.now()})}
 document.addEventListener("change",async e=>{const inp=e.target;if(!inp.dataset||!inp.dataset.zmup)return;const f=inp.files&&inp.files[0];if(!f)return;if(!assets){toast("העלאת קבצים לא זמינה בחשבון הזה");return}
   const z=zones.find(x=>x.id===inp.dataset.zmup);if(!z)return;toast("מעלה…");try{const r=await assets.upload(f);const t=($("zm-t")&&$("zm-t").value.trim())||f.name.slice(0,80);await zSaveMedia(z.id,[...(z.media||[]),{t,file:r.id,name:f.name.slice(0,80),by:me||"",at:Date.now()}]);toast("הקובץ נוסף")}catch(err){toast("ההעלאה נכשלה")}});
+/* v92 (nadav 2026-12-09): live map of the compounds. Plan boundaries from the planning administration (Xplan, the plan's blue line),
+   streets and house numbers inside each boundary (z.geo.s), streets that touch it (z.geo.e). Base map: OpenStreetMap. */
+const ZSC={plan:"#7B8580",sign:"#C49A3C",review:"#A9643A",approved:"#3E8E5E",permit:"#2D6FA3",build:"#1E2724"};
+let zLp=null,zLmap=null,zLlay={},zLel=null,zLfit="",zLhov=null,zLlistTop=0;
+function zLoadL(){if(window.L&&window.L.map)return Promise.resolve();if(zLp)return zLp;
+  zLp=new Promise((ok,no)=>{const s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js";s.crossOrigin="anonymous";s.onload=()=>ok();s.onerror=()=>{zLp=null;no(new Error("leaflet"))};document.head.appendChild(s)});return zLp}
+const zGeo=z=>z&&z.geo&&Array.isArray(z.geo.p)&&z.geo.p.length?z.geo:null;
+function zNums(a){a=[...new Set((a||[]).map(n=>parseInt(n,10)).filter(n=>n>0))].sort((x,y)=>x-y);if(!a.length)return"";const out=[];let s=a[0],p=a[0];
+  for(const n of a.slice(1)){if(n-p<=2){p=n;continue}out.push(s===p?String(s):s+"–"+p);s=p=n}out.push(s===p?String(s):s+"–"+p);return out.join(", ")}
+function zStreetsTxt(g){return Object.entries(g.s||{}).sort((a,b)=>a[0].localeCompare(b[0],"he")).map(([s,n])=>`${s}${(n||[]).length?" "+zNums(n):""}`).join(" · ")}
+function zLsty(z,on){const c=ZSC[z.stage]||ZSC.plan;return {color:on?"#111":z.stage==="build"?"#A9643A":c,weight:on?4:2,opacity:1,fillColor:c,fillOpacity:on?.55:.32}}
+function zLiveHTML(list){const items=list.map(z=>{const g=zGeo(z);return `<div class="zl-it${zSel===z.id?" on":""}" data-zli="${esc(z.id)}" tabindex="0" role="button"><i style="background:${ZSC[z.stage]||ZSC.plan}"></i><div style="min-width:0"><b>${esc(z.name||"")}</b><div class="hint" style="margin:0">${esc(z.city||"")}${z.hood?" · "+esc(z.hood):""}</div><div class="hint" style="margin:0">${esc(zStName(z.stage)||"")}${+z.newUnits?` · ${z.existing||"–"} → ${fmt(z.newUnits)} דירות`:""}${z.developer?" · "+esc(z.developer):""}</div>${g?"":`<span class="tag" style="margin-top:3px">עוד לא ממופה</span>`}</div></div>`}).join("");
+  const nomap=list.filter(z=>!zGeo(z)).length;
+  return `<div class="zl"><div class="zl-list" id="zl-list">${items||'<p class="hint" style="padding:10px">אין מתחמים שמתאימים לסינון</p>'}</div><div class="zl-slot" id="zl-slot"><div class="hint" style="padding:20px">טוען מפה…</div></div></div>
+  <div class="row hint" style="gap:12px;flex-wrap:wrap;margin:8px 2px 0">${ZST.map(([k,n])=>`<span><i style="display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;background:${ZSC[k]};${k==="build"?"outline:2px solid #A9643A;":""}"></i> ${n}</span>`).join("")}<span>· מעבר על מתחם ברשימה מקפיץ אותו במפה. השטח הצבוע הוא גבול התוכנית (הקו הכחול) ממנהל התכנון${nomap?` · ${nomap} מתחמים עוד לא ממופים`:""}</span></div>`}
+function zLpop(z){const g=zGeo(z)||{},m=+z.existing>0&&+z.newUnits>0?(z.newUnits/z.existing).toFixed(1):z.mult||"";const st=zStreetsTxt(g);
+  return `<div class="zl-pop"><b style="font-size:15px">${esc(z.name||"")}</b><div style="margin:2px 0 6px;color:#555">${esc(z.city||"")}${z.hood?" · "+esc(z.hood):""}</div>
+  <div><span class="zl-chip" style="background:${ZSC[z.stage]||ZSC.plan}">${esc(zStName(z.stage)||"שלב לא ידוע")}</span>${g.st?` <span style="color:#555">· בוועדה: ${esc(g.st)}</span>`:""}</div>
+  <div style="margin-top:6px">${z.planNo?`תוכנית ${esc(z.planNo)}<br>`:""}דירות: <b>${z.existing||"–"} → ${z.newUnits||"–"}</b>${m?` · מכפיל <b>${m}</b>`:""}${z.signed?` · החתמות <b>${z.signed}%</b>`:""}<br>יזם: <b>${esc(z.developer||"לא רשום")}</b></div>
+  ${st?`<div style="margin-top:6px"><b>רחובות ובתים בתוך התוכנית:</b><br>${esc(st)}</div>`:`<div style="margin-top:6px;color:#8a4a20">עוד אין רשימת רחובות למתחם הזה</div>`}
+  ${(g.e||[]).length?`<div style="margin-top:4px;color:#555">רחובות שנוגעים בגבול: ${esc(g.e.join(" · "))}</div>`:""}
+  ${zNote(z)?`<div style="margin-top:4px;color:#555">${esc(zNote(z))}</div>`:""}
+  <div style="margin-top:8px;display:flex;gap:10px;flex-wrap:wrap">${canDeals()?`<a href="#" data-zplan="${esc(z.id)}">תוכנית עסקית</a>`:""}${zCanEdit(z)?`<a href="#" data-zedit="${esc(z.id)}">עריכה</a>`:""}${zMavat(z)?`<a href="${zMavat(z)}" target="_blank" rel="noopener">התוכנית במבא״ת</a>`:""}<a href="${esc(zGmaps(z))}" target="_blank" rel="noopener">גוגל מפות</a></div></div>`}
+async function zLiveMount(list){const slot=$("zl-slot");if(!slot)return;const ls=$("zl-list");if(ls)ls.scrollTop=zLlistTop;
+  try{await zLoadL()}catch(e){slot.innerHTML='<div class="hint" style="padding:20px">המפה לא נטענה. בדקו את החיבור לאינטרנט ונסו שוב.</div>';return}
+  if(!$("zl-slot"))return;const sl=$("zl-slot");
+  if(!zLel){zLel=document.createElement("div");zLel.id="zlmap";zLel.style.cssText="width:100%;height:100%"}
+  if(zLel.parentNode!==sl){sl.innerHTML="";sl.appendChild(zLel)}
+  if(!zLmap){zLmap=window.L.map(zLel,{zoomControl:true,preferCanvas:false}).setView([32.80,35.02],12);
+    window.L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · גבולות: מנהל התכנון'}).addTo(zLmap);zLmap.attributionControl.setPrefix(false)}
+  setTimeout(()=>zLmap&&zLmap.invalidateSize(),30);
+  const ids=new Set(list.map(z=>z.id));
+  for(const id of Object.keys(zLlay))if(!ids.has(id)){zLmap.removeLayer(zLlay[id]);delete zLlay[id]}
+  for(const z of list){const g=zGeo(z);if(!g)continue;const sig=JSON.stringify([z.stage,z.name,z.updatedAt||0,g.at||0]);let ly=zLlay[z.id];
+    if(ly&&ly._sig!==sig){zLmap.removeLayer(ly);ly=null;delete zLlay[z.id]}
+    if(!ly){try{ly=window.L.polygon(g.p.map(r=>[r]),zLsty(z,zSel===z.id))}catch(e){continue}ly._sig=sig;ly._zid=z.id;
+      ly.bindTooltip(String(z.name||"").replace(/[<>&]/g,""),{sticky:true,direction:"top"});
+      ly.bindPopup(()=>zLpop(zones.find(x=>x.id===ly._zid)||z),{maxWidth:330,autoPanPadding:[30,30]});
+      ly.on("click",()=>zLfocus(ly._zid,{popup:false,fly:false,fromMap:true}));ly.addTo(zLmap);zLlay[z.id]=ly}}
+  const key=[zFilt.city,zFilt.st,zFilt.q].join("|");
+  if(zSel&&zLlay[zSel]&&zLfit!=="sel:"+zSel){zLfit="sel:"+zSel;zLfocus(zSel,{popup:true})}
+  else if(zLfit!==key&&!zSel){zLfit=key;const b=window.L.featureGroup(Object.values(zLlay));if(Object.keys(zLlay).length)zLmap.fitBounds(b.getBounds(),{padding:[30,30],maxZoom:16})}}
+function zLfocus(id,o){o=o||{};const z=zones.find(x=>x.id===id);if(!z)return;const prev=zSel;zSel=id;zLfit="sel:"+id;
+  if(prev&&zLlay[prev]){const pz=zones.find(x=>x.id===prev);if(pz)zLlay[prev].setStyle(zLsty(pz,false))}
+  document.querySelectorAll("#zl-list .zl-it.on").forEach(n=>n.classList.remove("on"));const it=document.querySelector(`#zl-list [data-zli="${CSS.escape(id)}"]`);if(it){it.classList.add("on");if(o.fromMap)it.scrollIntoView({block:"nearest",behavior:"smooth"})}
+  const ly=zLlay[id];if(!ly||!zLmap){if(o.popup||o.click)toast("למתחם הזה עוד אין גבול תוכנית על המפה");return}
+  ly.setStyle(zLsty(z,true));ly.bringToFront();if(o.fly!==false)zLmap.flyToBounds(ly.getBounds(),{padding:[50,50],maxZoom:17,duration:.6});if(o.popup)setTimeout(()=>ly.openPopup(),o.fly===false?0:650)}
+document.addEventListener("mouseover",e=>{const it=e.target.closest&&e.target.closest("#zl-list [data-zli]");if(!it||!matchMedia("(hover:hover)").matches)return;const id=it.dataset.zli;if(id===zSel)return;clearTimeout(zLhov);zLhov=setTimeout(()=>zLfocus(id,{popup:false}),140)});
+document.addEventListener("click",e=>{const it=e.target.closest&&e.target.closest("#zl-list [data-zli]");if(!it)return;zLfocus(it.dataset.zli,{popup:true,click:true});if(matchMedia("(max-width:760px)").matches){const s=$("zl-slot");if(s)s.scrollIntoView({block:"start",behavior:"smooth"})}});
+document.addEventListener("keydown",e=>{if(e.key!=="Enter")return;const it=e.target.closest&&e.target.closest("#zl-list [data-zli]");if(it){e.preventDefault();zLfocus(it.dataset.zli,{popup:true,click:true})}});
+document.addEventListener("scroll",e=>{if(e.target&&e.target.id==="zl-list")zLlistTop=e.target.scrollTop},true);
+/* address → compound: by the street list inside each plan boundary (z.geo.s), then by the compound's name */
+const ZSTOP=/^(רחוב|רח|שדרות|שד|דרך|סמטת|סמטה|כיכר|שכונת)\s+/;
+function zStreetKey(s){return zNorm(s).replace(ZSTOP,"").replace(/^ה(?=[א-ת]{3,})/,"")}
+function zParseAddr(a){const t=zNorm(a);const m=t.match(/^(.*?[א-ת][^\d]*?)\s*(\d+)/);return m?{st:m[1].trim(),n:+m[2]}:{st:t.replace(/\d+.*$/,"").trim(),n:0}}
+function zFind(addr,city){try{const c=zNorm(city);if(!c||!addr||!zones.length)return null;const {st,n}=zParseAddr(addr);const k=zStreetKey(st);if(!k||k.length<2)return null;
+  const hits=[];for(const z of zones){if(zNorm(z.city)!==c)continue;const g=zGeo(z);if(!g||!g.s)continue;
+    for(const [s,nums] of Object.entries(g.s)){const sk=zStreetKey(s);if(!sk||!(sk===k||(sk.length>3&&k.length>3&&(sk.endsWith(" "+k)||k.endsWith(" "+sk)))))continue;
+      const ns=(nums||[]).map(x=>parseInt(x,10)).filter(x=>x>0);if(!n||!ns.length){hits.push({z,sc:n?2:3,how:`רחוב ${s} נמצא בתוך גבול התוכנית`});continue}
+      if(ns.includes(n)){hits.push({z,sc:10,how:`${s} ${n} נמצא בתוך גבול התוכנית`});continue}
+      const lo=Math.min(...ns),hi=Math.max(...ns);if(n>=lo&&n<=hi)hits.push({z,sc:6,how:`${s} ${n} בטווח הבתים של התוכנית (${lo}–${hi})`})}}
+  hits.sort((a,b)=>b.sc-a.sc);if(hits.length&&(hits.length===1||hits[0].sc>hits[1].sc||hits[0].z.id===hits[1].z.id))return hits[0].sc>=6||!n?hits[0]:null;
+  if(hits.length)return null;
+  const m=zMatch(addr,city,"");return m.length===1?{z:m[0],sc:1,how:"לפי שם המתחם (אין עדיין רשימת רחובות מתאימה)"}:null}catch(e){return null}}
+
+let zLlast=[];
 function renderZones(){const box=$("zones-body");if(!box)return;const th=h=>`<th style="text-align:start;padding:6px;border-bottom:1px solid var(--line);color:var(--mute)">${h}</th>`;
   const cities=[...new Set(zones.map(z=>z.city).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"he"));
   const list=zones.filter(z=>(!zFilt.city||z.city===zFilt.city)&&(!zFilt.st||z.stage===zFilt.st)&&(!zFilt.q||[z.name,z.city,z.hood,z.planNo,z.developer].join(" ").includes(zFilt.q))).sort((a,b)=>String(a.city).localeCompare(String(b.city),"he")||(+b.newUnits||0)-(+a.newUnits||0));
@@ -2205,8 +2944,9 @@ function renderZones(){const box=$("zones-body");if(!box)return;const th=h=>`<th
   box.innerHTML=`<div class="row" style="justify-content:space-between;align-items:flex-end"><div><h1 style="margin:0">מתחמי התחדשות עירונית</h1><p class="sub" style="margin:4px 0 0">כל המתחמים שאנחנו עוקבים אחריהם: שלב, יזם, מכפיל והחתמות. מכל מתחם אפשר לפתוח תוכנית עסקית.</p></div>${db?'<div class="row" style="gap:6px"><button class="btn ghost" id="z-import" type="button">ייבוא רשימה</button><button class="btn" id="z-new" type="button">+ מתחם חדש</button></div>':""}</div>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:10px;margin:14px 0">${kp(zones.length,"מתחמים")}${kp(zones.filter(z=>["approved","permit","build"].includes(z.stage)).length,"עם תוכנית מאושרת ומעלה")}${kp((zones.reduce((a,z)=>a+(+z.newUnits||0),0)).toLocaleString("he-IL"),"דירות מתוכננות")}${kp(cities.length,"ערים")}</div>
   ${form}<div id="z-imp"></div>
-  <div class="row" style="gap:8px;margin-bottom:10px;flex-wrap:wrap"><input id="z-q" placeholder="חיפוש: שם, רחוב, יזם, מס׳ תוכנית" value="${esc(zFilt.q)}" style="max-width:20em"><select id="z-city"><option value="">כל הערים</option>${cities.map(c=>`<option${zFilt.city===c?" selected":""}>${esc(c)}</option>`).join("")}</select><select id="z-st"><option value="">כל השלבים</option>${ZST.map(x=>`<option value="${x[0]}"${zFilt.st===x[0]?" selected":""}>${x[1]}</option>`).join("")}</select><div class="row" style="gap:0;margin-inline-start:auto"><button type="button" class="btn${zView==="list"?"":" ghost"}" data-zview="list" style="border-radius:0 10px 10px 0">רשימה</button><button type="button" class="btn${zView==="map"?"":" ghost"}" data-zview="map" style="border-radius:10px 0 0 10px">מפה</button></div></div>
-  ${zView==="map"?zMapHTML(list):list.length?`<div class="scroll"><table style="width:100%;border-collapse:collapse;font-size:14px"><thead><tr>${["מתחם","עיר","שלב","יזם","קיימות → מתוכננות","מכפיל","החתמות",""].map(th).join("")}</tr></thead><tbody>${list.map(z=>`<tr style="border-bottom:1px solid var(--line)"><td style="padding:6px"><b>${esc(z.name||"")}</b>${z.hood?`<br><span class="hint">${esc(z.hood)}</span>`:""}${z.planNo?`<br><span class="hint">תוכנית ${esc(z.planNo)}</span>`:""}</td><td>${esc(z.city||"")}</td><td><span class="tag ${["approved","permit","build"].includes(z.stage)?"ok":"mid"}">${esc(sn(z.stage))}</span><br><span class="hint">${esc(tn(z.track))}</span></td><td>${esc(z.developer||"")}</td><td style="white-space:nowrap">${z.existing||"–"} → ${z.newUnits||"–"}</td><td>${mult(z)}</td><td>${z.signed?z.signed+"%":"–"}</td><td style="white-space:nowrap">${canDeals()?`<a href="#" data-zplan="${esc(z.id)}" style="color:var(--gold2)">תוכנית עסקית</a>`:""}${zCanEdit(z)?` · <a href="#" data-zedit="${esc(z.id)}" style="color:var(--gold2)">עריכה</a>`:""} · <a href="#" data-zshow="${esc(z.id)}" style="color:var(--gold2)">במפה</a>${zMavatA(z," · ")}<br><a href="${esc(zGmaps(z))}" target="_blank" rel="noopener" style="color:var(--mute)">גוגל מפות</a> · <a href="#" data-zmed="${esc(z.id)}" style="color:var(--gold2)">חומר שיווקי${(z.media||[]).length?` (${z.media.length})`:""}</a></td></tr>${zOpen===z.id?`<tr><td colspan="8" style="padding:8px 6px 14px">${zMediaBox(z)}</td></tr>`:""}`).join("")}</tbody></table></div>`:`<div class="empty"><h2 style="color:var(--cream)">${zones.length?"אין מתחמים שמתאימים לסינון":"עוד אין מתחמים"}</h2><p>מוסיפים מתחם ידנית, או מייבאים רשימה (העתק־הדבק מאקסל).</p></div>`}`}
+  <div class="row" style="gap:8px;margin-bottom:10px;flex-wrap:wrap"><input id="z-q" placeholder="חיפוש: שם, רחוב, יזם, מס׳ תוכנית" value="${esc(zFilt.q)}" style="max-width:20em"><select id="z-city"><option value="">כל הערים</option>${cities.map(c=>`<option${zFilt.city===c?" selected":""}>${esc(c)}</option>`).join("")}</select><select id="z-st"><option value="">כל השלבים</option>${ZST.map(x=>`<option value="${x[0]}"${zFilt.st===x[0]?" selected":""}>${x[1]}</option>`).join("")}</select><div class="row" style="gap:0;margin-inline-start:auto"><button type="button" class="btn${zView==="list"?"":" ghost"}" data-zview="list" style="border-radius:0 10px 10px 0">רשימה</button><button type="button" class="btn${zView!=="list"?"":" ghost"}" data-zview="live" style="border-radius:10px 0 0 10px">מפה</button></div></div>
+  ${zView!=="list"?zLiveHTML(zLlast=list):list.length?`<div class="scroll"><table style="width:100%;border-collapse:collapse;font-size:14px"><thead><tr>${["מתחם","עיר","שלב","יזם","קיימות → מתוכננות","מכפיל","החתמות",""].map(th).join("")}</tr></thead><tbody>${list.map(z=>`<tr style="border-bottom:1px solid var(--line)"><td style="padding:6px"><b>${esc(z.name||"")}</b>${z.hood?`<br><span class="hint">${esc(z.hood)}</span>`:""}${z.planNo?`<br><span class="hint">תוכנית ${esc(z.planNo)}</span>`:""}</td><td>${esc(z.city||"")}</td><td><span class="tag ${["approved","permit","build"].includes(z.stage)?"ok":"mid"}">${esc(sn(z.stage))}</span><br><span class="hint">${esc(tn(z.track))}</span></td><td>${esc(z.developer||"")}</td><td style="white-space:nowrap">${z.existing||"–"} → ${z.newUnits||"–"}</td><td>${mult(z)}</td><td>${z.signed?z.signed+"%":"–"}</td><td style="white-space:nowrap">${canDeals()?`<a href="#" data-zplan="${esc(z.id)}" style="color:var(--gold2)">תוכנית עסקית</a>`:""}${zCanEdit(z)?` · <a href="#" data-zedit="${esc(z.id)}" style="color:var(--gold2)">עריכה</a>`:""} · <a href="#" data-zshow="${esc(z.id)}" style="color:var(--gold2)">במפה</a>${zMavatA(z," · ")}<br><a href="${esc(zGmaps(z))}" target="_blank" rel="noopener" style="color:var(--mute)">גוגל מפות</a> · <a href="#" data-zmed="${esc(z.id)}" style="color:var(--gold2)">חומר שיווקי${(z.media||[]).length?` (${z.media.length})`:""}</a></td></tr>${zOpen===z.id?`<tr><td colspan="8" style="padding:8px 6px 14px">${zMediaBox(z)}</td></tr>`:""}`).join("")}</tbody></table></div>`:`<div class="empty"><h2 style="color:var(--cream)">${zones.length?"אין מתחמים שמתאימים לסינון":"עוד אין מתחמים"}</h2><p>מוסיפים מתחם ידנית, או מייבאים רשימה (העתק־הדבק מאקסל).</p></div>`}`}
+{const _rz0=renderZones;renderZones=function(){const ls=$("zl-list");if(ls)zLlistTop=ls.scrollTop;_rz0();if(zView!=="list")zLiveMount(zLlast)}}
 document.addEventListener("input",e=>{if(e.target.id==="z-q"){zFilt.q=e.target.value.trim();const pos=e.target.selectionStart;renderZones();const q=$("z-q");if(q){q.focus();try{q.setSelectionRange(pos,pos)}catch(_){}}}});
 document.addEventListener("change",e=>{if(e.target.id==="z-city"){zFilt.city=e.target.value;zFitCity(zFilt.city);renderZones()}else if(e.target.id==="z-st"){zFilt.st=e.target.value;renderZones()}});
 document.addEventListener("click",async e=>{const t=e.target;if(!t.closest||!t.closest("#zones-body"))return;
