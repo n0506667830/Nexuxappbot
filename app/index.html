@@ -290,6 +290,18 @@ a{text-underline-offset:3px}
 .card.coop .nums span.w{grid-column:1/-1}
 .card.coop .coopbig small{font-size:12px;color:var(--mist)}
 #v-coop .cards,#v-hot .cards{grid-template-columns:repeat(auto-fill,minmax(min(100%,22em),1fr))}
+
+#v-nxcalc .nxc{display:grid;grid-template-columns:minmax(0,1fr) 17em;gap:14px;align-items:start}
+@media (max-width:820px){#v-nxcalc .nxc{grid-template-columns:1fr}}
+#v-nxcalc table.nxt{width:100%;border-collapse:collapse;font-size:15px}
+#v-nxcalc table.nxt th{text-align:start;color:var(--mist);font-weight:300;letter-spacing:.12em;font-size:12px;padding:6px;border-bottom:1px solid rgba(216,208,194,.35)}
+#v-nxcalc table.nxt td{padding:8px 6px;border-bottom:1px solid rgba(216,208,194,.18);vertical-align:middle}
+#v-nxcalc table.nxt td.n{font-family:var(--num);font-size:20px;white-space:nowrap}
+#v-nxcalc table.nxt input:not([type=checkbox]),#v-nxcalc table.nxt select{width:100%;min-width:7em}
+#v-nxcalc .nxs{position:sticky;top:12px;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+#v-nxcalc .nxs>b{font-family:var(--num);font-weight:400;font-size:88px;line-height:1}
+#v-nxcalc .nxs>b.nv-ok{color:var(--lime)}#v-nxcalc .nxs>b.nv-mid{color:var(--copper)}#v-nxcalc .nxs>b.nv-bad{color:var(--mist)}
+@media (max-width:560px){#v-nxcalc table.nxt thead{display:none}#v-nxcalc table.nxt tr{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:8px 0;border-bottom:1px solid rgba(216,208,194,.18)}#v-nxcalc table.nxt td{border:0;padding:2px 0}#v-nxcalc table.nxt td:nth-child(2){grid-column:1/-1;grid-row:2}#v-nxcalc table.nxt td:nth-child(3){grid-row:1;grid-column:2}#v-nxcalc table.nxt td:nth-child(4){grid-column:1/-1;font-size:12px;color:var(--mist)}}
 </style>
 
 <div id="app" dir="rtl" lang="he">
@@ -306,7 +318,7 @@ a{text-underline-offset:3px}
 </header></div>
 <div id="subnav" hidden>
   <button data-sg="room" data-v="deals">עסקאות</button><button data-sg="room" data-v="investors">משקיעים</button><button data-sg="room" data-v="build">תוכנית עסקית חדשה</button><button data-sg="room" data-v="quick">העלאה מהירה</button><button data-sg="room" data-v="hot">🔥 עסקאות חמות · מתחמי התחדשות עירונית ועדה מחוזית</button><button data-sg="room" data-v="coop">נכסי מתווכים ושוק חופשי</button>
-  <button data-sg="ur" data-v="zones">המתחמים</button><button data-sg="ur" data-v="renewal">מחשבון התחדשות</button><button data-sg="ur" data-v="urauth">ועדה מחוזית ומינהלות</button>
+  <button data-sg="ur" data-v="zones">המתחמים</button><button data-sg="ur" data-v="nxcalc">מחשבון נקסוס לעסקה</button><button data-sg="ur" data-v="renewal">מחשבון התחדשות</button><button data-sg="ur" data-v="urauth">ועדה מחוזית ומינהלות</button>
 </div>
 <div id="rolebar" hidden><span id="rb-t"></span><span class="row" style="gap:8px"><button class="btn ghost" id="rb-b" type="button" style="padding:6px 12px;font-size:14px"></button></span></div>
 
@@ -372,6 +384,7 @@ a{text-underline-offset:3px}
 <section class="band" id="v-coop" hidden><div id="coop-body"></div></section>
 <section class="band" id="v-hot" hidden><div id="hot-body"></div></section>
 <section class="band" id="v-zones" hidden><div id="zones-body"></div></section>
+<section class="band" id="v-nxcalc" hidden><div id="nxc-body"></div></section>
 <section class="band" id="v-renewal" hidden>
   <h1>מחשבון התחדשות עירונית</h1>
   <p class="sub">כמה שווה היום דירה ישנה במתחם, לפי שלב הפרויקט, שווי דירת התמורה והזמן עד המסירה. אותה נוסחה כמו במדריך ההתחדשות.</p>
@@ -1104,8 +1117,8 @@ function openMatch(id,keep){const m=matchesAll.find(z=>z.id===id),el=$("v-match"
 
 
 /* ---------- views ---------- */
-const VGROUP={me:"me",home:"me",deals:"room",deal:"room",match:"room",investors:"room",build:"room",quick:"room",coop:"room",hot:"room",news:"news",zones:"ur",renewal:"ur",urauth:"ur",mortgage:"mort"};
-const VIEWS=["home","deals","deal","match","news","quick","coop","hot","build","investors","zones","renewal","urauth","mortgage","me"];
+const VGROUP={me:"me",home:"me",deals:"room",deal:"room",match:"room",investors:"room",build:"room",quick:"room",coop:"room",hot:"room",news:"news",zones:"ur",renewal:"ur",nxcalc:"ur",urauth:"ur",mortgage:"mort"};
+const VIEWS=["home","deals","deal","match","news","quick","coop","hot","nxcalc","build","investors","zones","renewal","urauth","mortgage","me"];
 let zones=[],zFilt={city:"",st:"",q:""},zEdit=null,zOpen=null,zView="list",zVB=null,zSel=null,zPick=null;
 const bcSent=new Set(),bcSel=new Set();let viewOnly=false,navStack=[],navCur=null,navBack=false;
 function goBack(){const p=navStack.pop();if(!p){navUpd();return}navBack=true;if(p.v==="deal"&&p.deal&&(deals.some(d=>d.id===p.deal)||watchDeals.some(d=>d.id===p.deal)))openDeal(p.deal);else show(p.v==="deal"?"deals":p.v);window.scrollTo(0,0)}
@@ -1120,8 +1133,8 @@ function show(v){
   const sn=$("subnav");if(sn){let any=false;sn.querySelectorAll("button").forEach(b=>{const on=b.dataset.sg===g;b.style.display=on?"":"none";if(on&&!b.hidden)any=true;b.setAttribute("aria-current",String(b.dataset.v===v||(v==="deal"&&b.dataset.v==="deals")))});sn.hidden=!any}
   try{const t=$("tick"),h=document.querySelector("header.top");if(t&&h)t.style.setProperty("--toph",h.offsetHeight+"px")}catch(e){}
   if(v!=="deal")curDeal=null;
-  if(v==="zones")renderZones();if(v==="build")fillPick();if(v==="quick")renderQuick();if(v==="coop")renderCoop();if(v==="hot")renderHot();if(v==="news")renderNews();
-  if(["me","deals","news","quick","coop","hot","build","investors","zones","renewal","urauth","mortgage","me"].includes(v)&&location.hash!=="#"+v)history.replaceState(null,"","#"+v);
+  if(v==="zones")renderZones();if(v==="build")fillPick();if(v==="quick")renderQuick();if(v==="coop")renderCoop();if(v==="hot")renderHot();if(v==="nxcalc")renderNxc();if(v==="news")renderNews();
+  if(["me","deals","news","quick","coop","hot","nxcalc","build","investors","zones","renewal","urauth","mortgage","me"].includes(v)&&location.hash!=="#"+v)history.replaceState(null,"","#"+v);
   window.scrollTo(0,0);
 }
 document.addEventListener("click",e=>{const b=e.target.closest("[data-v],[data-go]");if(b){const v=b.dataset.v||b.dataset.go;if(v==="build"&&(b.dataset.go||editingId))startNew();show(v)}});
@@ -1162,7 +1175,7 @@ function dealCard(x){
   <div class="nums"><span>מחיר<b>${ils(x.price)}</b></span><span>הון עצמי<b>${ils(b.equity)}</b></span><span>תשואה על ההון<b>${best?pct(best.roe):"–"}</b>${best?`<small style="display:block;font-size:11px">${pct(best.annual)} לשנה</small>`:""}</span></div></div></button>`;
 }
 function renderDeals(){
-  renderHome();roleGate();if($("v-coop")&&!$("v-coop").hidden)renderCoop();if($("v-hot")&&!$("v-hot").hidden)renderHot();
+  renderHome();roleGate();if($("v-coop")&&!$("v-coop").hidden)renderCoop();if($("v-hot")&&!$("v-hot").hidden)renderHot();if($("v-nxcalc")&&!$("v-nxcalc").hidden&&!(document.activeElement&&document.activeElement.closest&&document.activeElement.closest("#v-nxcalc"))){const d=nxc.deal&&[...deals,...watchDeals].find(y=>y.id===nxc.deal);if(d&&(nxc.mktAuto||!+nxc.mkt)){const q=compsCalc(d);if(q.total){nxc.mkt=Math.round(q.rng&&!q.manual?(q.lo+q.hi)/2+q.add:q.total);nxc.mktAuto=true}}renderNxc()}
   const q=$("q").value.trim(),k=$("fk").value,st=$("fs").value,fa=$("fa").value,fl=$("fl").value;
   const list=deals.filter(x=>(x.visibility!=="external"||canEdit(x))&&(st==="market"||x.status!=="market")&&(!fl||(fl==="active"?!CLOSEDF.includes(flowOf(x)):flowOf(x)===fl))&&(!k||x.kind===k)&&(!st||x.status===st)&&(!fa||(x.agreement&&x.agreement!=="none"))&&(!q||[x.address,x.city,agentOf(x)].join(" ").includes(q))).sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0));
   const tr=watchDeals.filter(x=>(!k||x.kind===k)&&(!q||[x.address,x.city,agentOf(x)].join(" ").includes(q))).map(d=>({d,t:targetInfo(d)})).sort((a,b)=>(b.t.hit-a.t.hit)||((a.t.gap??9)-(b.t.gap??9)));
@@ -1339,6 +1352,79 @@ function renderHot(){const box=$("hot-body");if(!box)return;
    <div class="row" style="gap:6px"><select id="h-st" style="max-width:12em"><option value="">כל השלבים (${all.length})</option>${ZST.map(([v,n])=>{const c=all.filter(x=>(hotZone(x).stage||"")===v).length;return c?`<option value="${v}"${hotF.st===v?" selected":""}>${n} (${c})</option>`:""}).join("")}</select><select id="h-city" style="max-width:10em"><option value="">כל הערים</option>${cities.map(c=>`<option${hotF.city===c?" selected":""}>${esc(c)}</option>`).join("")}</select></div></div>
    ${list.length?`<div class="cards" style="margin-top:12px">${list.map(r=>coopCard(r.x)).join("")}</div>`:`<div class="empty" style="margin-top:12px"><h2 style="color:var(--cream)">עוד אין עסקאות במתחמים</h2><p>כל עסקה, מודעת מתווך או מודעה מהבוט שהכתובת שלה בתוך מתחם התחדשות תופיע כאן אוטומטית.</p></div>`}`;
   $("h-st").onchange=e=>{hotF.st=e.target.value;renderHot()};$("h-city").onchange=e=>{hotF.city=e.target.value;renderHot()}}
+
+/* ---------- v91: Nexus urban-renewal deal calculator (nadav's updated calculator, 2026-12-09).
+   Its own screen: it does NOT change the NEXSUS score already shown on deals.
+   Connected to: compounds (stage, developer, plan), existing deals (asking price, rent, Tax Authority comps value),
+   and the Tax Authority pull (compsReq). Every field can also be typed by hand for deals off the usual track. ---------- */
+const NXC_ST=[[.2,"1 · מתחם מזוהה"],[.3,"2 · החתמות בתהליך"],[.45,"3 · יש רוב דרוש"],[.6,"4 · תוכנית בהליך"],[.75,"5 · תוכנית מאושרת"],[.9,"6 · היתר והריסה"],[1,"7 · לקראת מסירה"]];
+const NXC_ZST={plan:.2,sign:.3,review:.6,approved:.75,permit:.9,build:1};
+const NXC_DEV=[[1,"מוכר וחזק"],[.6,"בינוני, עם ניסיון"],[.3,"מקומי וקטן"],[.15,"חברה מארגנת"],[0,"עוד אין יזם"]];
+const NXC_COM=[[1,"מקומית + מחוזית, הוועדה המקומית תומכת"],[.8,"מקומית: פרויקט קטן, היתר מהיר יותר"],[.4,"מחוזית, בלי הסכמה מקומית ברורה"],[.2,"עוד לא ידוע"]];
+const NXC_ADD=["פוטנציאל חלוקה","חצר","זכויות בנייה","הצמדות (חניה, מחסן)"];
+const NXC_COND=[[8,"מחולקת"],[4,"משופצת"],[0,"סבירה"],[-4,"לשיפוץ קל"],[-10,"לשיפוץ מלא"]];
+const NXC_W0={mkt:18,tm:22,rent:10,stage:14,dev:14,com:10,add:3};
+let nxc={deal:"",zone:"",ask:"",mkt:"",tm:"",rent:"",stage:.45,dev:.6,com:.2,adds:[],cond:0,w:{...NXC_W0},addr:"",city:"",mktAuto:false};
+function nxcScore(c){const cl=x=>Math.max(0,Math.min(1,x)),W=c.w,ask=+c.ask||1,mkt=+c.mkt||0,tm=+c.tm||0,rent=+c.rent||0;
+  const d=(mkt-ask)/(mkt||1),u=tm/ask,y=rent*12/ask;
+  const p={mkt:mkt?cl((d+.05)/.15)*W.mkt:0,tm:tm?cl((u-1.1)/.7)*W.tm:0,rent:rent?cl((y-.02)/.02)*W.rent:0,stage:+c.stage*W.stage,dev:+c.dev*W.dev,com:+c.com*W.com,add:c.adds.length*W.add,cond:+c.cond};
+  const t=Math.round(Math.max(0,Math.min(100,Object.values(p).reduce((a,b)=>a+b,0))));
+  return {p,t,d,u,y,v:t>=75?["עסקה חזקה","ok"]:t>=55?["לבדוק לעומק","mid"]:["לא עכשיו","bad"]}}
+function nxcFromDeal(x){const q=compsCalc(x),z=hotZone(x);nxc.deal=x.id;nxc.ask=+x.price||"";nxc.rent=+x.rent||"";nxc.addr=x.address||"";nxc.city=x.city||"";
+  if(q.total){nxc.mkt=Math.round(q.rng&&!q.manual?(q.lo+q.hi)/2+q.add:q.total);nxc.mktAuto=true}else{nxc.mkt=+x.asisValue||"";nxc.mktAuto=false}
+  if(+x.newValue)nxc.tm=+x.newValue;nxc.cond=x.cond==="renovated"?4:x.cond==="fix"?-10:x.split?8:0;
+  if(z&&z.id)nxcFromZone(z)}
+function nxcFromZone(z){nxc.zone=z.id;if(NXC_ZST[z.stage]!=null)nxc.stage=NXC_ZST[z.stage];nxc.dev=String(z.developer||"").trim()?.6:0;if(!nxc.city)nxc.city=z.city||""}
+function renderNxc(){const box=$("nxc-body");if(!box)return;const c=nxc,r=nxcScore(c),opt=(arr,v)=>arr.map(([k,n])=>`<option value="${k}"${+k===+v?" selected":""}>${esc(n)}</option>`).join("");
+  const z=zones.find(q=>q.id===c.zone),x=c.deal&&([...deals,...watchDeals].find(d=>d.id===c.deal));
+  const myDeals=[...deals,...watchDeals].filter((d,j,a)=>a.findIndex(y=>y.id===d.id)===j).sort((a,b)=>(!!hotZone(b)-!!hotZone(a))||String(a.address).localeCompare(String(b.address)));
+  const byCity={};for(const q of zones)(byCity[q.city||"אחר"]=byCity[q.city||"אחר"]||[]).push(q);
+  const num=(id,v,ph="")=>`<input id="${id}" type="number" inputmode="decimal" step="any" value="${v===""?"":esc(v)}" placeholder="${ph}">`;
+  const row=(k,label,sub,input)=>`<tr><td><b>${label}</b><small style="display:block;color:var(--mist)">${sub}</small></td><td>${input}</td><td class="n">${k&&r.p[k]!=null?(Math.round(r.p[k]*10)/10).toLocaleString("he-IL"):""}</td><td>${k&&k!=="cond"?`<input class="nxw" type="number" data-nw="${k}" value="${c.w[k]}" style="width:4.2em">${k==="add"?" לכל אחת":""}`:k==="cond"?"±":""}</td></tr>`;
+  const q=x?compsCalc(x):null;
+  const mktNote=x?(x.compsReq?"ממתין לנתוני רשות המיסים":q&&q.used&&q.used.length?`${q.used.length} עסקאות השוואה · חציון ${ils(Math.round(q.med||0))} למ״ר${q.rng&&!q.manual?" · אמצע הטווח (עד נסח טאבו)":""}`:"אין עדיין נתוני רשות המיסים"):"מגובה רשות המיסים (עסקאות שבוצעו)";
+  box.innerHTML=`<h1 style="margin:0">מחשבון נקסוס לעסקת התחדשות עירונית</h1><p class="sub" style="margin:4px 0 12px">כל עסקה מקבלת ציון. בוחרים עסקה קיימת או מתחם, והמחשבון ממלא מחיר, שווי שוק מרשות המיסים, שלב ויזם. כל שדה אפשר לשנות ידנית, גם לעסקה שלא במסלול הרגיל. המחשבון לא משנה את הציון שכבר מוצג בעסקאות.</p>
+  <div class="panel" style="margin-bottom:12px"><div class="grid2">
+   <label class="f">עסקה מהמערכת<select id="nx-deal"><option value="">בלי עסקה (הזנה ידנית)</option>${myDeals.map(d=>`<option value="${esc(d.id)}"${d.id===c.deal?" selected":""}>${hotZone(d)?"🔥 ":""}${esc([d.address,d.city].filter(Boolean).join(", "))}</option>`).join("")}</select></label>
+   <label class="f">מתחם<select id="nx-zone"><option value="">ללא מתחם (עסקה מחוץ למסלול)</option>${Object.keys(byCity).sort().map(ct=>`<optgroup label="${esc(ct)}">${byCity[ct].sort((a,b)=>String(a.name).localeCompare(String(b.name))).map(q=>`<option value="${esc(q.id)}"${q.id===c.zone?" selected":""}>${esc(q.name)} · ${esc(zStName(q.stage))}</option>`).join("")}</optgroup>`).join("")}</select></label>
+  </div>
+  ${z?`<div class="row" style="gap:6px;margin-top:8px"><span class="tag gold">${esc(z.name)}</span><span class="tag">${esc(zStName(z.stage)||"שלב לא ידוע")}</span>${z.planNo?`<span class="tag">תוכנית ${esc(z.planNo)}</span>`:""}<span class="tag">${z.developer?"יזם: "+esc(z.developer):"אין יזם רשום"}</span>${z.existing&&z.newUnits?`<span class="tag">${fmt(z.existing)} → ${fmt(z.newUnits)} דירות · מכפיל ${(z.newUnits/z.existing).toFixed(1)}</span>`:+z.mult?`<span class="tag">מכפיל ${esc(z.mult)}</span>`:""}</div>`:""}
+  ${!x?`<div class="grid2" style="margin-top:8px"><label class="f">כתובת (לעסקה חדשה)<input id="nx-addr" value="${esc(c.addr)}" placeholder="רחוב ומספר"></label><label class="f">עיר<input id="nx-city" value="${esc(c.city)}" list="qcities"></label></div>`:""}
+  <div class="row" style="gap:6px;margin-top:8px">${x?(canEdit(x)&&!x.compsReq?`<button class="btn ghost" type="button" id="nx-comps">משיכת עסקאות מרשות המיסים לעסקה הזו</button>`:"")+`<button class="btn ghost" type="button" data-deal="${esc(x.id)}">פתיחת העסקה</button>`:(db&&canDeals()?`<button class="btn ghost" type="button" id="nx-save">שמירה כעסקה במעקב ומשיכת נתונים מרשות המיסים</button>`:"")}<span class="hint" id="nx-msg" style="margin:0"></span></div></div>
+  <div class="nxc"><div class="scroll"><table class="nxt"><thead><tr><th>רכיב</th><th>הזנה</th><th class="n">ניקוד</th><th>מקסימום</th></tr></thead><tbody>
+   ${row("","מחיר מבוקש","מהמודעה",num("nx-ask",c.ask,"₪"))}
+   ${row("mkt","מחיר שוק במצב קיים",esc(mktNote),num("nx-mkt",c.mkt,"₪"))}
+   ${row("tm","מחיר דירת התמורה היום","מחיר חציוני לדירה חדשה דומה",num("nx-tm",c.tm,"₪"))}
+   ${row("rent","שכירות חודשית","בדירה הקיימת",num("nx-rent",c.rent,"₪"))}
+   ${row("stage","מיקום בציר הזמן",z?"לפי שלב המתחם, אפשר לשנות":"שלב הפרויקט היום",`<select id="nx-stage">${opt(NXC_ST,c.stage)}</select>`)}
+   ${row("dev","יזם","משפיע מאוד",`<select id="nx-dev">${opt(NXC_DEV,c.dev)}</select>`)}
+   ${row("com","ועדה מאשרת","מי בסמכות לאשר את התוכנית",`<select id="nx-com">${opt(NXC_COM,c.com)}</select>`)}
+   ${row("add","תוספות","כל תוספת מעלה ערך",`<div class="chk">${NXC_ADD.map(a=>`<label style="display:flex;gap:6px;align-items:center"><input type="checkbox" data-nadd="${esc(a)}"${c.adds.includes(a)?" checked":""}> ${esc(a)}</label>`).join("")}</div>`)}
+   ${row("cond","מצב הדירה","מוריד או מעלה ערך וכדאיות",`<select id="nx-cond">${opt(NXC_COND,c.cond)}</select>`)}
+  </tbody></table></div>
+  <div class="panel nxs"><span class="hint" style="margin:0;letter-spacing:.2em">ציון העסקה</span><b class="nv-${r.v[1]}">${r.t}</b><span class="tag ${r.v[1]}">${r.v[0]}</span>
+   <div class="nums" style="margin-top:12px"><span>הנחה ממחיר השוק<b>${+c.mkt?(r.d*100).toFixed(1)+"%":"–"}</b></span><span>תמורה ÷ מחיר מבוקש<b>${+c.tm?r.u.toFixed(2):"–"}</b></span><span>תשואה ברוטו<b>${+c.rent?(r.y*100).toFixed(1)+"%":"–"}</b></span></div>
+   <p class="hint">75 ומעלה: עסקה חזקה · 55 עד 74: לבדוק לעומק · מתחת ל־55: לא עכשיו</p>
+   <button class="btn ghost" type="button" id="nx-w0" style="font-size:13px">איפוס המשקלות</button></div></div>
+  <p class="hint">ניקוד מחיר שוק: מלא בהנחה של 10% ומעלה, אפס במחיר גבוה ב־5% מהשוק. תמורה: מלא ביחס 1.8 ומעלה, אפס ב־1.1. שכירות: מלא בתשואה של 4%, אפס ב־2%. המשקלות בעמודת המקסימום ניתנים לעריכה.</p>`;
+  const g=id=>$(id),rer=()=>{const a=document.activeElement&&document.activeElement.id;renderNxc();if(a&&$(a)){const e=$(a);e.focus();try{const L=e.value.length;e.setSelectionRange&&e.type!=="number"&&e.setSelectionRange(L,L)}catch(_){}}};
+  g("nx-deal").onchange=e=>{const d=[...deals,...watchDeals].find(y=>y.id===e.target.value);if(d)nxcFromDeal(d);else{nxc.deal="";nxc.mktAuto=false}renderNxc()};
+  g("nx-zone").onchange=e=>{const q=zones.find(y=>y.id===e.target.value);if(q)nxcFromZone(q);else nxc.zone="";renderNxc()};
+  for(const [id,k] of [["nx-ask","ask"],["nx-mkt","mkt"],["nx-tm","tm"],["nx-rent","rent"]])g(id).onchange=e=>{nxc[k]=e.target.value;if(k==="mkt")nxc.mktAuto=false;rer()};
+  for(const [id,k] of [["nx-stage","stage"],["nx-dev","dev"],["nx-com","com"],["nx-cond","cond"]])g(id).onchange=e=>{nxc[k]=+e.target.value;rer()};
+  box.querySelectorAll("[data-nadd]").forEach(b=>b.onchange=()=>{const a=b.dataset.nadd;nxc.adds=b.checked?[...nxc.adds,a]:nxc.adds.filter(y=>y!==a);rer()});
+  box.querySelectorAll("[data-nw]").forEach(b=>b.onchange=()=>{nxc.w[b.dataset.nw]=+b.value||0;rer()});
+  g("nx-w0").onclick=()=>{nxc.w={...NXC_W0};renderNxc()};
+  if(g("nx-addr")){g("nx-addr").onchange=e=>{nxc.addr=e.target.value.trim();const m=nxc.city?zMatch(nxc.addr,nxc.city,""):[];if(m.length===1&&!nxc.zone){nxcFromZone(m[0]);renderNxc()}};g("nx-city").onchange=e=>{nxc.city=e.target.value.trim();const m=nxc.addr?zMatch(nxc.addr,nxc.city,""):[];if(m.length===1&&!nxc.zone){nxcFromZone(m[0]);renderNxc()}}}
+  if(g("nx-comps"))g("nx-comps").onclick=async()=>{try{await db.collection("deals").doc(x.id).update({compsReq:{at:Date.now(),by:(profiles[me]&&profiles[me].name)||""}});toast("הבקשה נשלחה. שווי השוק יתעדכן כאן אוטומטית")}catch(e){toast("הבקשה נכשלה")}};
+  if(g("nx-save"))g("nx-save").onclick=async()=>{const m=g("nx-msg");if(!nxc.addr||!nxc.city||!(+nxc.ask)){m.textContent="צריך כתובת, עיר ומחיר מבוקש";return}
+    try{const pr=profiles[me]||{},now=Date.now(),ref=db.collection("deals").doc(),zz=zones.find(y=>y.id===nxc.zone);
+      const d={...BLANK,address:nxc.addr,city:nxc.city,price:+nxc.ask,rent:+nxc.rent||0,kind:"ur",status:"have",asisValue:+nxc.mkt||0,newValue:+nxc.tm||0,
+        existing:zz?+zz.existing||0:0,newUnits:zz?+zz.newUnits||0:0,signed:zz?+zz.signed||0:0,compoundId:zz?zz.id:"",compoundName:zz?zz.name:"",
+        agentName:pr.name||"",agentPhone:pr.phone||"",photos:[],docs:{},ownerId:me||"",approved:false,flow:"first",flowLog:[{f:"first",at:now,by:pr.name||""}],watch:true,
+        review:needsReview()?"pending":"ok",src:"nxcalc",incomplete:true,createdAt:now,updatedAt:now,compsReq:{at:now,by:pr.name||"",auto:true}};
+      await ref.set(JSON.parse(JSON.stringify(d)));nxc.deal=ref.id;m.textContent="";toast("נשמרה במעקב ונשלחה בקשה לנתוני רשות המיסים");setTimeout(renderNxc,300)}catch(e){m.textContent="השמירה נכשלה: "+(e&&e.message||"")}};
+}
 
 /* builder */
 let editingId=null,photos=[],docs={},bTab="plan",editingMeta={};
