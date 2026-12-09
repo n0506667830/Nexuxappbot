@@ -2924,7 +2924,7 @@ const ZSTOP=/^(רחוב|רח|שדרות|שד|דרך|סמטת|סמטה|כיכר|�
 function zStreetKey(s){return zNorm(s).replace(ZSTOP,"").replace(/^ה(?=[א-ת]{3,})/,"")}
 function zParseAddr(a){const t=zNorm(a);const m=t.match(/^(.*?[א-ת][^\d]*?)\s*(\d+)/);return m?{st:m[1].trim(),n:+m[2]}:{st:t.replace(/\d+.*$/,"").trim(),n:0}}
 function zFind(addr,city){try{const c=zNorm(city);if(!c||!addr||!zones.length)return null;const {st,n}=zParseAddr(addr);const k=zStreetKey(st);if(!k||k.length<2)return null;
-  const hits=[];for(const z of zones){if(zNorm(z.city)!==c)continue;const g=zGeo(z);if(!g||!g.s)continue;
+  const hits=[];for(const z of zones){if(zNorm(z.city)!==c)continue;const g=z.geo;if(!g||!g.s)continue;
     for(const [s,nums] of Object.entries(g.s)){const sk=zStreetKey(s);if(!sk||!(sk===k||(sk.length>3&&k.length>3&&(sk.endsWith(" "+k)||k.endsWith(" "+sk)))))continue;
       const ns=(nums||[]).map(x=>parseInt(x,10)).filter(x=>x>0);if(!n||!ns.length){hits.push({z,sc:n?2:3,how:`רחוב ${s} נמצא בתוך גבול התוכנית`});continue}
       if(ns.includes(n)){hits.push({z,sc:10,how:`${s} ${n} נמצא בתוך גבול התוכנית`});continue}
