@@ -289,7 +289,7 @@ a{text-underline-offset:3px}
 .card.coop .nums{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px}
 .card.coop .nums span.w{grid-column:1/-1}
 .card.coop .coopbig small{font-size:12px;color:var(--mist)}
-#v-coop .cards{grid-template-columns:repeat(auto-fill,minmax(min(100%,22em),1fr))}
+#v-coop .cards,#v-hot .cards{grid-template-columns:repeat(auto-fill,minmax(min(100%,22em),1fr))}
 </style>
 
 <div id="app" dir="rtl" lang="he">
@@ -305,7 +305,7 @@ a{text-underline-offset:3px}
   </nav>
 </header></div>
 <div id="subnav" hidden>
-  <button data-sg="room" data-v="deals">עסקאות</button><button data-sg="room" data-v="investors">משקיעים</button><button data-sg="room" data-v="build">תוכנית עסקית חדשה</button><button data-sg="room" data-v="quick">העלאה מהירה</button><button data-sg="room" data-v="coop">נכסי מתווכים ושוק חופשי</button>
+  <button data-sg="room" data-v="deals">עסקאות</button><button data-sg="room" data-v="investors">משקיעים</button><button data-sg="room" data-v="build">תוכנית עסקית חדשה</button><button data-sg="room" data-v="quick">העלאה מהירה</button><button data-sg="room" data-v="hot">🔥 עסקאות חמות · מתחמי התחדשות עירונית ועדה מחוזית</button><button data-sg="room" data-v="coop">נכסי מתווכים ושוק חופשי</button>
   <button data-sg="ur" data-v="zones">המתחמים</button><button data-sg="ur" data-v="renewal">מחשבון התחדשות</button><button data-sg="ur" data-v="urauth">ועדה מחוזית ומינהלות</button>
 </div>
 <div id="rolebar" hidden><span id="rb-t"></span><span class="row" style="gap:8px"><button class="btn ghost" id="rb-b" type="button" style="padding:6px 12px;font-size:14px"></button></span></div>
@@ -370,6 +370,7 @@ a{text-underline-offset:3px}
 <section class="band" id="v-news" hidden><div id="news-body"></div></section>
 <section class="band" id="v-quick" hidden><div id="quick-body"></div></section>
 <section class="band" id="v-coop" hidden><div id="coop-body"></div></section>
+<section class="band" id="v-hot" hidden><div id="hot-body"></div></section>
 <section class="band" id="v-zones" hidden><div id="zones-body"></div></section>
 <section class="band" id="v-renewal" hidden>
   <h1>מחשבון התחדשות עירונית</h1>
@@ -1103,8 +1104,8 @@ function openMatch(id,keep){const m=matchesAll.find(z=>z.id===id),el=$("v-match"
 
 
 /* ---------- views ---------- */
-const VGROUP={me:"me",home:"me",deals:"room",deal:"room",match:"room",investors:"room",build:"room",quick:"room",coop:"room",news:"news",zones:"ur",renewal:"ur",urauth:"ur",mortgage:"mort"};
-const VIEWS=["home","deals","deal","match","news","quick","coop","build","investors","zones","renewal","urauth","mortgage","me"];
+const VGROUP={me:"me",home:"me",deals:"room",deal:"room",match:"room",investors:"room",build:"room",quick:"room",coop:"room",hot:"room",news:"news",zones:"ur",renewal:"ur",urauth:"ur",mortgage:"mort"};
+const VIEWS=["home","deals","deal","match","news","quick","coop","hot","build","investors","zones","renewal","urauth","mortgage","me"];
 let zones=[],zFilt={city:"",st:"",q:""},zEdit=null,zOpen=null,zView="list",zVB=null,zSel=null,zPick=null;
 const bcSent=new Set(),bcSel=new Set();let viewOnly=false,navStack=[],navCur=null,navBack=false;
 function goBack(){const p=navStack.pop();if(!p){navUpd();return}navBack=true;if(p.v==="deal"&&p.deal&&(deals.some(d=>d.id===p.deal)||watchDeals.some(d=>d.id===p.deal)))openDeal(p.deal);else show(p.v==="deal"?"deals":p.v);window.scrollTo(0,0)}
@@ -1119,8 +1120,8 @@ function show(v){
   const sn=$("subnav");if(sn){let any=false;sn.querySelectorAll("button").forEach(b=>{const on=b.dataset.sg===g;b.style.display=on?"":"none";if(on&&!b.hidden)any=true;b.setAttribute("aria-current",String(b.dataset.v===v||(v==="deal"&&b.dataset.v==="deals")))});sn.hidden=!any}
   try{const t=$("tick"),h=document.querySelector("header.top");if(t&&h)t.style.setProperty("--toph",h.offsetHeight+"px")}catch(e){}
   if(v!=="deal")curDeal=null;
-  if(v==="zones")renderZones();if(v==="build")fillPick();if(v==="quick")renderQuick();if(v==="coop")renderCoop();if(v==="news")renderNews();
-  if(["me","deals","news","quick","coop","build","investors","zones","renewal","urauth","mortgage","me"].includes(v)&&location.hash!=="#"+v)history.replaceState(null,"","#"+v);
+  if(v==="zones")renderZones();if(v==="build")fillPick();if(v==="quick")renderQuick();if(v==="coop")renderCoop();if(v==="hot")renderHot();if(v==="news")renderNews();
+  if(["me","deals","news","quick","coop","hot","build","investors","zones","renewal","urauth","mortgage","me"].includes(v)&&location.hash!=="#"+v)history.replaceState(null,"","#"+v);
   window.scrollTo(0,0);
 }
 document.addEventListener("click",e=>{const b=e.target.closest("[data-v],[data-go]");if(b){const v=b.dataset.v||b.dataset.go;if(v==="build"&&(b.dataset.go||editingId))startNew();show(v)}});
@@ -1161,7 +1162,7 @@ function dealCard(x){
   <div class="nums"><span>מחיר<b>${ils(x.price)}</b></span><span>הון עצמי<b>${ils(b.equity)}</b></span><span>תשואה על ההון<b>${best?pct(best.roe):"–"}</b>${best?`<small style="display:block;font-size:11px">${pct(best.annual)} לשנה</small>`:""}</span></div></div></button>`;
 }
 function renderDeals(){
-  renderHome();roleGate();if($("v-coop")&&!$("v-coop").hidden)renderCoop();
+  renderHome();roleGate();if($("v-coop")&&!$("v-coop").hidden)renderCoop();if($("v-hot")&&!$("v-hot").hidden)renderHot();
   const q=$("q").value.trim(),k=$("fk").value,st=$("fs").value,fa=$("fa").value,fl=$("fl").value;
   const list=deals.filter(x=>(x.visibility!=="external"||canEdit(x))&&(st==="market"||x.status!=="market")&&(!fl||(fl==="active"?!CLOSEDF.includes(flowOf(x)):flowOf(x)===fl))&&(!k||x.kind===k)&&(!st||x.status===st)&&(!fa||(x.agreement&&x.agreement!=="none"))&&(!q||[x.address,x.city,agentOf(x)].join(" ").includes(q))).sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0));
   const tr=watchDeals.filter(x=>(!k||x.kind===k)&&(!q||[x.address,x.city,agentOf(x)].join(" ").includes(q))).map(d=>({d,t:targetInfo(d)})).sort((a,b)=>(b.t.hit-a.t.hit)||((a.t.gap??9)-(b.t.gap??9)));
@@ -1268,7 +1269,7 @@ function coopCard(x){const s=score(x),t=targetInfo(x),kn=(KINDS.find(k=>k[0]===x
   const ph=x.photos&&x.photos[0]?`background-image:url('/_blob/${encodeURIComponent(x.photos[0])}')`:"";
   return `<div class="card coop" style="cursor:default"><div class="bd">
    <div class="row" style="justify-content:space-between;align-items:flex-start;gap:10px"><div style="flex:1;min-width:12em"><h3 style="margin:0">${esc(x.address)}, ${esc(x.city)}</h3>
-    <div class="row" style="gap:6px;margin-top:6px">${x.hot?`<span class="tag gold">🔥 התחדשות עירונית חם${x.compoundName||(zones.find(z=>z.id===x.compoundId)||{}).name?" · "+esc(x.compoundName||(zones.find(z=>z.id===x.compoundId)||{}).name):""}</span>`:""}<span class="tag">${esc(x.marketSrc||"שוק")}${x.groupName&&canEdit(x)?" · "+esc(x.groupName):""}</span><span class="tag">${esc(kn)}</span>${x.incomplete?'<span class="tag gold">תוכנית בהשלמה</span>':""}${coopCompsLine(x)}${flowTag(x)}</div></div>
+    <div class="row" style="gap:6px;margin-top:6px">${(()=>{const z=hotZone(x);return z?`<span class="tag gold">🔥 ${esc(z.name)}${z.stage?" · "+esc(zStName(z.stage)):""}</span>`:""})()}<span class="tag">${esc(x.status==="market"?(x.marketSrc||"שוק"):"עסקה שלנו")}${x.groupName&&canEdit(x)?" · "+esc(x.groupName):""}</span><span class="tag">${esc(kn)}</span>${x.incomplete?'<span class="tag gold">תוכנית בהשלמה</span>':""}${coopCompsLine(x)}${flowTag(x)}</div></div>
     ${ph?`<div style="width:84px;height:64px;border-radius:8px;background:#ccc center/cover;${ph}"></div>`:""}</div>
    <div class="coopbig"><div><span>ציון נקסוס</span><b style="color:${col}">${s.total}</b><small>${esc(s.v[0])}</small></div>
     <div><span>מחיר מטרה</span><b class="tp">${t.use?ils(t.use):t.auto===null?"עומד בסף":"–"}</b><small>${t.hit||t.auto===null?"המחיר המבוקש כבר בסף הקנייה":t.auto===0?"מחיר לבד לא יספיק":t.gap!=null?`${pct(t.gap)} מתחת למבוקש`:""}</small></div></div>
@@ -1277,7 +1278,7 @@ function coopCard(x){const s=score(x),t=targetInfo(x),kn=(KINDS.find(k=>k[0]===x
    <div class="row" style="gap:6px;margin-top:10px"><button class="btn" type="button" data-deal="${esc(x.id)}">פתיחת התוכנית העסקית</button>${waShare(dealMsg(x,true),"📲 שליחה ללקוח (בלי פרטי המתווך)")}${canEdit(x)&&!x.compsReq?`<button class="btn ghost" type="button" data-coopcomps="${esc(x.id)}">משיכת נתונים מרשות המיסים</button>`:""}</div>
   </div></div>`}
 function renderCoop(){const box=$("coop-body");if(!box)return;
-  const all=[...deals,...watchDeals].filter((x,j,a)=>x.status==="market"&&a.findIndex(y=>y.id===x.id)===j);
+  const all=[...deals,...watchDeals].filter((x,j,a)=>x.status==="market"&&!hotZone(x)&&a.findIndex(y=>y.id===x.id)===j);
   const f=coopF.src,list=all.filter(x=>!f||(f==="hot"?!!x.hot:f==="coop"?/מתווך/.test(x.marketSrc||"")&&!x.hot:!/מתווך/.test(x.marketSrc||"")&&!x.hot)).map(x=>({x,s:score(x).total})).sort((a,b)=>(!!b.x.hot-!!a.x.hot)||b.s-a.s);
   const inp=(id,l,t="text",x="")=>`<label class="f">${l}<input id="${id}" ${t==="num"?'type="number" inputmode="decimal" step="any"':'type="text"'} ${x}></label>`;
   const can=db&&canDeals();
@@ -1290,7 +1291,7 @@ function renderCoop(){const box=$("coop-body");if(!box)return;
    <p class="hint">פרטי המתווך נשמרים פנימית בלבד. מה שנשלח ללקוח (הודעה ו־PDF) יוצא בשם ובטלפון שלך.</p>
    <div class="row" style="gap:8px"><button class="btn" type="button" id="c-save">שמירה, תוכנית עסקית ומשיכת נתונים</button><button class="btn ghost" type="button" id="c-cancel">ביטול</button><span class="hint" id="c-msg" style="margin:0"></span></div></div>`:"";
   box.innerHTML=`<div class="row" style="justify-content:space-between;align-items:flex-end;gap:10px"><div><h1 style="margin:0">נכסי מתווכים ושוק חופשי</h1><p class="sub" style="margin:4px 0 0">נכסים של מתווכים בשיתוף פעולה ומהשוק החופשי. לכל נכס נבנית תוכנית עסקית לפי המתחמים ושיטת נקסוס, ונמשכות עסקאות השוואה מרשות המיסים.</p></div>
-   <div class="row" style="gap:6px">${can?`<button class="btn" type="button" id="c-new">+ נכס חדש</button>`:""}<select id="c-filter" style="max-width:12em"><option value="">הכול (${all.length})</option><option value="hot"${f==="hot"?" selected":""}>🔥 באזור התחדשות עירונית חם (${all.filter(x=>x.hot).length})</option><option value="coop"${f==="coop"?" selected":""}>מתווכים בשת״פ</option><option value="free"${f==="free"?" selected":""}>שוק חופשי</option></select></div></div>
+   <div class="row" style="gap:6px">${can?`<button class="btn" type="button" id="c-new">+ נכס חדש</button>`:""}<select id="c-filter" style="max-width:12em"><option value="">הכול (${all.length})</option><option value="coop"${f==="coop"?" selected":""}>מתווכים בשת״פ</option><option value="free"${f==="free"?" selected":""}>שוק חופשי</option></select></div></div>
    ${form}${list.length?`<div class="cards" style="margin-top:12px">${list.map(r=>coopCard(r.x)).join("")}</div>`:`<div class="empty" style="margin-top:12px"><h2 style="color:var(--cream)">עוד אין נכסים כאן</h2><p>לוחצים "+ נכס חדש", מדביקים את המודעה, והמערכת בונה תוכנית עסקית ומבקשת נתונים מרשות המיסים.</p></div>`}`;
   const nb=$("c-new");if(nb)nb.onclick=()=>{coopForm=true;renderCoop();const a=$("c-text");if(a)a.focus()};
   $("c-filter").onchange=e=>{coopF.src=e.target.value;renderCoop()};
@@ -1321,6 +1322,23 @@ async function coopSave(){if(coopBusy)return;const m=$("c-msg"),v=id=>($(id).val
   catch(e){m.textContent="השמירה נכשלה: "+(e&&e.message||"")}finally{coopBusy=false;const b=$("c-save");if(b)b.disabled=false}}
 document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.closest("[data-coopcomps]");if(!b)return;b.disabled=true;
   try{await db.collection("deals").doc(b.dataset.coopcomps).update({compsReq:{at:Date.now(),by:(profiles[me]&&profiles[me].name)||""}});toast("הבקשה נשלחה. העסקאות והשווי יתעדכנו כאן אוטומטית")}catch(err){b.disabled=false;toast("הבקשה נכשלה")}});
+
+/* v90 (nadav 2026-12-09): "עסקאות חמות · התחדשות עירונית" tab. Every deal inside one of our urban-renewal compounds lands here:
+   our own deals, brokers' and free-market listings, and the bots' listings (Yad2, WhatsApp groups). */
+const hotZoneC=new Map();
+function hotZone(x){if(!x)return null;if(x.compoundId){const z=zones.find(q=>q.id===x.compoundId);if(z)return z;if(x.hot)return {id:x.compoundId,name:x.compoundName||"מתחם התחדשות"}}
+  if(x.hot&&x.compoundName)return {id:"",name:x.compoundName};
+  const k=(x.address||"")+"|"+(x.city||"")+"|"+zones.length;if(hotZoneC.has(k))return hotZoneC.get(k);
+  const m=(x.address&&x.city)?zMatch(x.address,x.city,""):[];const z=m.length===1?m[0]:null;hotZoneC.set(k,z);return z}
+let hotF={st:"",city:""};
+function renderHot(){const box=$("hot-body");if(!box)return;
+  const all=[...deals,...watchDeals].filter((x,j,a)=>a.findIndex(y=>y.id===x.id)===j&&!CLOSEDF.includes(flowOf(x))&&hotZone(x));
+  const cities=[...new Set(all.map(x=>x.city).filter(Boolean))].sort();
+  const list=all.filter(x=>(!hotF.st||(hotZone(x).stage||"")===hotF.st)&&(!hotF.city||x.city===hotF.city)).map(x=>({x,s:score(x).total})).sort((a,b)=>b.s-a.s);
+  box.innerHTML=`<div class="row" style="justify-content:space-between;align-items:flex-end;gap:10px"><div><h1 style="margin:0">🔥 עסקאות חמות · מתחמי התחדשות עירונית ועדה מחוזית</h1><p class="sub" style="margin:4px 0 0">כל נכס שנמצא בתוך אחד ממתחמי ההתחדשות שלנו, מכל מקור: עסקאות שלנו, מתווכים, שוק חופשי, יד 2 וקבוצות הווטסאפ. לכל נכס תוכנית עסקית לפי נתוני המתחם, ציון נקסוס ומחיר מטרה.</p></div>
+   <div class="row" style="gap:6px"><select id="h-st" style="max-width:12em"><option value="">כל השלבים (${all.length})</option>${ZST.map(([v,n])=>{const c=all.filter(x=>(hotZone(x).stage||"")===v).length;return c?`<option value="${v}"${hotF.st===v?" selected":""}>${n} (${c})</option>`:""}).join("")}</select><select id="h-city" style="max-width:10em"><option value="">כל הערים</option>${cities.map(c=>`<option${hotF.city===c?" selected":""}>${esc(c)}</option>`).join("")}</select></div></div>
+   ${list.length?`<div class="cards" style="margin-top:12px">${list.map(r=>coopCard(r.x)).join("")}</div>`:`<div class="empty" style="margin-top:12px"><h2 style="color:var(--cream)">עוד אין עסקאות במתחמים</h2><p>כל עסקה, מודעת מתווך או מודעה מהבוט שהכתובת שלה בתוך מתחם התחדשות תופיע כאן אוטומטית.</p></div>`}`;
+  $("h-st").onchange=e=>{hotF.st=e.target.value;renderHot()};$("h-city").onchange=e=>{hotF.city=e.target.value;renderHot()}}
 
 /* builder */
 let editingId=null,photos=[],docs={},bTab="plan",editingMeta={};
