@@ -20,6 +20,9 @@ src = re.sub(r"<title>.*?</title>\s*", "", src, count=1)
 open(os.path.join(HERE, "index.html"), "w", encoding="utf8").write(head + src + "\n</body></html>\n")
 for f in ["jspdf.umd.min.js", "xlsx.full.min.js"]:
     shutil.copy(os.path.join(APP, f), os.path.join(HERE, f))
+for d in ["fonts"]:
+    if os.path.isdir(os.path.join(HERE, d)): shutil.rmtree(os.path.join(HERE, d))
+    shutil.copytree(os.path.join(APP, d), os.path.join(HERE, d))
 if os.path.isdir(os.path.join(HERE, "inv")): shutil.rmtree(os.path.join(HERE, "inv"))
 shutil.copytree(os.path.join(APP, "inv"), os.path.join(HERE, "inv"))
 print("built index.html", len(head + src))

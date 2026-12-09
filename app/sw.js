@@ -10,10 +10,10 @@ function idbGet(k) {
 async function blob(id, req) {
   if (!A) A = await idbGet("auth");
   if (!A) return new Response("not ready", { status: 503 });
-  const h = { apikey: A.cfg.anonKey, Authorization: "Bearer " + (A.tok || A.cfg.anonKey) };
+  const h = { apikey: A.cfg.anonKey }; if (A.tok) h.Authorization = "Bearer " + A.tok;
   if (req.headers.get("range")) h.Range = req.headers.get("range");
   let r = await fetch(`${A.cfg.url}/storage/v1/object/authenticated/assets/${encodeURIComponent(id)}`, { headers: h });
-  if (r.status === 400 || r.status === 401 || r.status === 403) { const B = await idbGet("auth"); if (B && B.tok !== A.tok) { A = B; h.Authorization = "Bearer " + (A.tok || A.cfg.anonKey); r = await fetch(`${A.cfg.url}/storage/v1/object/authenticated/assets/${encodeURIComponent(id)}`, { headers: h }); } }
+  if (r.status === 400 || r.status === 401 || r.status === 403) { const B = await idbGet("auth"); if (B && B.tok !== A.tok) { A = B; if (A.tok) h.Authorization = "Bearer " + A.tok; else delete h.Authorization; r = await fetch(`${A.cfg.url}/storage/v1/object/authenticated/assets/${encodeURIComponent(id)}`, { headers: h }); } }
   const hd = new Headers({ "content-type": r.headers.get("content-type") || "application/octet-stream", "cache-control": "private, max-age=3600" });
   for (const k of ["content-length", "content-range", "accept-ranges"]) if (r.headers.get(k)) hd.set(k, r.headers.get(k));
   return new Response(r.body, { status: r.status, headers: hd });

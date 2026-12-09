@@ -165,19 +165,19 @@
   }
 
   /* ---------- sign-in UI ---------- */
-  const css = `#nx-auth{position:fixed;inset:0;z-index:200;background:#042119;color:#fcf3e3;display:flex;align-items:center;justify-content:center;padding:16px;font:16px/1.5 Heebo,Arial,sans-serif;direction:rtl}
-#nx-auth .bx{width:100%;max-width:380px;background:#0a2d23;border:1px solid #24493d;border-radius:14px;padding:22px;display:grid;gap:10px}
-#nx-auth h1{margin:0;font-size:24px;font-weight:900}#nx-auth p{margin:0;color:#b5c2bb;font-size:14px}
-#nx-auth input{font:16px Heebo,Arial;color:#fcf3e3;background:#042119;border:1.5px solid #24493d;border-radius:9px;padding:10px 12px;width:100%;box-sizing:border-box;direction:ltr;text-align:right}
-#nx-auth button{font:700 15px Heebo,Arial;border-radius:10px;padding:11px 16px;cursor:pointer;border:1.5px solid #d4a64a;background:#d4a64a;color:#042119}
-#nx-auth button.gh{background:transparent;color:#d4a64a}#nx-auth .er{color:#ff8f80;font-size:14px;min-height:1em}
-#nx-bar{position:fixed;bottom:calc(10px + env(safe-area-inset-bottom,0px));inset-inline-start:10px;z-index:150;display:flex;gap:6px;direction:rtl;font:600 13px Heebo,Arial}
-#nx-bar button{font:inherit;border-radius:999px;padding:6px 12px;border:1px solid #d4a64a;background:#042119;color:#f0c870;cursor:pointer}
-#nx-adm{position:fixed;inset:0;z-index:190;background:rgba(2,16,12,.97);color:#fcf3e3;overflow:auto;padding:20px 16px;font:15px/1.5 Heebo,Arial,sans-serif;direction:rtl}
-#nx-adm .in{max-width:900px;margin:0 auto;display:grid;gap:14px}#nx-adm table{width:100%;border-collapse:collapse;font-size:14px}#nx-adm td,#nx-adm th{padding:6px;border-bottom:1px solid #24493d;text-align:start}
-#nx-adm select,#nx-adm input{font:15px Heebo,Arial;color:#fcf3e3;background:#042119;border:1.5px solid #24493d;border-radius:8px;padding:6px 8px}
-#nx-adm button{font:700 14px Heebo,Arial;border-radius:9px;padding:7px 12px;cursor:pointer;border:1.5px solid #d4a64a;background:#d4a64a;color:#042119}#nx-adm button.gh{background:transparent;color:#d4a64a}
-#nx-adm .pn{background:#0a2d23;border:1px solid #24493d;border-radius:14px;padding:14px}#nx-adm .hint{color:#b5c2bb;font-size:13px}`;
+  const css = `#nx-auth{position:fixed;inset:0;z-index:200;background:#1E2724;color:#F2EEE6;display:flex;align-items:center;justify-content:center;padding:16px;font:16px/1.5 Mik,Arial,sans-serif;direction:rtl}
+#nx-auth .bx{width:100%;max-width:380px;background:#232E2A;border:1px solid rgba(216,208,194,.28);border-radius:14px;padding:22px;display:grid;gap:10px}
+#nx-auth h1{margin:0;font-size:26px;font-weight:700}#nx-auth p{margin:0;color:#D8D0C2;font-size:14px}
+#nx-auth input{font:16px Mik,Arial;color:#F2EEE6;background:#1E2724;border:1.5px solid rgba(216,208,194,.28);border-radius:9px;padding:10px 12px;width:100%;box-sizing:border-box;direction:ltr;text-align:right}
+#nx-auth button{font:700 15px Mik,Arial;border-radius:10px;padding:11px 16px;cursor:pointer;border:1px solid #F2EEE6;background:#F2EEE6;color:#1E2724}
+#nx-auth button.gh{background:transparent;color:#F2EEE6;border-color:rgba(242,238,230,.55)}#nx-auth .er{color:#E0A27C;font-size:14px;min-height:1em}
+#nx-bar{position:fixed;bottom:calc(10px + env(safe-area-inset-bottom,0px));inset-inline-start:10px;z-index:150;display:flex;gap:6px;direction:rtl;font:600 13px Mik,Arial}
+#nx-bar button{font:inherit;border-radius:999px;padding:6px 12px;border:1px solid rgba(242,238,230,.55);background:#1E2724;color:#F2EEE6;cursor:pointer}
+#nx-adm{position:fixed;inset:0;z-index:190;background:rgba(2,16,12,.97);color:#F2EEE6;overflow:auto;padding:20px 16px;font:15px/1.5 Mik,Arial,sans-serif;direction:rtl}
+#nx-adm .in{max-width:900px;margin:0 auto;display:grid;gap:14px}#nx-adm table{width:100%;border-collapse:collapse;font-size:14px}#nx-adm td,#nx-adm th{padding:6px;border-bottom:1px solid rgba(216,208,194,.28);text-align:start}
+#nx-adm select,#nx-adm input{font:15px Mik,Arial;color:#F2EEE6;background:#1E2724;border:1.5px solid rgba(216,208,194,.28);border-radius:8px;padding:6px 8px}
+#nx-adm button{font:700 14px Mik,Arial;border-radius:9px;padding:7px 12px;cursor:pointer;border:1px solid #F2EEE6;background:#F2EEE6;color:#1E2724}#nx-adm button.gh{background:transparent;color:#F2EEE6;border-color:rgba(242,238,230,.55)}
+#nx-adm .pn{background:#232E2A;border:1px solid rgba(216,208,194,.28);border-radius:14px;padding:14px}#nx-adm .hint{color:#D8D0C2;font-size:13px}`;
   const LV = [["none", "חסום"], ["view", "צפייה בחלון הראווה בלבד"], ["interact", "שימוש (סוכן, ברוקר, מנטור)"], ["admin", "עריכה (סמנכ״ל, הנהלה)"], ["owner", "בעלים"]];
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   function authBox(mode, msg) {
@@ -185,9 +185,9 @@
     if (!o) { o = document.createElement("div"); o.id = "nx-auth"; document.body.append(o); }
     const h = new URLSearchParams(HASH0.replace(/^#/, ""));
     const join = mode === "join", code = h.get("join") || "", em = h.get("e") || "";
-    o.innerHTML = `<form class="bx" onsubmit="return false"><div style="text-align:center;direction:ltr;line-height:1"><b style="font-size:28px;font-weight:900">NEXSUS</b><br><span style="font-size:11px;letter-spacing:.24em;color:#d4a64a">BUSINESS WORLD</span></div>
+    o.innerHTML = `<form class="bx" onsubmit="return false"><div style="text-align:center;direction:ltr;line-height:1"><b style="font:400 34px Fog,Georgia,serif;letter-spacing:.04em">NEXUS</b><br><span style="font-size:11px;letter-spacing:.34em;color:#D8D0C2">W O R L D</span></div>
       <h1>${join ? "הצטרפות לחדר העסקאות" : "כניסה לחדר העסקאות"}</h1>
-      <p>${join ? "קיבלת הזמנה מ־NEXSUS. בוחרים סיסמה ונכנסים." : "כניסה לסוכנים ולהנהלה. מי שקיבל קישור לעסקה בודדת לא צריך להיכנס."}</p>
+      <p>${join ? "קיבלת הזמנה מ־Nexus World. בוחרים סיסמה ונכנסים." : "כניסה לסוכנים ולהנהלה. מי שקיבל קישור לעסקה בודדת לא צריך להיכנס."}</p>
       ${join ? `<input id="nx-name" placeholder="שם מלא" autocomplete="name">` : ""}
       <input id="nx-email" type="email" placeholder="מייל" autocomplete="email" value="${esc(em)}">
       <input id="nx-pass" type="password" placeholder="${join ? "סיסמה חדשה (8 תווים לפחות)" : "סיסמה"}" autocomplete="${join ? "new-password" : "current-password"}">
@@ -245,13 +245,13 @@
       const { data: c, error } = await sb.rpc("create_invite", { inv_email: em, inv_level: g("nx-i-lv").value });
       if (error) { g("nx-i-out").textContent = error.message; return; }
       const link = `${site}#join=${encodeURIComponent(c)}&e=${encodeURIComponent(em)}`;
-      const text = `הוזמנת לחדר העסקאות של NEXSUS. נכנסים כאן, בוחרים סיסמה ומתחילים:\n${link}\nקוד ההזמנה: ${c}`;
+      const text = `הוזמנת לחדר העסקאות של Nexus World. נכנסים כאן, בוחרים סיסמה ומתחילים:\n${link}\nקוד ההזמנה: ${c}`;
       g("nx-i-out").innerHTML = `<div style="white-space:pre-wrap;direction:rtl">${esc(text)}</div><div style="display:flex;gap:6px;margin-top:6px"><a href="https://wa.me/?text=${encodeURIComponent(text)}" target="_blank" rel="noopener"><button type="button">שליחה בווטסאפ</button></a><button class="gh" type="button" id="nx-i-cp">העתקה</button></div>`;
       g("nx-i-cp").onclick = () => navigator.clipboard && navigator.clipboard.writeText(text);
     };
     g("nx-imp-go").onclick = () => importData(g("nx-imp-j").files[0], [...g("nx-imp-a").files], g("nx-imp-out"));
   }
-  function alertish(t) { const d = document.createElement("div"); d.textContent = t; d.style.cssText = "position:fixed;bottom:60px;left:50%;transform:translateX(-50%);background:#ff8f80;color:#042119;padding:8px 14px;border-radius:9px;z-index:300;font:700 14px Heebo"; document.body.append(d); setTimeout(() => d.remove(), 4000); }
+  function alertish(t) { const d = document.createElement("div"); d.textContent = t; d.style.cssText = "position:fixed;bottom:60px;left:50%;transform:translateX(-50%);background:#E0A27C;color:#1E2724;padding:8px 14px;border-radius:9px;z-index:300;font:700 14px Mik"; document.body.append(d); setTimeout(() => d.remove(), 4000); }
   async function importData(jf, files, out) {
     let n = 0, a = 0, fail = 0;
     if (jf) {
@@ -287,8 +287,8 @@
     const onBody = () => {
       bar();
       if (/(^|[#&])join=/.test(HASH0) && !session) authBox("join");
-      else if (session && member && member.level === "view") { const d = document.createElement("div"); d.style.cssText = "position:fixed;top:0;left:0;right:0;z-index:160;background:#d4a64a;color:#042119;font:700 14px Heebo,Arial;padding:8px 14px;text-align:center;direction:rtl"; d.textContent = "החשבון שלך עוד לא קיבל הרשאה לחדר העסקאות. בקשו מנדב לאשר אותו."; document.body.append(d); }
-      else if (session && member && member.level === "none") { document.body.innerHTML = '<div style="padding:40px;text-align:center;font:18px Heebo;direction:rtl;color:#fcf3e3;background:#042119;min-height:100vh">הגישה שלך לחדר העסקאות הופסקה. לפרטים פנו למנכ״ל.</div>'; }
+      else if (session && member && member.level === "view") { const d = document.createElement("div"); d.style.cssText = "position:fixed;top:0;left:0;right:0;z-index:160;background:#D8D0C2;color:#1E2724;font:700 14px Mik,Arial;padding:8px 14px;text-align:center;direction:rtl"; d.textContent = "החשבון שלך עוד לא קיבל הרשאה לחדר העסקאות. בקשו מנדב לאשר אותו."; document.body.append(d); }
+      else if (session && member && member.level === "none") { document.body.innerHTML = '<div style="padding:40px;text-align:center;font:18px Mik;direction:rtl;color:#F2EEE6;background:#1E2724;min-height:100vh">הגישה שלך לחדר העסקאות הופסקה. לפרטים פנו למנכ״ל.</div>'; }
     };
     if (document.body) onBody(); else document.addEventListener("DOMContentLoaded", onBody);
   })();
