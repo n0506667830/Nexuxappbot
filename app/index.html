@@ -2897,7 +2897,7 @@ async function zLiveMount(list){const slot=$("zl-slot");if(!slot)return;const ls
   if(!zLel){zLel=document.createElement("div");zLel.id="zlmap";zLel.style.cssText="width:100%;height:100%"}
   if(zLel.parentNode!==sl){sl.innerHTML="";sl.appendChild(zLel)}
   if(!zLmap){zLmap=window.L.map(zLel,{zoomControl:true,preferCanvas:false}).setView([32.80,35.02],12);
-    window.L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · גבולות: מנהל התכנון'}).addTo(zLmap);zLmap.attributionControl.setPrefix(false)}
+    window.L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,referrerPolicy:"strict-origin-when-cross-origin",crossOrigin:false,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · גבולות: מנהל התכנון'}).addTo(zLmap);zLmap.attributionControl.setPrefix(false)}
   setTimeout(()=>zLmap&&zLmap.invalidateSize(),30);
   const ids=new Set(list.map(z=>z.id));
   for(const id of Object.keys(zLlay))if(!ids.has(id)){zLmap.removeLayer(zLlay[id]);delete zLlay[id]}
