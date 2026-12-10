@@ -1175,7 +1175,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 </main>
 </div>
 
-<script>
+<script>window.__h0=location.hash</script><script>
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -1819,18 +1819,18 @@ async function dealPdf(x){
 }
 function pdfButton(get,outId,label,opt={}){
   const ex=document.createElement("button");ex.className="btn ghost";ex.type="button";ex.textContent=label;
-  ex.onclick=async()=>{const x=get(),out=$(outId);ex.disabled=true;ex.textContent="מכין PDF…";out.innerHTML=`<div class="panel" style="margin-bottom:12px">מכין את ה־PDF, זה לוקח כמה שניות…</div>`;try{out.scrollIntoView({block:"center",behavior:"smooth"})}catch(e){}
+  ex.onclick=async()=>{const x=get(),out=$(outId);const canF=!ex._save&&!!navigator.canShare&&(()=>{try{return navigator.canShare({files:[new File(["x"],"t.pdf",{type:"application/pdf"})]})}catch(e){return false}})();let pre=(!canF&&!ex._save&&assets&&!opt.noLink)?window.open("about:blank","_blank"):null;if(pre){try{pre.document.write('<meta charset="utf-8"><p dir="rtl" style="font:20px Arial,sans-serif;padding:30px">מכין את ה-PDF ופותח את ווטסאפ…</p>')}catch(e){}}ex.disabled=true;ex.textContent="מכין PDF…";out.innerHTML=`<div class="panel" style="margin-bottom:12px">מכין את ה־PDF, זה לוקח כמה שניות…</div>`;try{out.scrollIntoView({block:"center",behavior:"smooth"})}catch(e){}
     let step="בניית הקובץ";
     try{const blob=await Promise.race([(opt.build||dealPdf)(x),new Promise((_,no)=>setTimeout(()=>no({code:"timeout",message:"עבר יותר מדי זמן"}),45000))]);
       step="שמירה";const fn=`NEXSUS-${opt.prefix||""}${(x.address||"deal").replace(/[^\p{L}\p{N}]+/gu,"-")}.pdf`;
       {const file=new File([blob],fn,{type:"application/pdf"}),txt=opt.build?(opt.shareText||""):dealMsg(x,true);
-       if(!ex._save&&navigator.canShare&&(()=>{try{return navigator.canShare({files:[file]})}catch(e){return false}})()){
+       if(!ex._save&&navigator.canShare&&(()=>{try{return navigator.canShare({files:[file]})}catch(e){return false}})()){try{await navigator.share({files:[file],title:fn,text:txt});out.innerHTML=`<div class="panel" style="margin-bottom:12px"><b>נשלח.</b> אפשר לשלוח שוב בלחיצה על הכפתור.</div>`;ex.disabled=false;ex.textContent=label;return}catch(e){if(e&&e.name==="AbortError"){out.innerHTML="";ex.disabled=false;ex.textContent=label;return}}
         out.innerHTML=`<div class="panel" style="margin-bottom:12px"><b>ה־PDF מוכן.</b> לוחצים "שליחה לווטסאפ", בוחרים ווטסאפ ואת הנמען, והקובץ יוצא עם ההודעה.<div class="row" style="margin-top:8px"><button class="btn" type="button" data-sh="1" style="background:var(--stone);border-color:var(--stone);color:var(--pine)">📲 שליחה לווטסאפ</button><button class="btn ghost" type="button" data-sv="1">שמירה כקובץ במקום</button></div></div>`;
         out.querySelector("[data-sh]").onclick=async()=>{try{await navigator.share({files:[file],title:fn,text:txt})}catch(e){if(!(e&&e.name==="AbortError")){out.insertAdjacentHTML("beforeend",`<div class="hint" style="color:var(--bad)">המכשיר לא נתן לפתוח את תפריט השיתוף מתוך האפליקציה (${esc(e&&e.name||"")}). שומר את הקובץ במקום…</div>`);console.error("share",e);setTimeout(()=>{ex._save=1;ex.click()},1200)}}};
         out.querySelector("[data-sv]").onclick=()=>{ex._save=1;ex.click()};
         ex.disabled=false;ex.textContent=label;return}
        ex._save=0}
-      const dl=await (C&&C.use?C.use("downloads"):null);let saved=false,dlErr=null;
+      if(pre){try{step="העלאה";const txt=opt.build?(opt.shareText||""):dealMsg(x,true);const r=await assets.upload(new File([blob],fn,{type:"application/pdf"}));const link=/^https:/.test(r.url||"")?r.url:(window.NEXSUS_APP_URL||location.origin+"/")+"#pdf-"+r.id;const wa="https://wa.me/?text="+encodeURIComponent((txt?txt+"\n\n":"")+"תיק העסקה (PDF): "+link);pre.location.href=wa;out.innerHTML=`<div class="panel" style="margin-bottom:12px"><b>ווטסאפ נפתח בלשונית חדשה</b> עם ההודעה וקישור לתיק העסקה (PDF). בוחרים את הנמען ושולחים. מי שלוחץ על הקישור רואה את ה-PDF, בלי גישה למערכת.<div class="row" style="margin-top:8px"><a class="btn" href="${esc(wa)}" target="_blank" rel="noopener" style="text-decoration:none">פתיחת ווטסאפ שוב</a><a class="btn ghost" href="${esc(link)}" target="_blank" rel="noopener" style="text-decoration:none">צפייה ב-PDF</a><button class="btn ghost" type="button" data-sv="1">שמירה כקובץ במקום</button></div></div>`;out.querySelector("[data-sv]").onclick=()=>{ex._save=1;ex.click()};ex.disabled=false;ex.textContent=label;return}catch(e){try{pre.close()}catch(_){}pre=null}}const dl=await (C&&C.use?C.use("downloads"):null);let saved=false,dlErr=null;
       if(dl){try{await dl.save({filename:fn,data:blob});saved=true}catch(e){if(e&&e.code==="declined")throw e;dlErr=e}}
       if(!saved){ // fallback, e.g. the phone app: store the PDF and open it, so it can be shared from the phone's own share menu
         step="העלאה";if(!assets)throw dlErr||{code:"unavailable",message:"downloads"};
@@ -1839,7 +1839,7 @@ function pdfButton(get,outId,label,opt={}){
         ex.disabled=false;ex.textContent=label;return;
       }
       out.innerHTML=opt.done?opt.done(""):`<div class="panel" style="margin-bottom:12px"><b>תיק העסקה נשמר כ־PDF.</b> עכשיו פותחים ווטסאפ, בוחרים את הנמען ומצרפים את הקובץ להודעה. הנמען מקבל רק את העסקה הזו, בלי גישה למערכת.<div style="margin-top:8px">${waShare(dealMsg(x,true),"פתיחת ווטסאפ עם הודעה מוכנה")}</div></div>`;
-    }catch(e){const c=e&&e.code||"";
+    }catch(e){if(pre){try{pre.close()}catch(_){}}const c=e&&e.code||"";
       out.innerHTML=`<div class="panel" style="margin-bottom:12px;border-color:var(--bad)">${c==="declined"?"ההורדה בוטלה.":c==="host_unavailable"?"האפליקציה בטלפון לא יכולה לשמור קבצים. פתחו את חדר העסקאות בדפדפן או במחשב כדי להוריד את ה־PDF.":c==="unavailable"||c==="not_granted"?"שמירת קבצים לא זמינה בתצוגה הזו. פתחו את חדר העסקאות ב־claude.ai בדפדפן.":"ה־PDF לא נוצר."} <span class="hint">(שלב: ${esc(step)}${c?" · "+esc(c):""}${e&&e.message?" · "+esc(String(e.message).slice(0,120)):""})</span></div>`;console.error("pdf",step,e)}
     ex.disabled=false;ex.textContent=label};
   return ex;
@@ -3208,6 +3208,7 @@ buildForm();fillForm(BLANK);renderPreview();
 {const lab=$("f-comps").closest("label");lab.insertAdjacentHTML("afterend",`<div class="row" style="margin-top:6px;align-items:center"><label class="btn ghost" style="cursor:pointer">ייבוא קובץ מרשות המיסים (Excel / CSV)<input type="file" id="f-compsfile" accept=".xlsx,.xls,.csv" hidden></label><span class="hint" id="f-compsmsg" style="margin:0">באתר רשות המיסים: מחפשים את הרחוב או השכונה, מורידים את העסקאות לאקסל ומעלים כאן. המערכת לוקחת שנתיים אחורה ושטח דומה (עד 25% מהנכס).</span></div>`);
   $("f-compsfile").onchange=async e=>{const f=e.target.files[0];if(!f)return;const m=$("f-compsmsg");m.textContent="קורא את הקובץ…";try{const r=await importComps(f);m.textContent=r.n?`נוספו ${r.n} עסקאות דומות (${r.skipped} לא התאימו: ישנות, שטח שונה או בלי מחיר). באנליזה: שטח ±10 מ״ר, לפי המחיר החציוני למ״ר.`:"לא נמצאו עסקאות מתאימות בקובץ."}catch(err){m.textContent="הקובץ לא נקרא: "+(err&&err.message||"")}e.target.value=""}}
 $("b-act").prepend(pdfButton(()=>{const f={...readForm(),photos,docs,id:editingId||""};return myVer?mineAs(f):f},"b-ext","📲 PDF לווטסאפ"));
+if(/^#pdf-[a-z0-9]{8,64}$/i.test(window.__h0||location.hash)){const pid=(window.__h0||location.hash).slice(5);document.body.insertAdjacentHTML("afterbegin",'<div style="position:fixed;inset:0;z-index:300;background:#1E2724;color:#F2EEE6;display:flex;align-items:center;justify-content:center;font:20px Mik,Arial,sans-serif;direction:rtl">פותח את תיק העסקה…</div>');(async()=>{try{if(window.claude&&window.claude.use)await window.claude.use("user")}catch(e){}location.replace("/_blob/"+encodeURIComponent(pid))})()}
 const h0=location.hash.slice(1);if(parseShop())enterShop();else show(VIEWS.includes(h0)&&h0!=="deal"?h0:"me");
 boot();
 }
