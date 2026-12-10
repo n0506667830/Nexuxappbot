@@ -1523,7 +1523,7 @@ function msGet(d){const k=msKey(d);if(msCache.has(k))return Promise.resolve(msCa
 function msCap(d,r){const z=r&&r.z;const nm=z&&z.name?esc(z.name):"";
   if(r&&r.loc)return `${nm?nm+" · ":""}${esc(d.address||"")}${d.city?", "+esc(d.city):""}. ${r.loc.how==="pin"?"המיקום סומן ידנית על המפה.":"הבניין זוהה לפי מספר הבית במפת המתחמים."}`;
   return `${nm||"המתחם"}: גבול המתחם מסומן במפה. המיקום המדויק של הבניין לא זוהה, ולכן אין חץ.`}
-function msCanPin(d){try{return !!(d&&d.id&&db&&me&&typeof canEdit==="function"&&canEdit(d))}catch(e){return false}}
+function msCanPin(d){try{if(document.body.classList.contains("shop"))return false;return !!(d&&d.id&&db&&me&&typeof canEdit==="function"&&canEdit(d))}catch(e){return false}}
 function msHTML(d){if(!d)return "";const z=hotZone(d);const k=msKey(d);const has=msCache.has(k),r=has?msCache.get(k):null;
   if(!zGeo(z)&&!(+d.lat&&+d.lng)){return msCanPin(d)?`<div class="mspin-only" data-msbox="${esc(d.id)}"><button class="btn ghost" type="button" data-mspin="${esc(d.id)}">📍 סימון הנכס על המפה, כדי שתמונת המיקום תצורף לתוכנית</button></div>`:""}
   if(!has){setTimeout(()=>msGet(d).then(()=>msRefresh(d)),0)}
