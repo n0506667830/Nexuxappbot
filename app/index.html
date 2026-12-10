@@ -1572,7 +1572,7 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
    or as a deal-room link that opens on the videos tab (only for deals visible to outsiders). Max 50MB per file (storage limit). */
 const VID_MAX=50*1024*1024;
 const vidN=x=>(x&&Array.isArray(x.videos)?x.videos.length:0);
-function vidPlayer(v,i){return `<figure class="vid"><video controls playsinline preload="metadata" src="/_blob/${encodeURIComponent(v.id)}#t=0.1"></video><figcaption>${esc(v.name||("סרטון "+(i+1)))}</figcaption></figure>`}
+function vidPlayer(v,i){return `<figure class="vid"><video controls playsinline preload="metadata">${v.webm?`<source src="/_blob/${encodeURIComponent(v.webm)}#t=0.1" type="video/webm">`:""}<source src="/_blob/${encodeURIComponent(v.id)}#t=0.1"${v.type&&!/quicktime/.test(v.type)?` type="${esc(v.type)}"`:""}></video><figcaption>${esc(v.name||("סרטון "+(i+1)))}</figcaption></figure>`}
 function renderVideos(x,editable,pub){const vs=(x&&x.videos)||[];
   let h=`<article class="doc"><div class="hd"><div class="logo"><b>NEXUS</b><i>WORLD</i></div></div><div class="in"><h3>סרטוני הנכס</h3>`;
   if(editable)h+=`<div class="row" style="justify-content:center;margin:12px 0"><label class="btn" style="display:inline-flex;align-items:center" id="vid-lbl">🎬 העלאת סרטונים<input type="file" id="vid-in" accept="video/*" multiple hidden></label></div><p class="note" style="text-align:center" id="vid-msg">עד 50MB לסרטון (בערך דקה וחצי בטלפון).</p>`;
