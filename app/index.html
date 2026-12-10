@@ -980,6 +980,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 .hotrec{margin:10px 0;border:2px solid #A9643A;border-radius:14px;padding:10px;background:rgba(169,100,58,.06)}.hotrec-t{font-weight:700;color:#A9643A;margin-bottom:4px}
 .hotrec-b{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.hotrec-s{display:flex;flex-direction:column}.sigf{font-family:"Great Vibes",cursive;font-size:34px;line-height:1.1;direction:ltr;color:var(--ink,#1E2724)}
 .hotrec-s small{color:var(--mist)}.nsold{margin-top:8px}.nsold summary{cursor:pointer;color:var(--mist);font-size:13px}
+.zl-hnw{background:none;border:0}.zl-hn{display:inline-block;transform:translate(-50%,-50%);background:#F2EEE6;border:1.5px solid #1E2724;border-radius:5px;padding:0 4px;font:700 11px/16px Mik,Arial,sans-serif;color:#1E2724;white-space:nowrap;box-shadow:0 1px 2px rgba(0,0,0,.25)}.zl-hnhint{background:rgba(30,39,36,.85);color:#F2EEE6;padding:4px 8px;border-radius:6px;font:12px Mik,Arial,sans-serif}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap">
 
@@ -1453,6 +1454,19 @@ document.addEventListener("click",async e=>{const t=e.target;if(!t||!t.id)return
   if(t.id==="room-save"){const hide=[...document.querySelectorAll("[data-roomshow]")].filter(c=>!c.checked).map(c=>c.dataset.roomshow),notes={};document.querySelectorAll("[data-roomnote]").forEach(a=>{const v=a.value.trim();if(v)notes[a.dataset.roomnote]=v.slice(0,1500)});
     t.disabled=true;try{await db.doc("profiles/"+me).update({roomHide:hide,roomNotes:notes,updatedAt:Date.now()});Object.assign(profiles[me]||{},{roomHide:hide,roomNotes:notes});toast("החדר נשמר")}catch(err){toast("השמירה נכשלה")}t.disabled=false}});
 const roomNoteHTML=d=>d.roomNote?`<div class="box" style="margin:12px 0"><b>${esc(d.agentName||"")} על העסקה:</b> ${esc(d.roomNote)}</div>`:"";
+/* v93.2 (nadav 2026-12-10): house numbers drawn on the live map. z.geo.h = [[lat,lng,number,street]] for every addressed building inside the plan line (OSM).
+   Shown from zoom 17 for compounds in view; the compound fill turns light at that zoom so buildings and numbers show through. */
+const ZL_HNZ=17;let zLhn=null;
+const _zLsty0=zLsty;zLsty=function(z,sel){const s=_zLsty0(z,sel);if(zLmap&&zLmap.getZoom&&zLmap.getZoom()>=ZL_HNZ)return {...s,fillOpacity:Math.min(s.fillOpacity==null?.35:s.fillOpacity,sel?.14:.08)};return s};
+function zLhnDraw(){if(!zLmap||!window.L)return;const L=window.L;if(!zLhn)zLhn=L.layerGroup().addTo(zLmap);zLhn.clearLayers();const zm=zLmap.getZoom(),hint=document.getElementById("zl-hnhint");
+  for(const z of zones){const ly=zLlay[z.id];if(ly)ly.setStyle(zLsty(z,z.id===zSel))}
+  if(hint)hint.hidden=zm>=ZL_HNZ;if(zm<ZL_HNZ)return;const vb=zLmap.getBounds().pad(.2);
+  for(const z of zones){const g=zGeo(z);if(!g||!(g.h||[]).length)continue;const ly=zLlay[z.id];if(ly&&!vb.intersects(ly.getBounds()))continue;const seen=[];
+    for(const [la,lo,n,st] of g.h){if(!vb.contains([la,lo]))continue;if(seen.some(([a,b,m])=>m===n&&Math.abs(a-la)<.00006&&Math.abs(b-lo)<.00006))continue;seen.push([la,lo,n]);
+      L.marker([la,lo],{interactive:true,keyboard:false,icon:L.divIcon({className:"zl-hnw",html:`<span class="zl-hn" title="${esc((st?st+" ":"")+n)}">${esc(n)}</span>`,iconSize:null})}).bindTooltip(esc((st?st+" ":"")+n),{direction:"top"}).addTo(zLhn)}}}
+const _zLiveMount0=zLiveMount;zLiveMount=async function(list){const r=await _zLiveMount0(list);if(zLmap&&!zLmap.__hn){zLmap.__hn=1;zLmap.on("zoomend moveend",()=>{clearTimeout(zLmap.__hnT);zLmap.__hnT=setTimeout(zLhnDraw,120)});
+    const L=window.L,C=L.Control.extend({onAdd(){const d=L.DomUtil.create("div","zl-hnhint");d.id="zl-hnhint";d.textContent="מתקרבים למתחם כדי לראות את מספרי הבתים";return d}});new C({position:"bottomleft"}).addTo(zLmap)}
+  zLhnDraw();return r};
 
 /* target price (nadav 2026-12-04): the asking price at which the deal reaches the NEXSUS buy threshold (75) */
 function nexTarget(d){const P=+d.price;if(!(P>0))return null;const at=p=>score({...d,price:p}).total;
@@ -2983,7 +2997,7 @@ function zLfocus(id,o){o=o||{};const z=zones.find(x=>x.id===id);if(!z)return;con
   if(prev&&zLlay[prev]){const pz=zones.find(x=>x.id===prev);if(pz)zLlay[prev].setStyle(zLsty(pz,false))}
   document.querySelectorAll("#zl-list .zl-it.on").forEach(n=>n.classList.remove("on"));const it=document.querySelector(`#zl-list [data-zli="${CSS.escape(id)}"]`);if(it){it.classList.add("on");if(o.fromMap)it.scrollIntoView({block:"nearest",behavior:"smooth"})}
   const ly=zLlay[id];if(!ly||!zLmap){if(o.popup||o.click)toast("למתחם הזה עוד אין גבול תוכנית על המפה");return}
-  ly.setStyle(zLsty(z,true));ly.bringToFront();if(o.fly!==false)zLmap.flyToBounds(ly.getBounds(),{padding:[50,50],maxZoom:17,duration:.6});if(o.popup)setTimeout(()=>ly.openPopup(),o.fly===false?0:650)}
+  ly.setStyle(zLsty(z,true));ly.bringToFront();if(o.fly!==false)zLmap.flyToBounds(ly.getBounds(),{padding:[50,50],maxZoom:18,duration:.6});if(o.popup)setTimeout(()=>ly.openPopup(),o.fly===false?0:650)}
 document.addEventListener("mouseover",e=>{const it=e.target.closest&&e.target.closest("#zl-list [data-zli]");if(!it||!matchMedia("(hover:hover)").matches)return;const id=it.dataset.zli;if(id===zSel)return;clearTimeout(zLhov);zLhov=setTimeout(()=>zLfocus(id,{popup:false}),140)});
 document.addEventListener("click",e=>{const it=e.target.closest&&e.target.closest("#zl-list [data-zli]");if(!it)return;zLfocus(it.dataset.zli,{popup:true,click:true});if(matchMedia("(max-width:760px)").matches){const s=$("zl-slot");if(s)s.scrollIntoView({block:"start",behavior:"smooth"})}});
 document.addEventListener("keydown",e=>{if(e.key!=="Enter")return;const it=e.target.closest&&e.target.closest("#zl-list [data-zli]");if(it){e.preventDefault();zLfocus(it.dataset.zli,{popup:true,click:true})}});
