@@ -1128,6 +1128,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 </ul><p class="hint" style="margin:8px 0 0">זה מידע כללי ולא ייעוץ משפטי. <a href="https://www.kolzchut.org.il/he/%D7%A9%D7%90%D7%9C%D7%95%D7%AA_%D7%95%D7%AA%D7%A9%D7%95%D7%91%D7%95%D7%AA_%D7%91%D7%A0%D7%95%D7%A9%D7%90_%D7%96%D7%9B%D7%95%D7%99%D7%95%D7%AA_%D7%93%D7%99%D7%99%D7%A8%D7%99%D7%9D_%D7%91%D7%94%D7%AA%D7%97%D7%93%D7%A9%D7%95%D7%AA_%D7%A2%D7%99%D7%A8%D7%95%D7%A0%D7%99%D7%AA" target="_blank" rel="noopener" style="color:var(--gold2)">פירוט מלא בכל־זכות</a></p></div>
 </div></section>
 <section class="band" id="v-shop" hidden></section>
+<section class="band" id="v-client" hidden></section>
 
 <section class="band" id="v-me" hidden>
   <div id="me-body"><div class="empty">האזור האישי נטען כשחדר העסקאות פתוח ב־claude.ai עם חשבון מחובר.</div></div>
@@ -1575,7 +1576,7 @@ function vidPlayer(v,i){return `<figure class="vid"><video controls playsinline 
 function renderVideos(x,editable,pub){const vs=(x&&x.videos)||[];
   let h=`<article class="doc"><div class="hd"><div class="logo"><b>NEXUS</b><i>WORLD</i></div></div><div class="in"><h3>סרטוני הנכס</h3>`;
   if(editable)h+=`<div class="row" style="justify-content:center;margin:12px 0"><label class="btn" style="display:inline-flex;align-items:center" id="vid-lbl">🎬 העלאת סרטונים<input type="file" id="vid-in" accept="video/*" multiple hidden></label></div><p class="note" style="text-align:center" id="vid-msg">עד 50MB לסרטון (בערך דקה וחצי בטלפון).</p>`;
-  h+=vs.length?`<div class="vids">${vs.map((v,i)=>`<div>${vidPlayer(v,i)}<div class="row" style="gap:6px;justify-content:center;margin-top:4px"><button class="btn ghost" type="button" data-vsend="${esc(x.id)}:${i}">📲 שליחה הלאה</button><a class="btn ghost" style="text-decoration:none" href="/_blob/${encodeURIComponent(v.id)}" download="${esc(v.name||"video.mp4")}">הורדה</a>${editable?`<button class="btn ghost" type="button" data-vrm="${i}" style="color:var(--bad)">הסרה</button>`:""}</div></div>`).join("")}</div>`
+  h+=vs.length?`<div class="vids">${vs.map((v,i)=>`<div>${vidPlayer(v,i)}<div class="row" style="gap:6px;justify-content:center;margin-top:4px">${pub==="client"?"":`<button class="btn ghost" type="button" data-vsend="${esc(x.id)}:${i}">📲 שליחה הלאה</button>`}<a class="btn ghost" style="text-decoration:none" href="/_blob/${encodeURIComponent(v.id)}" download="${esc(v.name||"video.mp4")}">הורדה</a>${editable?`<button class="btn ghost" type="button" data-vrm="${i}" style="color:var(--bad)">הסרה</button>`:""}</div></div>`).join("")}</div>`
     :`<p class="note" style="text-align:center;padding:30px 0">עוד לא הועלו סרטונים.</p>`;
   return h+`<div id="vid-out"></div></div></article>`}
 function vidPlanHTML(d){const vs=(d&&d.videos)||[];if(!vs.length)return "";
@@ -1599,6 +1600,46 @@ function vidWire(x,redraw){const inp=document.getElementById("vid-in"),msg=docum
     redraw()};
   document.querySelectorAll("[data-vrm]").forEach(b=>b.onclick=async()=>{if(!b.dataset.sure){b.dataset.sure=1;b.textContent="בטוח? לחצו שוב";return}
     const vs=[...(x.videos||[])];vs.splice(+b.dataset.vrm,1);try{await db.collection("deals").doc(x.id).update({videos:vs,updatedAt:Date.now()});x.videos=vs;try{syncPublic(x.id,x)}catch(e){}redraw()}catch(err){toast("ההסרה נכשלה")}})}
+
+
+/* v97 (nadav 2026-12-10): a client page. One button on a deal makes a link (#c-<token>, 24 random characters) that opens ONE page with
+   that deal only: plan, analysis, photos, videos, documents, PDF download. View only, no other data, the sharing agent as contact.
+   Data comes from the server function share_get(token) (supabase/client-page.sql), which strips internal fields; the link can be switched off. */
+let clientTok=null,clientData=null,clientTab="plan";
+const parseClient=()=>{const m=String(window.__h0x||location.hash).match(/^#c-([a-z0-9]{20,64})$/);return m?m[1]:null};
+const clientUrl=t=>`${APP_URL}#c-${t}`;
+const shareTok=()=>{const a=new Uint8Array(24);crypto.getRandomValues(a);return [...a].map(b=>"abcdefghijkmnpqrstuvwxyz23456789"[b%32]).join("")};
+async function enterClient(){clientTok=parseClient();window.__h0x=null;document.body.classList.add("shop");for(const x of VIEWS){const e=$("v-"+x);if(e)e.hidden=true}
+  const vs=$("v-shop");if(vs)vs.hidden=true;const box=$("v-client");box.hidden=false;box.innerHTML='<div class="empty">פותח את דף העסקה…</div>';window.scrollTo(0,0);
+  try{if(!window.__sb){box.innerHTML='<div class="empty">דף הלקוח נפתח באתר של Nexus World.</div>';return}
+    const {data,error}=await window.__sb.rpc("share_get",{tok:clientTok});if(error)throw error;clientData=data||null}catch(e){clientData=null}
+  renderClient()}
+function renderClient(){const box=$("v-client");if(!box||!clientTok)return;
+  if(!clientData||!clientData.deal){box.innerHTML='<div class="empty" style="margin-top:30px">הקישור הזה כבר לא פעיל. לפרטים פנו לסוכן ששלח לכם אותו.</div>';return}
+  const ag=clientData.agent||{},d={...clientData.deal,agentName:ag.name||"Nexus World",agentPhone:ag.phone||""};
+  const tabs=[["plan","תוכנית עסקית"],["analysis","תמורות ואנליזה"],["photos",`תמונות (${(d.photos||[]).length})`],["videos",`🎬 סרטונים (${vidN(d)})`],["docs","מסמכי נכס"]];
+  box.innerHTML=`<div class="panel" style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between"><div><div class="hint" style="margin:0">Nexus World · עסקה שנשלחה אליך</div><h1 style="margin:0">${esc(d.address||"")}${d.city?", "+esc(d.city):""}</h1>
+    <div class="row" style="gap:6px;margin-top:4px">${extraTags(d)}<span class="tag">הסוכן: ${esc(d.agentName)}</span>${d.agentPhone?`<span class="tag">${esc(d.agentPhone)}</span>`:""}</div></div>
+    <div class="row" id="c-act" style="gap:6px">${waBtn(d.agentPhone,`היי ${d.agentName}, ראיתי את הנכס ב${d.address||""}, ${d.city||""}. אשמח לפרטים.`,"שאלה לסוכן בווטסאפ")}</div></div>
+  <div id="c-ext"></div><div class="panel" style="margin:12px 0">${scoreHTML0(d,{pub:1})}</div>
+  <div class="tabs" id="c-tabs">${tabs.map(([k,n])=>`<button type="button" data-cp="${k}" aria-selected="${clientTab===k}">${n}</button>`).join("")}</div>
+  <div>${clientTab==="plan"?renderPlan(d):clientTab==="analysis"?renderAnalysis(d):clientTab==="docs"?renderDocs(d.docs,false):clientTab==="videos"?renderVideos(d,false,"client"):renderPhotos(d.photos||[],false)}</div>
+  <p class="hint" style="margin-top:20px">הדף לצפייה בלבד. אין באמור הבטחה לתשואה או ייעוץ השקעות. לכל שאלה: ${esc(d.agentName)}${d.agentPhone?" · "+esc(d.agentPhone):""}</p>`;
+  $("c-act").prepend(pdfButton(()=>d,"c-ext","הורדת התיק (PDF)",{noLink:1}))}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-cp]");if(b){clientTab=b.dataset.cp;renderClient()}});
+window.addEventListener("hashchange",()=>{if(parseClient()){clientTab="plan";enterClient()}});
+/* deal page: make / list / switch off client links (each member manages the links they made, kept under private/<me>/shares) */
+async function clientPanel(x){const out=$("d-ext");if(!out||!db||!me)return;const my=profiles[me]||{};
+  let mine=[];try{const r=await db.collection("private/"+me+"/shares").get();mine=r.docs.map(q=>({id:q.id,...q.data()})).filter(q=>q.dealId===x.id&&!q.off).sort((a,b)=>(b.at||0)-(a.at||0))}catch(e){}
+  const msg=t=>`${x.address||""}, ${x.city||""}: כל פרטי העסקה במקום אחד (תוכנית עסקית, אנליזה, תמונות, סרטונים ומסמכים):\n${clientUrl(t)}`;
+  out.innerHTML=`<div class="panel" style="margin-bottom:12px"><b>דף ללקוח</b><p class="hint" style="margin:4px 0 8px">קישור לדף אחד עם העסקה הזו בלבד: תוכנית עסקית, אנליזה, תמונות, סרטונים, מסמכים והורדת PDF. הלקוח רק צופה ומוריד, בלי גישה למערכת ובלי פרטים של סוכנים אחרים. איש הקשר בדף: ${esc(my.name||"את/ה")}${my.phone?" · "+esc(my.phone):""}.</p>
+   <div class="row" style="gap:6px"><button class="btn" type="button" id="c-new">יצירת קישור חדש</button></div>
+   ${mine.length?`<div style="margin-top:10px;display:grid;gap:8px">${mine.map(q=>`<div style="border-top:1px solid var(--line);padding-top:8px"><div class="hint" style="overflow-wrap:anywhere;margin:0">${esc(clientUrl(q.id))}</div><div class="row" style="gap:6px;margin-top:4px">${waShare(msg(q.id),"שליחה בווטסאפ")}<a class="btn ghost" href="${esc(clientUrl(q.id))}" target="_blank" rel="noopener" style="text-decoration:none">צפייה כמו הלקוח</a><button class="btn ghost" type="button" data-coff="${esc(q.id)}" style="color:var(--bad)">ביטול הקישור</button></div></div>`).join("")}</div>`:""}</div>`;
+  $("c-new").onclick=async()=>{const b=$("c-new");b.disabled=true;const t=shareTok(),now=Date.now();const ver=(myVers[x.id]&&myVers[x.id].data)||null;
+    try{await db.collection("shares").doc(t).set({dealId:x.id,agent:{name:my.name||"",phone:my.phone||""},...(ver?{ver}:{}),by:me,at:now,off:false});
+      await db.collection("private/"+me+"/shares").doc(t).set({dealId:x.id,addr:`${x.address||""}, ${x.city||""}`,at:now});toast("הקישור מוכן");clientPanel(x)}catch(e){b.disabled=false;toast("יצירת הקישור נכשלה")}};
+  out.querySelectorAll("[data-coff]").forEach(b=>b.onclick=async()=>{if(!b.dataset.sure){b.dataset.sure=1;b.textContent="בטוח? הלקוח לא יוכל לפתוח את הדף";return}
+    try{await db.collection("shares").doc(b.dataset.coff).update({off:true,offAt:Date.now()});await db.collection("private/"+me+"/shares").doc(b.dataset.coff).update({off:true});toast("הקישור בוטל");clientPanel(x)}catch(e){toast("הביטול נכשל")}})}
 
 /* target price (nadav 2026-12-04): the asking price at which the deal reaches the NEXSUS buy threshold (75) */
 function nexTarget(d){const P=+d.price;if(!(P>0))return null;const at=p=>score({...d,price:p}).total;
@@ -1877,7 +1918,7 @@ async function boot(){
     db.collection("news").onSnapshot(s=>{newsAll=s.docs.map(x=>({id:x.id,...x.data()}));renderTicker();if(!$("v-news").hidden)renderNews()},()=>{});
     db.collection("compounds").onSnapshot(s=>{zones=s.docs.map(x=>({id:x.id,...x.data()}));renderZones();zHint();zFillCalc()},()=>{});
     db.collection("public").onSnapshot(s=>{pubDeals=s.docs.map(x=>({id:x.id,...x.data()}));renderShop()},()=>{});
-    if(user&&user.can){try{if((await user.can("data.write"))===false){viewOnly=true;if(!shop)enterShop()}}catch(e){}}if(shop)renderShop();
+    if(user&&user.can){try{if((await user.can("data.write"))===false){viewOnly=true;if(!shop&&!clientTok)enterShop()}}catch(e){}}if(shop)renderShop();
     db.collection("profiles").onSnapshot(s=>{const bl=s.docs.find(x=>x.id==="_blocked");blockedIds=new Set(((bl&&bl.data().ids)||[]));profiles=Object.fromEntries(s.docs.filter(x=>x.id!=="_blocked").map(x=>[x.id,x.data()]));applyBlocked();if(!realOwner)isOwner=finAll&&(profiles[me]||{}).rank==="סמנכ״ל";refilter();subXs();renderMe();renderDeals();renderInvestors();renderShop();if(pendingDeal&&(deals.some(d=>d.id===pendingDeal)||watchDeals.some(d=>d.id===pendingDeal))){const p=pendingDeal;pendingDeal=null;openDeal(p)}else if(curDeal)openDeal(curDeal,true);runMatchReqs();reMatch()},()=>{});
     subXs();
     if(me){db.collection("private/"+me+"/contacts").onSnapshot(s=>{myContacts=s.docs.map(x=>({id:x.id,...x.data()}));renderMe()},()=>{});
@@ -2109,6 +2150,7 @@ function openDeal(id,keep){
   <div class="panel"><h2>הסוכן והעסקה</h2><p style="margin:0"><b>${esc(agentOf(x))}</b>${x.agentPhone?`<br>${esc(x.agentPhone)}`:""}</p><div class="row" style="gap:6px;margin-top:8px"><span class="tag gold">${esc((ATYPES.find(t=>t[0]===x.assetType)||[,"דירה בבניין דירות"])[1])}</span><span class="tag">${esc(stLabel(x))}</span>${extraTags(x)}${agrTag(x)||'<span class="tag">ללא הסכם חתום</span>'}<span class="tag">${esc((VIS.find(v=>v[0]===(x.visibility||"brokers"))||[,""])[1])}</span></div>${x.status==="market"&&(x.coopName||x.coopPhone)?`<p class="hint" style="margin-top:8px"><b>${esc(x.marketSrc||"מתווך")}:</b> ${esc([x.coopName,x.coopPhone,x.coopFee?"עמלה "+x.coopFee:""].filter(Boolean).join(" · "))} <span class="tag">פנימי, לא נשלח ללקוח</span></p>`:""}${x.status==="market"&&x.marketLink?`<p class="hint">מקור: ${esc(x.marketLink)}</p>`:""}${x.agreeNote?`<p class="hint">${esc(x.agreeNote)}</p>`:""}</div></aside></div>`;
   const act=$("d-act");act.insertAdjacentHTML("beforeend",waShare(dealMsg(x),"שיתוף לברוקר נקסוס (קישור למערכת)"));
   {const mv=myVers[x.id];
+   if(me&&db&&!viewOnly){const cb=document.createElement("button");cb.className="btn";cb.type="button";cb.textContent="🔗 דף ללקוח";cb.onclick=()=>clientPanel(x);act.append(cb)}
    act.append(pdfButton(()=>mineAs(verOf(x)),"d-ext",mv?"📲 שליחת PDF בווטסאפ (הגרסה שלי)":"📲 שליחת PDF בווטסאפ"));
    if(me){const eb=document.createElement("button");eb.className="btn ghost";eb.type="button";eb.textContent=mv?"✏️ עריכת הגרסה שלי":"✏️ הגרסה שלי (עריכה לשליחה)";eb.onclick=()=>{editMine(x);show("build")};act.append(eb);
     if(mv){act.insertAdjacentHTML("beforeend",`<span class="hint" style="align-self:center">יש לך גרסה אישית של התוכנית (עודכנה ${new Date(mv.updatedAt||0).toLocaleDateString("he-IL")}). רק את/ה רואה אותה, והמקור לא השתנה.</span>`);
@@ -3209,7 +3251,7 @@ buildForm();fillForm(BLANK);renderPreview();
   $("f-compsfile").onchange=async e=>{const f=e.target.files[0];if(!f)return;const m=$("f-compsmsg");m.textContent="קורא את הקובץ…";try{const r=await importComps(f);m.textContent=r.n?`נוספו ${r.n} עסקאות דומות (${r.skipped} לא התאימו: ישנות, שטח שונה או בלי מחיר). באנליזה: שטח ±10 מ״ר, לפי המחיר החציוני למ״ר.`:"לא נמצאו עסקאות מתאימות בקובץ."}catch(err){m.textContent="הקובץ לא נקרא: "+(err&&err.message||"")}e.target.value=""}}
 $("b-act").prepend(pdfButton(()=>{const f={...readForm(),photos,docs,id:editingId||""};return myVer?mineAs(f):f},"b-ext","📲 PDF לווטסאפ"));
 if(/^#pdf-[a-z0-9]{8,64}$/i.test(window.__h0||location.hash)){const pid=(window.__h0||location.hash).slice(5);document.body.insertAdjacentHTML("afterbegin",'<div style="position:fixed;inset:0;z-index:300;background:#1E2724;color:#F2EEE6;display:flex;align-items:center;justify-content:center;font:20px Mik,Arial,sans-serif;direction:rtl">פותח את תיק העסקה…</div>');(async()=>{try{if(window.claude&&window.claude.use)await window.claude.use("user")}catch(e){}location.replace("/_blob/"+encodeURIComponent(pid))})()}
-const h0=location.hash.slice(1);if(parseShop())enterShop();else show(VIEWS.includes(h0)&&h0!=="deal"?h0:"me");
+window.__h0x=window.__h0;const h0=location.hash.slice(1);if(parseClient())enterClient();else if(parseShop())enterShop();else show(VIEWS.includes(h0)&&h0!=="deal"?h0:"me");
 boot();
 }
 </script>
