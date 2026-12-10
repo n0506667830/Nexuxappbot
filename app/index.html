@@ -982,6 +982,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 .hotrec-s small{color:var(--mist)}.nsold{margin-top:8px}.nsold summary{cursor:pointer;color:var(--mist);font-size:13px}
 .zl-hnw{background:none;border:0}.zl-hn{display:inline-block;transform:translate(-50%,-50%);background:#F2EEE6;border:1.5px solid #1E2724;border-radius:5px;padding:0 4px;font:700 11px/16px Mik,Arial,sans-serif;color:#1E2724;white-space:nowrap;box-shadow:0 1px 2px rgba(0,0,0,.25)}.zl-hnhint{background:rgba(30,39,36,.85);color:#F2EEE6;padding:4px 8px;border-radius:6px;font:12px Mik,Arial,sans-serif}
 .mapshot{margin:6px 0 4px}.mapshot img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:10px}.mapshot .mscap{margin:6px 0 0;font-size:13px;color:var(--mute)}.mswait{padding:30px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:10px}.mspin-only{margin:8px 0}.msdlg{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:12px}.msdlg-b{background:var(--bg,#F2EEE6);color:var(--ink,#1E2724);border-radius:14px;padding:12px;width:min(900px,100%)}.msdlg-m{height:min(70vh,560px);margin-top:8px;border-radius:10px}
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:10px 0}.vid{margin:0}.vid video{width:100%;max-height:420px;background:#000;border-radius:10px;display:block}.vid figcaption{font-size:12px;color:var(--mute);margin-top:4px;text-align:center}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap">
 
@@ -1197,7 +1198,7 @@ const rows=t=>String(t||"").split("\n").map(l=>l.trim()).filter(Boolean).map(l=>
 const KINDS=[["ur","התחדשות עירונית"],["yield","תשואה והשבחה"],["new","דירה מקבלן"]];
 const VIS=[["brokers","גלוי לברוקרים בלבד"],["external","גלוי לגורמים חיצוניים"],["all","גלוי לכולם"]];
 const stLabel=x=>x.status==="market"?`מעקב שוק · ${x.marketSrc||""}`:"יש לי";
-const extraTags=x=>(x.hotRec?'<span class="tag gold">🔥 המלצת קנייה חמה</span>':"")+(x.exclusive?'<span class="tag gold">בבלעדיות</span>':"")+(x.nexusManaged?'<span class="tag gold">מאגר הניהול של נקסוס</span>':"");
+const extraTags=x=>(x.hotRec?'<span class="tag gold">🔥 המלצת קנייה חמה</span>':"")+(x.exclusive?'<span class="tag gold">בבלעדיות</span>':"")+(x.nexusManaged?'<span class="tag gold">מאגר הניהול של נקסוס</span>':"")+(vidN(x)?`<span class="tag">🎬 ${vidN(x)} סרטונים</span>`:"");
 const ATYPES=[["apt","דירה בבניין דירות"],["penthouse","פנטהאוז"],["garden","דירת גן"],["private","בית פרטי"],["semi","דו משפחתי"],["building","בניין בשלמות"],["landBuild","קרקע לבנייה"],["landAgri","קרקע חקלאית"]];
 const ATT=[["attParking","חניה"],["attStorage","מחסן"],["attRoof","גג"],["attLand","קרקע או חצר"],["attRights","זכויות בנייה"]];
 const AGR=[["none","ללא הסכם חתום"],["mou","זכרון דברים"],["special","הסכם מיוחד מול הבעלים"]];
@@ -1564,6 +1565,41 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
     const p=pts.length>=3?[pts]:[zCircle(pts[0])];const s=Object.assign({},(old&&old.geo&&old.geo.s)||{},zSFromText(hood));
     zGeoDraft={...((old&&old.geo)||{}),p,manual:1,pt:pts.length<3?1:0,s};const n=$("z-draw-st");if(n)n.textContent="✓ סומן על המפה. לחצו שמירה כדי לשמור את המתחם";return true}})});
 
+
+/* v95 (nadav 2026-12-10, "very important"): apartment videos. A deal keeps videos [{id,name,type,size,at}] next to its photos.
+   Watched on the deal page (tab), in the business plan, in the shared deal room; sent on with the phone's share sheet (the file itself)
+   or as a deal-room link that opens on the videos tab (only for deals visible to outsiders). Max 50MB per file (storage limit). */
+const VID_MAX=50*1024*1024;
+const vidN=x=>(x&&Array.isArray(x.videos)?x.videos.length:0);
+function vidPlayer(v,i){return `<figure class="vid"><video controls playsinline preload="metadata" src="/_blob/${encodeURIComponent(v.id)}#t=0.1"></video><figcaption>${esc(v.name||("סרטון "+(i+1)))}</figcaption></figure>`}
+function renderVideos(x,editable,pub){const vs=(x&&x.videos)||[];
+  let h=`<article class="doc"><div class="hd"><div class="logo"><b>NEXUS</b><i>WORLD</i></div></div><div class="in"><h3>סרטוני הנכס</h3>`;
+  if(editable)h+=`<div class="row" style="justify-content:center;margin:12px 0"><label class="btn" style="display:inline-flex;align-items:center" id="vid-lbl">🎬 העלאת סרטונים<input type="file" id="vid-in" accept="video/*" multiple hidden></label></div><p class="note" style="text-align:center" id="vid-msg">עד 50MB לסרטון (בערך דקה וחצי בטלפון).</p>`;
+  h+=vs.length?`<div class="vids">${vs.map((v,i)=>`<div>${vidPlayer(v,i)}<div class="row" style="gap:6px;justify-content:center;margin-top:4px"><button class="btn ghost" type="button" data-vsend="${esc(x.id)}:${i}">📲 שליחה הלאה</button><a class="btn ghost" style="text-decoration:none" href="/_blob/${encodeURIComponent(v.id)}" download="${esc(v.name||"video.mp4")}">הורדה</a>${editable?`<button class="btn ghost" type="button" data-vrm="${i}" style="color:var(--bad)">הסרה</button>`:""}</div></div>`).join("")}</div>`
+    :`<p class="note" style="text-align:center;padding:30px 0">עוד לא הועלו סרטונים.</p>`;
+  return h+`<div id="vid-out"></div></div></article>`}
+function vidPlanHTML(d){const vs=(d&&d.videos)||[];if(!vs.length)return "";
+  return `<h4>סרטוני הנכס</h4><p>לנכס יש ${vs.length===1?"סרטון אחד":vs.length+" סרטונים"}. צופים בהם בתיק הדיגיטלי של העסקה, בלשונית הסרטונים.</p><div class="vids vids-plan">${vs.slice(0,4).map(vidPlayer).join("")}</div>`}
+function vidFind(id){try{if(typeof shop!=="undefined"&&shop&&Array.isArray(pubDeals)){const p=pubDeals.find(d=>d.id===id);if(p)return p}}catch(e){}return msFindDeal(id)}
+function vidLink(x){try{const my=(me&&profiles[me])||{};const code=(typeof shop!=="undefined"&&shop&&shop.code)||my.code;if(!code||(x.visibility||"brokers")==="brokers")return "";return shopUrl(code,x.id)+"~v"}catch(e){return ""}}
+async function vidSend(x,i){const v=(x.videos||[])[i];if(!v)return;const out=document.getElementById("vid-out");const link=vidLink(x);
+  try{if(navigator.canShare){const r=await fetch("/_blob/"+encodeURIComponent(v.id));if(r.ok){const b=await r.blob();const f=new File([b],v.name||"video.mp4",{type:b.type||v.type||"video/mp4"});
+    if(navigator.canShare({files:[f]})){await navigator.share({files:[f],title:`${x.address||""}, ${x.city||""}`,text:`סרטון של הנכס ב${x.address||""}, ${x.city||""}${link?"\nכל פרטי העסקה: "+link:""}`});return}}}}catch(e){if(e&&e.name==="AbortError")return}
+  const msg=`סרטון של הנכס ב${x.address||""}, ${x.city||""}:\n${link}`;
+  if(out)out.innerHTML=link?`<div class="panel" style="margin-top:10px"><b>הקישור מוכן.</b> הנמען יראה את הנכס ואת הסרטונים בחדר העסקאות, בלי גישה למערכת.<div class="row" style="margin-top:8px">${waShare(msg,"שליחה בווטסאפ")}</div><p class="hint" style="overflow-wrap:anywhere">${esc(link)}</p></div>`
+    :`<div class="panel" style="margin-top:10px">במחשב אי אפשר לצרף סרטון ישירות לווטסאפ. לוחצים "הורדה" ומצרפים את הקובץ, או שולחים מהטלפון עם כפתור השיתוף.${(x.visibility||"brokers")==="brokers"?" כדי לשלוח קישור לגורם חיצוני, סמנו את העסקה כגלויה לגורמים חיצוניים.":""}</div>`}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-vsend]");if(!b)return;e.preventDefault();const [id,i]=b.dataset.vsend.split(":");const x=vidFind(id);if(x)vidSend(x,+i)});
+function vidWire(x,redraw){const inp=document.getElementById("vid-in"),msg=document.getElementById("vid-msg");if(!inp)return;
+  if(!assets||!db){msg.textContent="העלאת סרטונים פתוחה לסוכנים עם הרשאת שימוש בחדר.";document.getElementById("vid-lbl").hidden=true;return}
+  inp.onchange=async()=>{const fs=[...inp.files];const big=fs.filter(f=>f.size>VID_MAX),ok=fs.filter(f=>f.size<=VID_MAX);let n=0;const vs=[...(x.videos||[])];
+    msg.textContent=big.length?`${big.length} סרטונים גדולים מ-50MB ולא יועלו. `:"";
+    for(const f of ok){msg.textContent=(big.length?`${big.length} גדולים מדי. `:"")+`מעלה סרטון ${n+1} מתוך ${ok.length}…`;
+      try{const r=await assets.upload(f);vs.push({id:r.id,name:(f.name||"video").slice(0,80),type:f.type||"video/mp4",size:f.size,at:Date.now()});n++}catch(err){msg.textContent="העלאה נכשלה: "+(f.name||"")}}
+    if(n){try{await db.collection("deals").doc(x.id).update({videos:vs,updatedAt:Date.now()});x.videos=vs;try{syncPublic(x.id,x)}catch(e){}toast(`הועלו ${n} סרטונים`)}catch(err){toast("השמירה נכשלה")}}
+    redraw()};
+  document.querySelectorAll("[data-vrm]").forEach(b=>b.onclick=async()=>{if(!b.dataset.sure){b.dataset.sure=1;b.textContent="בטוח? לחצו שוב";return}
+    const vs=[...(x.videos||[])];vs.splice(+b.dataset.vrm,1);try{await db.collection("deals").doc(x.id).update({videos:vs,updatedAt:Date.now()});x.videos=vs;try{syncPublic(x.id,x)}catch(e){}redraw()}catch(err){toast("ההסרה נכשלה")}})}
+
 /* target price (nadav 2026-12-04): the asking price at which the deal reaches the NEXSUS buy threshold (75) */
 function nexTarget(d){const P=+d.price;if(!(P>0))return null;const at=p=>score({...d,price:p}).total;
   if(at(P*1.5)>=75)return null;if(at(P*0.3)<75)return 0; // 0 = price alone can't make it feasible
@@ -1586,7 +1622,7 @@ function rich(t){return esc(t)}
 function renderPlan(d){
   const b=plan(d),s=b.sc,last=s[s.length-1];
   let h=`<article class="doc">${docHead("תוכנית עסקית",d.subject||`${d.address}, ${d.city}`)}`;
-  if(d.summary)h+=`<div class="box"><b>הנכס:</b> ${rich(d.summary)}</div>`;h+=msHTML(d);
+  if(d.summary)h+=`<div class="box"><b>הנכס:</b> ${rich(d.summary)}</div>`;h+=msHTML(d)+vidPlanHTML(d);
   h+=`<div class="kpis"><div class="kpi"><b>${ils(b.cost)}</b><span>עלות רכישה כוללת</span></div><div class="kpi"><b>${ils(b.equity)}</b><span>הון עצמי *</span></div>`;
   s.forEach((x,i)=>{h+=`<div class="kpi${i===s.length-1?" dark":""}"><b>${sgn(x.profit)}</b><span>רווח – ${esc(x.n)}</span></div>`});
   h+=`</div>`;
@@ -2066,7 +2102,7 @@ function openDeal(id,keep){
   curDeal=id;if(!keep)curTab="plan";
   const s=score(x),ms=CLOSEDF.includes(flowOf(x))?[]:investors.filter(i=>!isPend(i)).map(i=>({i,f:fits(x,i)})).filter(m=>m.f.ok).sort((a,b)=>b.f.rank-a.f.rank);
   $("v-deal").innerHTML=`<div class="row" style="justify-content:space-between;margin-bottom:12px"><button class="btn ghost" data-v="deals">→ חזרה לעסקאות</button><div class="row" id="d-act"></div></div>
-  <div id="d-ext"></div><div id="d-rev"></div><div id="d-quick"></div><div id="d-flow"></div><div id="d-fin"></div><div class="detail"><div><div class="tabs" role="tablist" id="d-tabs"><button role="tab" data-p="plan">1 · תוכנית עסקית</button><button role="tab" data-p="analysis">2 · תמורות ואנליזה</button><button role="tab" data-p="photos">3 · תמונות (${(x.photos||[]).length})</button><button role="tab" data-p="docs">4 · מסמכים (${docStatus(x.docs).have.length}/${DOCS.length})</button></div><div id="d-doc"></div></div>
+  <div id="d-ext"></div><div id="d-rev"></div><div id="d-quick"></div><div id="d-flow"></div><div id="d-fin"></div><div class="detail"><div><div class="tabs" role="tablist" id="d-tabs"><button role="tab" data-p="plan">1 · תוכנית עסקית</button><button role="tab" data-p="analysis">2 · תמורות ואנליזה</button><button role="tab" data-p="photos">3 · תמונות (${(x.photos||[]).length})</button><button role="tab" data-p="videos">🎬 סרטונים (${vidN(x)})</button><button role="tab" data-p="docs">4 · מסמכים (${docStatus(x.docs).have.length}/${DOCS.length})</button></div><div id="d-doc"></div></div>
   <aside class="side"><div class="panel">${scoreHTML(x)}
   <div style="margin-top:12px">${x.approved?'<span class="tag gold">אושר בשיטת נקסוס</span>':'<span class="tag">טרם אושר על ידי נקסוס</span>'}</div></div>
   <div class="panel"><h2>משקיעים מתאימים (${ms.length})</h2><div class="mlist">${ms.length?ms.slice(0,8).map(m=>`<div class="mi"><b>${esc(m.i.alias||"משקיע")}</b> · הון ${ils(m.i.equity)} · <span class="tag ${invScore(m.i).v[2]}">דירוג ${invScore(m.i).total}</span><br><span class="hint">${esc(m.f.why.join(" · "))}</span><br><span class="hint">ברוקר: ${esc(agentOf(m.i))}${m.i.agentPhone?" · "+esc(m.i.agentPhone):""}</span><br>${waBtn(m.i.agentPhone,matchMsg(x,m.i),"שליחה לברוקר בווטסאפ")}${m.i.email?" "+mailBtn(m.i.email,`עסקה מ־Nexus World: ${x.address}, ${x.city}`,dealMsg(x,true),"מייל למשקיע"):""}</div>`).join(""):`<p class="hint">עוד אין בחדר משקיע שההון שלו מכסה את העסקה.</p>`}</div></div>
@@ -2104,7 +2140,7 @@ function openDeal(id,keep){
     del.onclick=async()=>{if(del.dataset.sure){try{await db.collection("deals").doc(x.id).delete();await syncPublic(x.id,null);toast("העסקה נמחקה");show("deals")}catch(e){toast("המחיקה נכשלה")}}else{del.dataset.sure=1;del.textContent="בטוח? לחצו שוב למחיקה"}};
     act.append(ed,del);
   }
-  const draw=()=>{document.querySelectorAll("#d-tabs button").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.p===curTab)));$("d-doc").innerHTML=curTab==="plan"?renderPlan(x):curTab==="analysis"?renderAnalysis(x):curTab==="docs"?renderDocs(x.docs,false):renderPhotos(x.photos||[],false)};
+  const draw=()=>{document.querySelectorAll("#d-tabs button").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.p===curTab)));$("d-doc").innerHTML=curTab==="plan"?renderPlan(x):curTab==="analysis"?renderAnalysis(x):curTab==="docs"?renderDocs(x.docs,false):curTab==="videos"?renderVideos(x,canEdit(x)):renderPhotos(x.photos||[],false);if(curTab==="videos"&&canEdit(x))vidWire(x,draw)};
   $("d-tabs").onclick=e=>{const b=e.target.closest("button");if(b){curTab=b.dataset.p;draw()}};
   renderRev(x);renderQuickBanner(x);renderFlow(x);renderFin(x);
   if(canEdit(x)){const b=document.createElement("button");b.className="btn ghost";b.type="button";
@@ -2968,7 +3004,7 @@ async function syncPublic(id,d){if(!db)return;try{if(d&&d.visibility&&d.visibili
 function shopMsg(x,my){const b=plan(x),best=b.sc.reduce((a,c)=>!a||c.roe>a.roe?c:a,null),kn=(KINDS.find(k=>k[0]===x.kind)||[,""])[1];
   return [`היי, כאן ${my.name} מ־Nexus World.`,`שולח לך נכס שיכול לעניין אותך:`,``,`🏠 ${x.address}, ${x.city} · ${kn}`,`מחיר: ${ils(x.price)} · הון עצמי נדרש: ${ils(b.cost-b.loan)}`,best?`תשואה צפויה על ההון: ${pct(best.roe)} כוללת, ${pct(best.annual)} לשנה (${best.n})`:"",nsTxt(score(x),x),``,`כל הפרטים, התוכנית העסקית, האנליזה, התמונות והמסמכים:`,shopUrl(my.code,x.id),``,`בקישור תוכל לראות גם עוד נכסים שלנו. לכל שאלה אני כאן: ${my.phone||""}`].filter((l,i,a)=>l!==""||a[i-1]!=="").join("\n")}
 let shop=null,pubDeals=[],shopTab="plan";
-function parseShop(){const m=location.hash.match(/^#s-([a-z0-9]+)(?:-(.+))?$/);return m?{code:m[1],deal:m[2]||null}:null}
+function parseShop(){const m=location.hash.match(/^#s-([a-z0-9]+)(?:-(.+))?$/);if(m&&m[2]&&m[2].endsWith("~v")){m[2]=m[2].slice(0,-2);shopTab="videos"}return m?{code:m[1],deal:m[2]||null}:null}
 function renderShop(){
   const box=$("v-shop");if(!box||!shop)return;
   const agentId=Object.keys(profiles).find(id=>profiles[id].code===shop.code),ag=agentId?profiles[agentId]:{name:"NEXSUS Capital",phone:"050-6667830",rank:""};
@@ -2979,8 +3015,8 @@ function renderShop(){
   const others=pubDeals.filter(d=>d.id!==shop.deal&&!hideS.has(d.id)).sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0));
   box.innerHTML=`${db&&me&&!viewOnly?`<div class="panel" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px;border-color:var(--gold)"><span>זו תצוגה מקדימה של חדר העסקאות שלך, כפי שמי שמקבל את הקישור רואה אותו. מופיעות כאן רק עסקאות שסימנתם שגלויות לחיצוניים.</span><button class="btn" type="button" id="s-exit">→ חזרה לחדר העסקאות</button></div>`:""}<div class="panel" style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between"><div><div class="hint" style="margin:0">חדר העסקאות של Nexus World · </div><h1 style="margin:0">${esc(ag.name)}</h1><div class="row" style="gap:6px">${ag.rank?`<span class="tag gold">${esc(ag.rank)}</span>`:""}${ag.phone?`<span class="tag">${esc(ag.phone)}</span>`:""}${ag.areas?`<span class="tag">${esc(ag.areas)}</span>`:""}</div></div>${waBtn(ag.phone,`היי ${ag.name}, אני מתעניין בנכסים של NEXSUS.`,`פנייה ל${esc(ag.name)} בווטסאפ`)}</div>
   ${cur?`<div style="margin-top:18px"><div class="row" style="justify-content:space-between;margin-bottom:10px"><h2 style="margin:0">${esc(cur.address)}, ${esc(cur.city)}</h2><div class="row" id="s-act">${waBtn(ag.phone,`היי ${ag.name}, אני מתעניין בנכס ב${cur.address}, ${cur.city}. אשמח לפרטים.`,"מתעניין בנכס? פנייה")}</div></div><div id="s-ext"></div>${roomNoteHTML(asAgent(cur))}${flowHTML(cur)}<div class="panel" style="margin:12px 0">${scoreHTML0(asAgent(cur),{pub:1})}</div>
-    <div class="tabs" id="s-tabs">${[["plan","תוכנית עסקית"],["analysis","תמורות ואנליזה"],["photos",`תמונות (${(cur.photos||[]).length})`],["docs","מסמכי נכס"]].map(([k,n])=>`<button type="button" data-sp="${k}" aria-selected="${shopTab===k}">${n}</button>`).join("")}</div>
-    <div>${shopTab==="plan"?renderPlan(asAgent(cur)):shopTab==="analysis"?renderAnalysis(asAgent(cur)):shopTab==="docs"?renderDocs(cur.docs,false):renderPhotos(cur.photos||[],false)}</div></div>`
+    <div class="tabs" id="s-tabs">${[["plan","תוכנית עסקית"],["analysis","תמורות ואנליזה"],["photos",`תמונות (${(cur.photos||[]).length})`],["videos",`🎬 סרטונים (${vidN(cur)})`],["docs","מסמכי נכס"]].map(([k,n])=>`<button type="button" data-sp="${k}" aria-selected="${shopTab===k}">${n}</button>`).join("")}</div>
+    <div>${shopTab==="plan"?renderPlan(asAgent(cur)):shopTab==="analysis"?renderAnalysis(asAgent(cur)):shopTab==="docs"?renderDocs(cur.docs,false):shopTab==="videos"?renderVideos(cur,false,1):renderPhotos(cur.photos||[],false)}</div></div>`
    :shop.deal?`<div class="empty" style="margin-top:18px">הנכס הזה כבר לא מוצג. אפשר לראות את שאר הנכסים למטה, או לפנות ל${esc(ag.name)}.</div>`:""}
   <h2 style="margin-top:26px">${cur?"עוד נכסים של NEXSUS":"הנכסים של NEXSUS"} (${others.length})</h2>
   ${others.length?`<div class="cards">${others.map(card).join("")}</div>`:`<div class="empty">${db?"עוד אין נכסים נוספים להצגה.":"כדי לראות את הנכסים, היכנסו עם חשבון claude.ai (חינם)."}</div>`}
