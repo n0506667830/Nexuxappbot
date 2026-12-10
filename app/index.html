@@ -981,6 +981,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 .hotrec-b{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.hotrec-s{display:flex;flex-direction:column}.sigf{font-family:"Great Vibes",cursive;font-size:34px;line-height:1.1;direction:ltr;color:var(--ink,#1E2724)}
 .hotrec-s small{color:var(--mist)}.nsold{margin-top:8px}.nsold summary{cursor:pointer;color:var(--mist);font-size:13px}
 .zl-hnw{background:none;border:0}.zl-hn{display:inline-block;transform:translate(-50%,-50%);background:#F2EEE6;border:1.5px solid #1E2724;border-radius:5px;padding:0 4px;font:700 11px/16px Mik,Arial,sans-serif;color:#1E2724;white-space:nowrap;box-shadow:0 1px 2px rgba(0,0,0,.25)}.zl-hnhint{background:rgba(30,39,36,.85);color:#F2EEE6;padding:4px 8px;border-radius:6px;font:12px Mik,Arial,sans-serif}
+.mapshot{margin:6px 0 4px}.mapshot img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:10px}.mapshot .mscap{margin:6px 0 0;font-size:13px;color:var(--mute)}.mswait{padding:30px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:10px}.mspin-only{margin:8px 0}.msdlg{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:12px}.msdlg-b{background:var(--bg,#F2EEE6);color:var(--ink,#1E2724);border-radius:14px;padding:12px;width:min(900px,100%)}.msdlg-m{height:min(70vh,560px);margin-top:8px;border-radius:10px}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap">
 
@@ -1468,6 +1469,101 @@ const _zLiveMount0=zLiveMount;zLiveMount=async function(list){const r=await _zLi
     const L=window.L,C=L.Control.extend({onAdd(){const d=L.DomUtil.create("div","zl-hnhint");d.id="zl-hnhint";d.textContent="מתקרבים למתחם כדי לראות את מספרי הבתים";return d}});new C({position:"bottomleft"}).addTo(zLmap)}
   zLhnDraw();return r};
 
+
+/* v94 (nadav 2026-12-10): every business plan / analysis carries a picture of the compounds map with a green arrow on our property.
+   Location: a pin set by hand (d.lat/d.lng) wins; else the building whose house number matches the address inside the compound (z.geo.h).
+   No exact building -> the compound is shown without an arrow and the caption says so (never a guessed arrow).
+   Compounds added by hand (tenant organising, TAMA 38, Shaked, district) get an area drawn on the map (z.geo.manual). */
+const MS_W=1000,MS_H=600,msCache=new Map(),msBusy=new Map();
+function msNums(t){t=String(t||"");const out=new Set();for(const part of t.split(/[,،]/)){const p=part.trim();const ns=(p.match(/\d+/g)||[]).map(Number);
+    if(/^\d+\s*[-–]\s*\d+$/.test(p)&&ns.length===2){const [a,b]=ns[0]<=ns[1]?ns:[ns[1],ns[0]];const st=(a%2===b%2)?2:1;for(let n=a;n<=b&&n-a<=60;n+=st)out.add(n)}
+    else ns.forEach(n=>out.add(n))}return out}
+function dealLoc(d){if(!d)return null;if(+d.lat&&+d.lng)return {la:+d.lat,lo:+d.lng,how:"pin"};
+  const z=hotZone(d),g=z&&z.geo;if(!g||!Array.isArray(g.h)||!g.h.length||!d.address)return null;
+  const {st,n}=zParseAddr(d.address);if(!n)return null;const k=zStreetKey(st);if(!k||k.length<2)return null;
+  const sm=s=>{const sk=zStreetKey(s||"");return !!sk&&(sk===k||(sk.length>3&&k.length>3&&(sk.endsWith(" "+k)||k.endsWith(" "+sk))))};
+  const hits=g.h.filter(([la,lo,num,s])=>sm(s)&&msNums(num).has(n));
+  if(!hits.length)return null;const la=hits.reduce((a,h)=>a+h[0],0)/hits.length,lo=hits.reduce((a,h)=>a+h[1],0)/hits.length;
+  return {la,lo,how:"num"}}
+const msX=(lo,z)=>(lo+180)/360*256*2**z,msY=(la,z)=>{const r=la*Math.PI/180;return (1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*256*2**z};
+function msTile(z,x,y){return new Promise(ok=>{const im=new Image();im.crossOrigin="anonymous";im.referrerPolicy="strict-origin-when-cross-origin";const t=setTimeout(()=>ok(null),7000);
+  im.onload=()=>{clearTimeout(t);ok(im)};im.onerror=()=>{clearTimeout(t);ok(null)};im.src=`https://tile.openstreetmap.org/${z}/${x}/${y}.png`})}
+function msKey(d){const z=hotZone(d),g=z&&z.geo;return [d.id||"",d.lat||"",d.lng||"",d.address||"",d.city||"",z&&z.id||"",g&&g.p?JSON.stringify(g.p).length:0,g&&g.h?g.h.length:0].join("|")}
+async function msMake(d){const z=hotZone(d),g=zGeo(z),loc=dealLoc(d);if(!g&&!loc)return null;
+  const pts=[];if(g)for(const r of g.p)for(const p of r)pts.push(p);if(loc)pts.push([loc.la,loc.lo]);
+  let zm=18;for(;zm>13;zm--){const xs=pts.map(p=>msX(p[1],zm)),ys=pts.map(p=>msY(p[0],zm));if(Math.max(...xs)-Math.min(...xs)<=MS_W-180&&Math.max(...ys)-Math.min(...ys)<=MS_H-(loc?230:120))break}
+  if(!g)zm=Math.min(zm,18);
+  const xs=pts.map(p=>msX(p[1],zm)),ys=pts.map(p=>msY(p[0],zm));let cx=(Math.max(...xs)+Math.min(...xs))/2,cy=(Math.max(...ys)+Math.min(...ys))/2;if(loc)cy-=45;
+  const x0=cx-MS_W/2,y0=cy-MS_H/2,P=(la,lo)=>[msX(lo,zm)-x0,msY(la,zm)-y0];
+  const cv=document.createElement("canvas");cv.width=MS_W;cv.height=MS_H;const c=cv.getContext("2d");c.fillStyle="#EEE9DF";c.fillRect(0,0,MS_W,MS_H);
+  const tx0=Math.floor(x0/256),ty0=Math.floor(y0/256),tx1=Math.floor((x0+MS_W)/256),ty1=Math.floor((y0+MS_H)/256),jobs=[];
+  for(let tx=tx0;tx<=tx1;tx++)for(let ty=ty0;ty<=ty1;ty++)jobs.push(msTile(zm,tx,ty).then(im=>({im,tx,ty})));
+  let okT=0;for(const {im,tx,ty} of await Promise.all(jobs))if(im){c.drawImage(im,tx*256-x0,ty*256-y0);okT++}
+  const ring=(r)=>{c.beginPath();r.forEach((p,i)=>{const [x,y]=P(p[0],p[1]);i?c.lineTo(x,y):c.moveTo(x,y)});c.closePath()};
+  for(const o of (typeof zones!=="undefined"?zones:[])){const og=zGeo(o);if(!og||(z&&o.id===z.id))continue;const col=ZSC[o.stage]||ZSC.plan;
+    for(const r of og.p){if(!r.some(p=>{const [x,y]=P(p[0],p[1]);return x>-50&&x<MS_W+50&&y>-50&&y<MS_H+50}))continue;ring(r);c.globalAlpha=.12;c.fillStyle=col;c.fill();c.globalAlpha=.8;c.lineWidth=2;c.strokeStyle=col;c.stroke();c.globalAlpha=1}}
+  if(g){const col=ZSC[z.stage]||ZSC.plan;for(const r of g.p){ring(r);c.globalAlpha=.16;c.fillStyle=col;c.fill();c.globalAlpha=1;c.lineWidth=4;c.strokeStyle="#1E2724";c.setLineDash(g.manual?[10,6]:[]);c.stroke();c.setLineDash([])}
+    if(zm>=17&&Array.isArray(g.h)){c.font="700 12px Arial, sans-serif";c.textAlign="center";c.textBaseline="middle";const seen=new Set();
+      for(const [la,lo,num] of g.h){const t=String(num).slice(0,9);const [x,y]=P(la,lo);if(loc){const [lx,ly]=P(loc.la,loc.lo);if(Math.hypot(x-lx,y-ly)<14)continue}const kk=Math.round(x/22)+":"+Math.round(y/16);if(seen.has(kk))continue;seen.add(kk);
+        const w=c.measureText(t).width+8;c.fillStyle="rgba(255,255,255,.92)";c.fillRect(x-w/2,y-8,w,16);c.strokeStyle="#1E2724";c.lineWidth=1;c.strokeRect(x-w/2,y-8,w,16);c.fillStyle="#1E2724";c.fillText(t,x,y+.5)}}}
+  if(loc){const [x,y]=P(loc.la,loc.lo),G="#1E9E50";c.lineCap="round";
+    c.strokeStyle="#fff";c.lineWidth=18;c.beginPath();c.moveTo(x,y-130);c.lineTo(x,y-30);c.stroke();
+    c.strokeStyle=G;c.lineWidth=11;c.beginPath();c.moveTo(x,y-130);c.lineTo(x,y-30);c.stroke();
+    c.beginPath();c.moveTo(x,y-2);c.lineTo(x-24,y-40);c.lineTo(x+24,y-40);c.closePath();c.fillStyle=G;c.lineWidth=4;c.strokeStyle="#fff";c.lineJoin="round";c.stroke();c.fill();
+    c.beginPath();c.arc(x,y,6,0,Math.PI*2);c.fillStyle="#fff";c.fill();c.lineWidth=3;c.strokeStyle=G;c.stroke();
+    const lab=("הנכס · "+(d.address||"")).slice(0,40);c.font="700 20px Mik, Arial, sans-serif";c.direction="rtl";c.textAlign="center";c.textBaseline="middle";
+    const w=c.measureText(lab).width+30,bx=Math.max(10,Math.min(MS_W-10-w,x-w/2));c.fillStyle=G;c.beginPath();c.roundRect?c.roundRect(bx,y-176,w,40,20):c.rect(bx,y-176,w,40);c.fill();c.lineWidth=3;c.strokeStyle="#fff";c.stroke();c.fillStyle="#fff";c.fillText(lab,bx+w/2,y-155)}
+  c.direction="ltr";c.textAlign="left";c.textBaseline="alphabetic";c.font="12px Arial, sans-serif";const at=okT?"© OpenStreetMap contributors · plan boundary: Israel Planning Administration":"map tiles unavailable";
+  const aw=c.measureText(at).width+10;c.fillStyle="rgba(255,255,255,.85)";c.fillRect(0,MS_H-18,aw,18);c.fillStyle="#333";c.fillText(at,5,MS_H-5);
+  try{return {src:cv.toDataURL("image/jpeg",.86),loc,z,tiles:okT}}catch(e){return null}}
+function msGet(d){const k=msKey(d);if(msCache.has(k))return Promise.resolve(msCache.get(k));if(msBusy.has(k))return msBusy.get(k);
+  const p=msMake(d).catch(()=>null).then(r=>{msCache.set(k,r);msBusy.delete(k);return r});msBusy.set(k,p);return p}
+function msCap(d,r){const z=r&&r.z;const nm=z&&z.name?esc(z.name):"";
+  if(r&&r.loc)return `${nm?nm+" · ":""}${esc(d.address||"")}${d.city?", "+esc(d.city):""}. ${r.loc.how==="pin"?"המיקום סומן ידנית על המפה.":"הבניין זוהה לפי מספר הבית במפת המתחמים."}`;
+  return `${nm||"המתחם"}: גבול המתחם מסומן במפה. המיקום המדויק של הבניין לא זוהה, ולכן אין חץ.`}
+function msCanPin(d){try{return !!(d&&d.id&&db&&me&&typeof canEdit==="function"&&canEdit(d))}catch(e){return false}}
+function msHTML(d){if(!d)return "";const z=hotZone(d);const k=msKey(d);const has=msCache.has(k),r=has?msCache.get(k):null;
+  if(!zGeo(z)&&!(+d.lat&&+d.lng)){return msCanPin(d)?`<div class="mspin-only" data-msbox="${esc(d.id)}"><button class="btn ghost" type="button" data-mspin="${esc(d.id)}">📍 סימון הנכס על המפה, כדי שתמונת המיקום תצורף לתוכנית</button></div>`:""}
+  if(!has){setTimeout(()=>msGet(d).then(()=>msRefresh(d)),0)}
+  const btn=msCanPin(d)?`<button class="btn ghost" type="button" data-mspin="${esc(d.id)}" style="margin-top:6px">📍 ${+d.lat&&+d.lng?"תיקון מיקום הנכס":"סימון הנכס על המפה"}</button>`:"";
+  return `<div data-msbox="${esc(d.id||"")}"><h4>מיקום הנכס במתחם</h4><div class="mapshot">${r?`<img src="${r.src}" alt="מפת המתחם ומיקום הנכס">`:has?`<div class="mswait">לא הצלחנו לצלם את המפה כרגע</div>`:`<div class="mswait">מכין את תמונת המפה…</div>`}<p class="mscap">${has?msCap(d,r):""}</p></div>${btn}</div>`}
+function msRefresh(d){if(!d)return;document.querySelectorAll(`[data-msbox="${CSS.escape(d.id||"")}"]`).forEach(el=>{const t=document.createElement("div");t.innerHTML=msHTML(d);const n=t.firstElementChild;if(n)el.replaceWith(n)})}
+function msFindDeal(id){const pools=[];try{pools.push(dealsRaw)}catch(e){}try{pools.push(watchDeals)}catch(e){}try{pools.push(deals)}catch(e){}for(const a of pools)if(Array.isArray(a)){const x=a.find(y=>y&&y.id===id);if(x)return x}return null}
+/* a small map dialog used for pinning a property or drawing a compound by hand */
+async function msDialog({title,hint,center,zoom,rings,mode,start,onSave}){try{await zLoadL()}catch(e){toast("המפה לא נטענה. בדקו את החיבור לאינטרנט");return}
+  const L=window.L,ov=document.createElement("div");ov.className="msdlg";ov.innerHTML=`<div class="msdlg-b"><div class="row" style="justify-content:space-between;align-items:center;gap:8px"><b>${esc(title)}</b><span class="hint" style="margin:0">${esc(hint)}</span></div><div class="msdlg-m"></div><div class="row" style="gap:6px;margin-top:8px"><button class="btn" type="button" data-a="save">שמירה</button>${mode==="poly"?'<button class="btn ghost" type="button" data-a="undo">ביטול נקודה אחרונה</button>':""}<button class="btn ghost" type="button" data-a="clear">ניקוי</button><button class="btn ghost" type="button" data-a="x">סגירה</button></div></div>`;
+  document.body.appendChild(ov);const m=L.map(ov.querySelector(".msdlg-m")).setView(center,zoom);
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,referrerPolicy:"strict-origin-when-cross-origin",attribution:"© OpenStreetMap"}).addTo(m);
+  (rings||[]).forEach(r=>L.polygon(r,{color:"#1E2724",weight:3,fillOpacity:.12,interactive:false}).addTo(m));
+  let pts=start?[...start]:[],lay=null;const G="#1E9E50";
+  const draw=()=>{if(lay){m.removeLayer(lay);lay=null}if(!pts.length)return;
+    if(mode==="pin")lay=L.circleMarker(pts[0],{radius:10,color:"#fff",weight:3,fillColor:G,fillOpacity:1}).addTo(m);
+    else lay=L.layerGroup([pts.length>2?L.polygon(pts,{color:G,weight:3,dashArray:"8 6",fillOpacity:.15}):L.polyline(pts,{color:G,weight:3}),...pts.map(p=>L.circleMarker(p,{radius:5,color:G,fillColor:"#fff",fillOpacity:1}))]).addTo(m)};
+  draw();m.on("click",e=>{const p=[+e.latlng.lat.toFixed(6),+e.latlng.lng.toFixed(6)];if(mode==="pin")pts=[p];else pts.push(p);draw()});
+  setTimeout(()=>m.invalidateSize(),50);const close=()=>{m.remove();ov.remove()};
+  ov.addEventListener("click",async e=>{const a=e.target.closest("[data-a]");if(!a)return;const k=a.dataset.a;
+    if(k==="x")close();else if(k==="clear"){pts=[];draw()}else if(k==="undo"){pts.pop();draw()}
+    else if(k==="save"){a.disabled=true;try{const ok=await onSave(pts);if(ok!==false)close();else a.disabled=false}catch(err){a.disabled=false;toast("השמירה נכשלה")}}})}
+function msCenter(z,d){const g=zGeo(z);if(g){const ps=g.p.flat();return [[ps.reduce((a,p)=>a+p[0],0)/ps.length,ps.reduce((a,p)=>a+p[1],0)/ps.length],17]}
+  const c=ZCITY[cityNorm((d&&d.city)||(z&&z.city))];return c?[[c[0],c[1]],15]:[[32.80,35.03],12]}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-mspin]");if(!b)return;e.preventDefault();const d=msFindDeal(b.dataset.mspin);if(!d){toast("העסקה לא נמצאה");return}
+  const z=hotZone(d),cur=+d.lat&&+d.lng?[[+d.lat,+d.lng]]:(dealLoc(d)?[[dealLoc(d).la,dealLoc(d).lo]]:[]);const [ctr,zm]=cur.length?[cur[0],18]:msCenter(z,d);
+  msDialog({title:"סימון הנכס על המפה",hint:"לוחצים על הבניין של הנכס",center:ctr,zoom:zm,rings:zGeo(z)?zGeo(z).p:[],mode:"pin",start:cur,onSave:async pts=>{
+    const upd=pts.length?{lat:pts[0][0],lng:pts[0][1]}:{lat:0,lng:0};await db.collection("deals").doc(d.id).update({...upd,updatedAt:Date.now()});Object.assign(d,upd);
+    try{if(typeof syncPublic==="function")syncPublic(d.id,d)}catch(err){}msRefresh(d);toast(pts.length?"מיקום הנכס נשמר ויופיע בתוכנית":"הסימון הוסר");return true}})});
+/* compounds drawn by hand: polygon (3+ clicks) or a single point (shown as a small circle) */
+let zGeoDraft=null;
+function zSFromText(t){const s={};for(const part of String(t||"").split(/[,;·\/]|\sו(?=[א-ת])/)){const m=part.trim().match(/^([^\d]*[א-ת"'][^\d]*?)\s*([\d\s\-–,]*)$/);if(!m)continue;const st=m[1].trim().replace(/^(רחוב|רח')\s+/,"");if(st.length<2)continue;
+    s[st]=[...new Set([...(s[st]||[]),...msNums(m[2]||"")])].map(String)}return s}
+function zCircle(p,r=28){const out=[];for(let i=0;i<14;i++){const a=i/14*Math.PI*2;out.push([+(p[0]+r/111320*Math.sin(a)).toFixed(6),+(p[1]+r/(111320*Math.cos(p[0]*Math.PI/180))*Math.cos(a)).toFixed(6)])}return out}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#z-draw");if(!b)return;e.preventDefault();
+  const old=zEdit&&zEdit!=="new"?zones.find(z=>z.id===zEdit):null,city=($("zf-city")||{}).value||"",hood=($("zf-hood")||{}).value||"";
+  const g=zGeoDraft||zGeo(old);const [ctr,zm]=g?msCenter({geo:g},null):msCenter(null,{city});
+  msDialog({title:"סימון המתחם על המפה",hint:"לוחצים על פינות המתחם (3 נקודות ומעלה), או על בניין אחד בלבד",center:ctr,zoom:zm,rings:[],mode:"poly",start:g&&g.manual&&!g.pt?g.p[0]:[],onSave:async pts=>{
+    if(!pts.length){zGeoDraft={clear:1};toast("הסימון יוסר בשמירת המתחם");return true}
+    const p=pts.length>=3?[pts]:[zCircle(pts[0])];const s=Object.assign({},(old&&old.geo&&old.geo.s)||{},zSFromText(hood));
+    zGeoDraft={...((old&&old.geo)||{}),p,manual:1,pt:pts.length<3?1:0,s};const n=$("z-draw-st");if(n)n.textContent="✓ סומן על המפה. לחצו שמירה כדי לשמור את המתחם";return true}})});
+
 /* target price (nadav 2026-12-04): the asking price at which the deal reaches the NEXSUS buy threshold (75) */
 function nexTarget(d){const P=+d.price;if(!(P>0))return null;const at=p=>score({...d,price:p}).total;
   if(at(P*1.5)>=75)return null;if(at(P*0.3)<75)return 0; // 0 = price alone can't make it feasible
@@ -1490,7 +1586,7 @@ function rich(t){return esc(t)}
 function renderPlan(d){
   const b=plan(d),s=b.sc,last=s[s.length-1];
   let h=`<article class="doc">${docHead("תוכנית עסקית",d.subject||`${d.address}, ${d.city}`)}`;
-  if(d.summary)h+=`<div class="box"><b>הנכס:</b> ${rich(d.summary)}</div>`;
+  if(d.summary)h+=`<div class="box"><b>הנכס:</b> ${rich(d.summary)}</div>`;h+=msHTML(d);
   h+=`<div class="kpis"><div class="kpi"><b>${ils(b.cost)}</b><span>עלות רכישה כוללת</span></div><div class="kpi"><b>${ils(b.equity)}</b><span>הון עצמי *</span></div>`;
   s.forEach((x,i)=>{h+=`<div class="kpi${i===s.length-1?" dark":""}"><b>${sgn(x.profit)}</b><span>רווח – ${esc(x.n)}</span></div>`});
   h+=`</div>`;
@@ -1617,6 +1713,8 @@ function blocksFrom(html){
     else if(cl.contains("scroll")){const tb=c.querySelector("table");if(tb)out.push({t:"table",head:[...tb.querySelectorAll("th")].map(th=>({s:T(th),n:th.classList.contains("n")})),rows:[...tb.querySelectorAll("tbody tr")].map(tr=>({cls:tr.className,c:[...tr.children].map(td=>({s:T(td),n:td.classList.contains("n"),b:!!td.querySelector("b")}))}))})}
     else if(cl.contains("stages"))out.push({t:"stages",st:[...c.children].map(d=>({s:T(d.childNodes[0]||d),sm:T(d.querySelector("small")||{textContent:""}),now:d.classList.contains("now"),done:d.classList.contains("done")}))});
     else if(c.tagName==="UL")out.push({t:"list",items:[...c.querySelectorAll("li")].map(T)});
+    else if(cl.contains("mapshot")){const im=c.querySelector("img");if(im)out.push({t:"map",src:im.getAttribute("src"),cap:T(c.querySelector(".mscap")||{textContent:""})})}
+    else if(c.dataset&&c.dataset.msbox!==undefined)walk(c);
     else if(cl.contains("photos"))out.push({t:"photos",src:[...c.querySelectorAll("img")].map(i=>i.getAttribute("src"))});
     else if(c.tagName==="P"&&T(c))out.push({t:"para",s:T(c),small:1});
   }};
@@ -1668,6 +1766,7 @@ async function drawDoc(docObj,phone,pages){
       b.st.forEach((st,j)=>{const x=R-(j+1)*w-j*gap;ctx.fillStyle=st.now?GOLD:st.done?"#D8D0C2":"#E7E1D6";ctx.beginPath();ctx.roundRect?ctx.roundRect(x,y,w,h,10):ctx.rect(x,y,w,h);ctx.fill();
         ctx.font=FONT(700,16);wrap(ctx,st.s,w-10).slice(0,2).forEach((l,q)=>text(l,x+w/2,y+26+q*19,"center",FONT(700,16),st.now?"#F2EEE6":st.done?"#1E2724":MUTE));if(st.sm)text(st.sm,x+w/2,y+h-10,"center",FONT(400,14),st.now?GREEN:MUTE)});y+=h+14}
     else if(b.t==="list"){for(const it of b.items){ctx.font=FONT(400,19);const ls=wrap(ctx,it,W-26);need(ls.length*29+4);text("•",R,y+19,"right",FONT(700,19),MUTE);ls.forEach((l,q)=>text(l,R-22,y+19+q*29,"right",FONT(400,19),MUTE));y+=ls.length*29+6}}
+    else if(b.t==="map"){const im=await loadImg(b.src);if(im){const w=W,h=w*im.height/im.width;need(h+70);ctx.drawImage(im,R-w,y,w,h);ctx.strokeStyle=LINE;ctx.lineWidth=2;ctx.strokeRect(R-w,y,w,h);y+=h+10;if(b.cap){ctx.font=FONT(400,17);const ls=wrap(ctx,b.cap,W);ls.forEach((l,q)=>text(l,R,y+18+q*25,"right",FONT(400,17),MUTE));y+=ls.length*25+12}}}
     else if(b.t==="photos"){const cols=2,gap=16,w=(W-gap)/cols,h=w*.75;for(let i=0;i<b.src.length;i+=cols){need(h+gap);const ims=await Promise.all(b.src.slice(i,i+cols).map(loadImg));
       ims.forEach((im,j)=>{const x=R-(j+1)*w-j*gap;if(!im){ctx.fillStyle="#E7E1D6";ctx.fillRect(x,y,w,h);return}const r=Math.max(w/im.width,h/im.height),sw=w/r,sh=h/r;ctx.drawImage(im,(im.width-sw)/2,(im.height-sh)/2,sw,sh,x,y,w,h)});y+=h+gap}}
   }
@@ -1676,7 +1775,7 @@ async function dealPdf(x){
   const JsPDF=await loadJsPdf();
   try{await Promise.race([Promise.all([document.fonts.load(FONT(400,20)),document.fonts.load(FONT(700,20)),document.fonts.load(FONTN(20))]),new Promise(r=>setTimeout(r,3000))])}catch(e){}
   const phone=Math.min(screen.width,screen.height)<700,pages=[],ph=x.agentPhone||"050-6667830";
-  const docsHtml=[renderPlan(x),renderAnalysis(x),...((x.photos||[]).length?[renderPhotos(x.photos,false)]:[]),renderDocs(x.docs,false)];
+  try{await msGet(x)}catch(e){}const docsHtml=[renderPlan(x),renderAnalysis(x),...((x.photos||[]).length?[renderPhotos(x.photos,false)]:[]),renderDocs(x.docs,false)];
   for(const h of docsHtml){const d=blocksFrom(h);d.phone=ph;if(!d.name)d.name=/מסמכי הנכס/.test(h)?"מסמכי הנכס":"תמונות הנכס";await drawDoc(d,phone,pages)}
   const pdf=new JsPDF({unit:"mm",format:"a4",orientation:"portrait",compress:true});
   pages.forEach((cv,i)=>{if(i)pdf.addPage();pdf.addImage(cv.toDataURL("image/jpeg",.85),"JPEG",0,0,210,297)});
@@ -2113,7 +2212,7 @@ function renderHot(){const box=$("hot-body");if(!box)return;
    Connected to: compounds (stage, developer, plan), existing deals (asking price, rent, Tax Authority comps value),
    and the Tax Authority pull (compsReq). Every field can also be typed by hand for deals off the usual track. ---------- */
 const NXC_ST=[[.2,"1 · מתחם מזוהה"],[.3,"2 · החתמות בתהליך"],[.45,"3 · יש רוב דרוש"],[.6,"4 · תוכנית בהליך"],[.75,"5 · תוכנית מאושרת"],[.9,"6 · היתר והריסה"],[1,"7 · לקראת מסירה"]];
-const NXC_ZST={plan:.2,sign:.3,review:.6,approved:.75,permit:.9,build:1};
+const NXC_ZST={org:.1,plan:.2,sign:.3,review:.6,approved:.75,permit:.9,build:1};
 const NXC_DEV=[[1,"מוכר וחזק"],[.6,"בינוני, עם ניסיון"],[.3,"מקומי וקטן"],[.15,"חברה מארגנת"],[0,"עוד אין יזם"]];
 const NXC_COM=[[1,"מקומית + מחוזית, הוועדה המקומית תומכת"],[.8,"מקומית: פרויקט קטן, היתר מהיר יותר"],[.4,"מחוזית, בלי הסכמה מקומית ברורה"],[.2,"עוד לא ידוע"]];
 const NXC_ADD=["פוטנציאל חלוקה","חצר","זכויות בנייה","הצמדות (חניה, מחסן)"];
@@ -2891,9 +2990,9 @@ function renderShop(){
 document.addEventListener("click",e=>{const b=e.target.closest("[data-sp]");if(b){shopTab=b.dataset.sp;renderShop()}});
 document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#s-exit")){show("me");window.scrollTo(0,0)}});
 /* urban renewal compounds (nadav 2026-12-04): a separate tab listing compounds; filled from public planning data or by hand */
-const ZST=[["plan","בתכנון / יזם"],["sign","החתמות"],["review","בתהליך אישור"],["approved","תוכנית מאושרת"],["permit","היתר / פינוי"],["build","בבנייה"]];
-const ZTR=[["pb","פינוי בינוי"],["tama","תמ״א 38"],["mix","התחדשות מתחמית"]];
-const ZF=[["name","שם המתחם","text"],["city","עיר","text"],["hood","שכונה / רחובות","text"],["planNo","מספר תוכנית","text"],["track","מסלול","sel",ZTR],["stage","שלב","sel",ZST],["developer","יזם","text"],["existing","דירות קיימות","num"],["newUnits","דירות מתוכננות","num"],["mult","מכפיל (אם ידוע בלי מספר הדירות)","num"],["signed","אחוז החתמות","num"],["source","מקור הנתונים (פנימי, לא מוצג)","text"],["notes","הערות","area"]];
+const ZST=[["org","התארגנות דיירים"],["plan","בתכנון / יזם"],["sign","החתמות"],["review","בתהליך אישור"],["approved","תוכנית מאושרת"],["permit","היתר / פינוי"],["build","בבנייה"]];
+const ZTR=[["pb","פינוי בינוי"],["tama","תמ״א 38"],["shaked","חלופת שקד"],["mix","התחדשות מתחמית"]];
+const ZF=[["name","שם המתחם","text"],["city","עיר","text"],["hood","שכונה / רחובות","text"],["planNo","מספר תוכנית","text"],["track","מסלול","sel",ZTR],["stage","שלב","sel",ZST],["committee","ועדה","sel",[["","לא ידוע"],["district","ועדה מחוזית"],["local","ועדה מקומית"]]],["developer","יזם","text"],["existing","דירות קיימות","num"],["newUnits","דירות מתוכננות","num"],["mult","מכפיל (אם ידוע בלי מספר הדירות)","num"],["signed","אחוז החתמות","num"],["source","מקור הנתונים (פנימי, לא מוצג)","text"],["notes","הערות","area"]];
 const zCanEdit=z=>isOwner||(me&&z.ownerId===me)||inMyTeam(z.ownerId);
 /* map of the region (approximate positions; editors can fix a point by clicking the map) */
 const ZB={lo0:34.935,lo1:35.135,la0:32.73,la1:32.895,W:1000,H:980};
@@ -2953,7 +3052,7 @@ document.addEventListener("change",async e=>{const inp=e.target;if(!inp.dataset|
   const z=zones.find(x=>x.id===inp.dataset.zmup);if(!z)return;toast("מעלה…");try{const r=await assets.upload(f);const t=($("zm-t")&&$("zm-t").value.trim())||f.name.slice(0,80);await zSaveMedia(z.id,[...(z.media||[]),{t,file:r.id,name:f.name.slice(0,80),by:me||"",at:Date.now()}]);toast("הקובץ נוסף")}catch(err){toast("ההעלאה נכשלה")}});
 /* v92 (nadav 2026-12-09): live map of the compounds. Plan boundaries from the planning administration (Xplan, the plan's blue line),
    streets and house numbers inside each boundary (z.geo.s), streets that touch it (z.geo.e). Base map: OpenStreetMap. */
-const ZSC={plan:"#7B8580",sign:"#C49A3C",review:"#A9643A",approved:"#3E8E5E",permit:"#2D6FA3",build:"#1E2724"};
+const ZSC={org:"#A89A82",plan:"#7B8580",sign:"#C49A3C",review:"#A9643A",approved:"#3E8E5E",permit:"#2D6FA3",build:"#1E2724"};
 let zLp=null,zLmap=null,zLlay={},zLel=null,zLfit="",zLhov=null,zLlistTop=0;
 function zLoadL(){if(window.L&&window.L.map)return Promise.resolve();if(zLp)return zLp;
   zLp=new Promise((ok,no)=>{const s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js";s.crossOrigin="anonymous";s.onload=()=>ok();s.onerror=()=>{zLp=null;no(new Error("leaflet"))};document.head.appendChild(s)});return zLp}
@@ -3018,12 +3117,12 @@ function zFind(addr,city){try{const c=zNorm(city);if(!c||!addr||!zones.length)re
 
 let zLlast=[];
 function renderZones(){const box=$("zones-body");if(!box)return;const th=h=>`<th style="text-align:start;padding:6px;border-bottom:1px solid var(--line);color:var(--mute)">${h}</th>`;
-  const cities=[...new Set(zones.map(z=>z.city).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"he"));
+  const cities=[...new Set(["חיפה","קריית אתא","קריית ביאליק","קריית מוצקין","קריית ים","נשר","טירת הכרמל",...zones.map(z=>z.city).filter(Boolean)])].sort((a,b)=>a.localeCompare(b,"he"));
   const list=zones.filter(z=>(!zFilt.city||z.city===zFilt.city)&&(!zFilt.st||z.stage===zFilt.st)&&(!zFilt.q||[z.name,z.city,z.hood,z.planNo,z.developer].join(" ").includes(zFilt.q))).sort((a,b)=>String(a.city).localeCompare(String(b.city),"he")||(+b.newUnits||0)-(+a.newUnits||0));
   const sn=k=>(ZST.find(x=>x[0]===k)||[,""])[1],tn=k=>(ZTR.find(x=>x[0]===k)||[,""])[1],mult=z=>+z.existing>0&&+z.newUnits>0?(z.newUnits/z.existing).toFixed(1):+z.mult>0?String(z.mult):"";
   const kp=(n,l)=>`<div class="panel" style="padding:12px"><div style="font-size:32px;font-family:var(--num);font-weight:400;color:var(--gold2)">${n}</div><div class="hint" style="margin:0">${l}</div></div>`;
   const ze=zEdit&&zEdit!=="new"?zones.find(z=>z.id===zEdit)||{}:{};
-  const form=zEdit?`<div class="panel" style="margin:12px 0;border-color:var(--gold)"><h2 style="margin-top:0">${zEdit==="new"?"מתחם חדש":"עריכת מתחם"}</h2><div class="grid2">${ZF.map(([k,l,t,o])=>t==="sel"?`<label class="f">${l}<select id="zf-${k}">${o.map(x=>`<option value="${x[0]}"${ze[k]===x[0]?" selected":""}>${x[1]}</option>`).join("")}</select></label>`:t==="area"?`<label class="f" style="grid-column:1/-1">${l}<textarea id="zf-${k}" rows="2">${esc(ze[k]||"")}</textarea></label>`:`<label class="f">${l}<input id="zf-${k}"${t==="num"?' type="number" inputmode="decimal" step="any"':""}${k==="city"?' list="zcities"':""} value="${esc(ze[k]??"")}"></label>`).join("")}</div><datalist id="zcities">${[...new Set(["חיפה","קריית אתא","קריית ביאליק","קריית מוצקין","קריית ים","נשר","טירת הכרמל","עכו","נהריה","עפולה","כרמיאל","יקנעם",...zones.map(z=>z.city)])].map(c=>`<option value="${esc(c)}">`).join("")}</datalist><div class="row" style="margin-top:8px"><button class="btn" id="z-save" type="button">שמירה</button><button class="btn ghost" id="z-cancel" type="button">ביטול</button></div></div>`:"";
+  const form=zEdit?`<div class="panel" style="margin:12px 0;border-color:var(--gold)"><h2 style="margin-top:0">${zEdit==="new"?"מתחם חדש":"עריכת מתחם"}</h2><div class="grid2">${ZF.map(([k,l,t,o])=>t==="sel"?`<label class="f">${l}<select id="zf-${k}">${o.map(x=>`<option value="${x[0]}"${ze[k]===x[0]?" selected":""}>${x[1]}</option>`).join("")}</select></label>`:t==="area"?`<label class="f" style="grid-column:1/-1">${l}<textarea id="zf-${k}" rows="2">${esc(ze[k]||"")}</textarea></label>`:`<label class="f">${l}<input id="zf-${k}"${t==="num"?' type="number" inputmode="decimal" step="any"':""}${k==="city"?' list="zcities"':""} value="${esc(ze[k]??"")}"></label>`).join("")}</div><datalist id="zcities">${[...new Set(["חיפה","קריית אתא","קריית ביאליק","קריית מוצקין","קריית ים","נשר","טירת הכרמל","עכו","נהריה","עפולה","כרמיאל","יקנעם",...zones.map(z=>z.city)])].map(c=>`<option value="${esc(c)}">`).join("")}</datalist><div class="row" style="margin-top:8px"><button class="btn ghost" id="z-draw" type="button">📍 סימון המתחם על המפה</button><span class="hint" id="z-draw-st" style="margin:0 6px"></span><button class="btn" id="z-save" type="button">שמירה</button><button class="btn ghost" id="z-cancel" type="button">ביטול</button></div></div>`:"";
   box.innerHTML=`<div class="row" style="justify-content:space-between;align-items:flex-end"><div><h1 style="margin:0">מתחמי התחדשות עירונית</h1><p class="sub" style="margin:4px 0 0">כל המתחמים שאנחנו עוקבים אחריהם: שלב, יזם, מכפיל והחתמות. מכל מתחם אפשר לפתוח תוכנית עסקית.</p></div>${db?'<div class="row" style="gap:6px"><button class="btn ghost" id="z-import" type="button">ייבוא רשימה</button><button class="btn" id="z-new" type="button">+ מתחם חדש</button></div>':""}</div>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:10px;margin:14px 0">${kp(zones.length,"מתחמים")}${kp(zones.filter(z=>["approved","permit","build"].includes(z.stage)).length,"עם תוכנית מאושרת ומעלה")}${kp((zones.reduce((a,z)=>a+(+z.newUnits||0),0)).toLocaleString("he-IL"),"דירות מתוכננות")}${kp(cities.length,"ערים")}</div>
   ${form}<div id="z-imp"></div>
@@ -3038,11 +3137,11 @@ document.addEventListener("click",async e=>{const t=e.target;if(!t.closest||!t.c
   else if(t.dataset.zmadd){const z=zones.find(x=>x.id===t.dataset.zmadd);if(!z)return;let u=$("zm-url").value.trim();const tt=$("zm-t").value.trim();if(!u){toast("חסר קישור");return}if(!/^https?:\/\//.test(u))u="https://"+u;try{new URL(u)}catch(_){toast("הקישור לא תקין");return}
     await zSaveMedia(z.id,[...(z.media||[]),{t:tt||u.replace(/^https?:\/\/(www\.)?/,"").slice(0,60),url:u,by:me||"",at:Date.now()}]);toast("הקישור נוסף")}
   else if(t.dataset.zmrm){e.preventDefault();const z=zones.find(x=>x.id===t.dataset.zmrm);if(!z)return;const m=[...(z.media||[])];m.splice(+t.dataset.i,1);await zSaveMedia(z.id,m)}
-  else if(t.id==="z-new"){zEdit="new";renderZones()}
-  else if(t.id==="z-cancel"){zEdit=null;renderZones()}
-  else if(t.dataset.zedit){e.preventDefault();zEdit=t.dataset.zedit;renderZones();window.scrollTo(0,0)}
+  else if(t.id==="z-new"){zEdit="new";zGeoDraft=null;renderZones()}
+  else if(t.id==="z-cancel"){zEdit=null;zGeoDraft=null;renderZones()}
+  else if(t.dataset.zedit){e.preventDefault();zEdit=t.dataset.zedit;zGeoDraft=null;renderZones();window.scrollTo(0,0)}
   else if(t.id==="z-save"){const d={};for(const [k,,ty] of ZF){const v=$("zf-"+k).value;d[k]=ty==="num"?(+v||0):String(v).trim()}if(!d.name||!d.city){toast("חסרים שם ועיר");return}
-    const old=zEdit!=="new"&&zones.find(z=>z.id===zEdit)||{};const ref=zEdit!=="new"?db.collection("compounds").doc(zEdit):db.collection("compounds").doc();const {id:_zid,...keep}=old;await ref.set({...keep,...d,ownerId:old.ownerId||me||"",createdAt:old.createdAt||Date.now(),updatedAt:Date.now()});zEdit=null;toast("המתחם נשמר")}
+    const old=zEdit!=="new"&&zones.find(z=>z.id===zEdit)||{};const ref=zEdit!=="new"?db.collection("compounds").doc(zEdit):db.collection("compounds").doc();const {id:_zid,...keep}=old;const gd=zGeoDraft;zGeoDraft=null;if(gd&&gd.clear){delete keep.geo}await ref.set({...keep,...d,...(gd&&!gd.clear?{geo:gd}:{}),ownerId:old.ownerId||me||"",createdAt:old.createdAt||Date.now(),updatedAt:Date.now()});zEdit=null;toast("המתחם נשמר")}
   else if(t.dataset.zplan){e.preventDefault();const z=zones.find(x=>x.id===t.dataset.zplan);if(!z)return;startNew();autoZ=z.id;zApply(z);autoFill();show("build");renderPreview();toast("נפתחה תוכנית עסקית עם נתוני המתחם. השלימו כתובת ומחיר")}
   else if(t.id==="z-import"){$("z-imp").innerHTML=`<div class="panel" style="margin-bottom:12px"><h2 style="margin-top:0">ייבוא רשימת מתחמים</h2><p class="hint">מדביקים שורות מאקסל או טקסט, שורה לכל מתחם, בסדר הזה (מופרד בטאב או ב־|): שם | עיר | שלב | יזם | דירות קיימות | דירות מתוכננות | מס׳ תוכנית | שכונה. שלב: "מאושרת", "בתהליך אישור", "החתמות", "בתכנון", "היתר" או "בבנייה".</p><textarea id="z-paste" rows="6" style="width:100%"></textarea><div class="row" style="margin-top:8px"><button class="btn" id="z-doimp" type="button">ייבוא</button></div></div>`}
   else if(t.id==="z-doimp"){const rows=$("z-paste").value.split(/\n/).map(l=>l.split(/\t|\|/).map(x=>x.trim())).filter(r=>r[0]&&r[1]);const stOf=x=>/מאושר/.test(x)?"approved":/אישור|ועד/.test(x)?"review":/החתמ/.test(x)?"sign":/היתר|פינוי/.test(x)?"permit":/בני|ביצוע/.test(x)?"build":"plan";
