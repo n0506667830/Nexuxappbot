@@ -1,4 +1,5 @@
 <!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Nexsus Business World</title><meta name="robots" content="noindex"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><script src="/config.js"></script><script src="/vendor/supabase-2.119.2.js"></script><script src="/shim.js"></script></head><body>
+<meta name="claude:search" content="מערכת עבודה פנימית למשרד השקעות נדל״ן: חדר עסקאות, משקיעים וציון מוכנות, מתחמי התחדשות עירונית עם מפה ומחשבונים, אזור אישי ותיווך משותף עם משרד שותף. ממשק כהה בירוק כהה וגיר בעברית.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
 /* VOICE work: an internal desk for brokers, and investor-facing documents
@@ -983,6 +984,54 @@ svg.leaflet-image-layer.leaflet-interactive path {
 .zl-hnw{background:none;border:0}.zl-hn{display:inline-block;transform:translate(-50%,-50%);background:#F2EEE6;border:1.5px solid #1E2724;border-radius:5px;padding:0 4px;font:700 11px/16px Mik,Arial,sans-serif;color:#1E2724;white-space:nowrap;box-shadow:0 1px 2px rgba(0,0,0,.25)}.zl-hnhint{background:rgba(30,39,36,.85);color:#F2EEE6;padding:4px 8px;border-radius:6px;font:12px Mik,Arial,sans-serif}
 .mapshot{margin:6px 0 4px}.mapshot img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:10px}.mapshot .mscap{margin:6px 0 0;font-size:13px;color:var(--mute)}.mswait{padding:30px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:10px}.mspin-only{margin:8px 0}.msdlg{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:12px}.msdlg-b{background:var(--bg,#F2EEE6);color:var(--ink,#1E2724);border-radius:14px;padding:12px;width:min(900px,100%)}.msdlg-m{height:min(70vh,560px);margin-top:8px;border-radius:10px}
 .vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:10px 0}.vid{margin:0}.vid video{width:100%;max-height:420px;background:#000;border-radius:10px;display:block}.vid figcaption{font-size:12px;color:var(--mute);margin-top:4px;text-align:center}
+/* ===== larger reading size (Dec 2026): the whole app is scaled up evenly so text, buttons and spacing grow together and the layout stays the same. Maps keep their native scale so clicks land in the right place. ===== */
+:root{--ui:1.2}
+@media(max-width:600px){:root{--ui:1.15}}
+#app{zoom:var(--ui)}
+#app .leaflet-container{zoom:calc(1 / var(--ui))}
+#app .form{max-height:calc((100vh - 100px) / var(--ui))}
+#app #app,#app{min-height:calc(100vh / var(--ui))}
+#app .zl{height:min(calc(74vh / var(--ui)),760px)}
+@media (max-width:760px){#app .zl{height:auto}#app .zl-slot{height:calc(56vh / var(--ui))}#app .zl-list{max-height:calc(46vh / var(--ui))}}
+#app #matv .mv-pages img{max-width:calc(1000px / var(--ui))}
+/* ===== view switcher: table, large cards, list (Dec 2026) ===== */
+.vbar{display:inline-flex;gap:4px;border:1px solid var(--line);border-radius:999px;padding:3px;margin:0 0 12px;background:var(--g2)}
+.vbar button{font:300 15px Mik,Arial,sans-serif;letter-spacing:.02em;color:var(--mute);background:transparent;border:0;border-radius:999px;padding:6px 16px;min-height:38px;cursor:pointer}
+.vbar button:hover{color:var(--lime)}
+.vbar button[aria-pressed=true]{background:var(--lime);color:var(--pine);font-weight:700}
+.cards.as-big{grid-template-columns:repeat(auto-fill,minmax(min(100%,26em),1fr))!important;gap:18px}.cards.as-big .card .ph{max-height:240px}
+.cards.as-big .card h3{font-size:22px}.cards.as-big .nums{font-size:15px}.cards.as-big .nums b{font-size:21px}
+.cards.as-list{grid-template-columns:minmax(0,1fr)!important;gap:8px}
+.cards.as-list .card:not(.coop){flex-direction:row;align-items:stretch}
+.cards.as-list .card .ph{flex:0 0 190px;aspect-ratio:auto;min-height:110px;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:4px}
+.cards.as-list .card .bd{flex:1}
+.cards.as-list .card .nums{max-width:36em}
+.cards.as-list .card.coop .coopbig{max-width:36em}
+@media(max-width:600px){.cards.as-list .card .ph{display:none}.cards.as-list .card:not(.coop) .bd>.row>:not(.srct){display:none}.cards.as-list .card .bd{padding:10px 12px}.cards.as-list .card .nums b{font-size:15px}}
+.vtab{width:100%;border-collapse:collapse;font-size:15px;background:var(--g2);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.vtab th{text-align:start;font-weight:300;color:var(--mist);font-size:13px;letter-spacing:.06em;padding:10px;border-bottom:1px solid var(--line);white-space:nowrap}
+.vtab td{padding:10px;border-bottom:1px solid rgba(140,149,143,.18);vertical-align:middle}
+.vtab tr:last-child td{border-bottom:0}
+.vtab td.n{font-family:var(--num);font-size:17px;white-space:nowrap;unicode-bidi:plaintext}
+.vtab td.t b{font-weight:700}.vtab td.t small{display:block;color:var(--mute);font-size:13px}
+.vtab tbody tr[data-deal]{cursor:pointer}.vtab tbody tr:hover td{background:var(--g3)}
+.vtab .tag{white-space:nowrap}
+.tag.srct{background:transparent;color:var(--lime);border:1px solid var(--stone);font-weight:700}.tag.srct i{font-style:normal;font-weight:300;color:var(--stone)}
+/* ===== photo collage on cards: the best-looking photo leads (Dec 2026) ===== */
+.card .ph{position:relative;overflow:hidden}
+.card .ph>.tag,.card .ph>span{position:relative;z-index:1}
+.ph .clg{position:absolute;inset:0;display:grid;gap:2px;grid-template-columns:2fr 1fr;grid-auto-rows:1fr;z-index:0;pointer-events:none}
+.ph .clg>i{display:block;background:var(--g3) center/cover no-repeat;position:relative}
+.ph .clg>i:first-child{grid-row:1/-1}
+.ph .clg.n1{grid-template-columns:1fr}
+.ph .clg>i.more::after{content:attr(data-more);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(30,39,36,.55);color:var(--lime);font-family:var(--num);font-size:22px}
+.ph.has-clg::after{content:"";position:absolute;inset:auto 0 0 0;height:46%;background:linear-gradient(transparent,rgba(30,39,36,.55));z-index:0;pointer-events:none}
+.ph.has-clg{flex-wrap:wrap;align-content:flex-end;gap:4px}
+.ph.has-clg>.tag:not(.ok):not(.gold){background:rgba(30,39,36,.86);color:var(--lime);border-color:rgba(242,238,230,.35)}
+.ph .clg>i.more::after{direction:ltr}
+.cards.as-list .ph.has-clg>.tag:not(:last-of-type){display:none}
+@media(max-width:600px){.ph.has-clg>.tag{font-size:11.5px;padding:2px 8px}.cards.as-big .nums b{font-size:16px}}
+@media(max-width:700px){.vtab thead{display:none}.vtab,.vtab tbody,.vtab td{display:block}.vtab tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 12px;padding:12px;border-bottom:1px solid var(--line)}.vtab td{border:0!important;padding:0}.vtab td.t{grid-column:1/-1;font-size:17px}.vtab td[data-l]::before{content:attr(data-l);display:block;font-family:Mik,Arial,sans-serif;font-size:12px;color:var(--mist);letter-spacing:.04em}}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap">
 
@@ -996,6 +1045,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     <button data-g="news" data-v="news">חדשות נדל״ן</button>
     <button data-g="ur" data-v="zones">התחדשות עירונית</button>
     <button data-g="mort" data-v="mortgage">משכנתאות</button>
+    <button data-g="ys" data-v="yesodot">תיווך יסודות</button>
   </nav>
 </header></div>
 <div id="subnav" hidden>
@@ -1134,6 +1184,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   <div id="me-body"><div class="empty">האזור האישי נטען כשחדר העסקאות פתוח ב־claude.ai עם חשבון מחובר.</div></div>
 </section>
 
+<section class="band" id="v-yesodot" hidden><div id="ys-body"></div></section>
 <section class="band" id="v-mortgage" hidden>
   <h1>משכנתא והלוואות משלימות</h1>
   <p class="sub">בונים את מבנה המימון של העסקה: הון עצמי, תמהיל משכנתא בכמה מסלולים, והלוואות שמשלימות את הפער. רואים מיד את ההחזר החודשי ואת יחס ההחזר להכנסה.</p>
@@ -1199,7 +1250,7 @@ const rows=t=>String(t||"").split("\n").map(l=>l.trim()).filter(Boolean).map(l=>
 const KINDS=[["ur","התחדשות עירונית"],["yield","תשואה והשבחה"],["new","דירה מקבלן"]];
 const VIS=[["brokers","גלוי לברוקרים בלבד"],["external","גלוי לגורמים חיצוניים"],["all","גלוי לכולם"]];
 const stLabel=x=>x.status==="market"?`מעקב שוק · ${x.marketSrc||""}`:"יש לי";
-const extraTags=x=>(x.hotRec?'<span class="tag gold">🔥 המלצת קנייה חמה</span>':"")+(x.exclusive?'<span class="tag gold">בבלעדיות</span>':"")+(x.nexusManaged?'<span class="tag gold">מאגר הניהול של נקסוס</span>':"")+(vidN(x)?`<span class="tag">🎬 ${vidN(x)} סרטונים</span>`:"");
+const extraTags=x=>(hotOf(x)?'<span class="tag gold">🔥 המלצת קנייה חמה</span>':"")+(x.exclusive?'<span class="tag gold">בבלעדיות</span>':"")+(x.nexusManaged?'<span class="tag gold">מאגר הניהול של נקסוס</span>':"")+(vidN(x)?`<span class="tag">🎬 ${vidN(x)} סרטונים</span>`:"");
 const ATYPES=[["apt","דירה בבניין דירות"],["penthouse","פנטהאוז"],["garden","דירת גן"],["private","בית פרטי"],["semi","דו משפחתי"],["building","בניין בשלמות"],["landBuild","קרקע לבנייה"],["landAgri","קרקע חקלאית"]];
 const ATT=[["attParking","חניה"],["attStorage","מחסן"],["attRoof","גג"],["attLand","קרקע או חצר"],["attRights","זכויות בנייה"]];
 const AGR=[["none","ללא הסכם חתום"],["mou","זכרון דברים"],["special","הסכם מיוחד מול הבעלים"]];
@@ -1429,13 +1480,13 @@ const nsVerdict=t=>t>=75?["המלצת קנייה","v-ok","ok"]:t>=55?["לבדי�
 function score(d){const o=score0(d),ns=nexScores(d),h=[ns.ur&&ns.ur.v,ns.pr&&ns.pr.v].filter(v=>v!=null&&v!==0||v===0).filter(v=>v!=null);
   if(!ns.ur&&!ns.pr)return {...o,ns,old:true};const total=Math.max(...h);return {...o,total,v:nsVerdict(total),ns}}
 const nsTxt=(s,d)=>{const n=s.ns,a=[];if(n.ur)a.push(`התחדשות עירונית ${n.ur.v}`);if(n.pr)a.push(`רווח ${n.pr.v}${n.plus?" (+100 רווח מיידי)":""}`);if(n.cf)a.push(`תזרים ${n.cf.v}${n.cfPlus?" (+100)":""}`);
-  return (a.length?`ציוני נקסוס: ${a.join(" · ")}`:`ציון נקסוס: ${s.total}`)+((d&&d.hotRec)?`\n🔥 המלצת קנייה חמה · חתום: ${d.hotRec.sig}, ${d.hotRec.title}`:"")};
+  return (a.length?`ציוני נקסוס: ${a.join(" · ")}`:`ציון נקסוס: ${s.total}`)+((d&&hotOf(d))?`\n🔥 המלצת קנייה חמה · חתום: ${hotOf(d).sig}, ${hotOf(d).title}`:"")};
 /* hot buy recommendation: only the CEO or a VP signs it */
 const canHotSign=()=>!!me&&(realOwner||["מנכ״ל","סמנכ״ל"].includes(myRank()));
 const CEO_SIG="Nadav Tahor";
 function hotSig(){const pr=profiles[me]||{},ceo=realOwner||pr.rank==="מנכ״ל";return {sig:ceo?CEO_SIG:(pr.nameEn||pr.name||""),title:ceo?"מנכ״ל":"סמנכ״ל"}}
 function stampSVG(sz){return `<svg class="nxstamp" viewBox="0 0 120 120" width="${sz||96}" height="${sz||96}" aria-hidden="true"><defs><path id="nxsc" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs><g fill="none" stroke="#A9643A"><circle cx="60" cy="60" r="56" stroke-width="3"/><circle cx="60" cy="60" r="35" stroke-width="1.5"/></g><text font-family="Fog,Georgia,serif" font-size="11" letter-spacing="2.2" fill="#A9643A"><textPath href="#nxsc">HOT BUY · RECOMMENDED · HOT BUY · RECOMMENDED ·</textPath></text><text x="60" y="58" text-anchor="middle" font-family="Fog,Georgia,serif" font-size="15" letter-spacing="1" fill="#1E2724">NEXSUS</text><text x="60" y="74" text-anchor="middle" font-size="11" fill="#A9643A">🔥</text></svg>`}
-function hotRecHTML(d){const r=d.hotRec;if(!r)return "";return `<div class="hotrec"><div class="hotrec-t">🔥 המלצת קנייה חמה</div><div class="hotrec-b">${stampSVG(92)}<div class="hotrec-s"><span class="sigf">${esc(r.sig)}</span><small>${esc(r.title)} · ${new Date(r.at).toLocaleDateString("he-IL")}</small></div></div></div>`}
+function hotRecHTML(d){const r=hotOf(d);if(!r)return "";return `<div class="hotrec"><div class="hotrec-t">🔥 המלצת קנייה חמה</div><div class="hotrec-b">${stampSVG(92)}<div class="hotrec-s"><span class="sigf">${esc(r.sig)}</span><small>${esc(r.title)} · ${new Date(r.at).toLocaleDateString("he-IL")}</small></div></div></div>`}
 function scoreHTML0(d,o){const s=score(d),n=s.ns,kn=(KINDS.find(k=>k[0]===d.kind)||[,""])[1];o=o||{};
   const tile=(t,x,extra)=>x?`<div class="nst"><span>${t}</span><b>${x.v}</b>${extra||""}<small>${esc(x.how)}</small><div class="tr"><i style="width:${x.v}%"></i></div></div>`:"";
   const tiles=n.ur||n.pr||n.cf?`<div class="nsts">${tile("ציון התחדשות עירונית",n.ur)}${tile("ציון רווח · קנייה בחסר או מימוש מהיר",n.pr,n.plus?`<em class="nsplus">+100 רווח מיידי</em>`:"")}${tile("ציון תזרים",n.cf,n.cfPlus?`<em class="nsplus">+100 תזרים חיובי</em>`:"")}</div>`:"";
@@ -1445,7 +1496,7 @@ function scoreHTML0(d,o){const s=score(d),n=s.ns,kn=(KINDS.find(k=>k[0]===d.kind
   <p class="hint">ציון נקסוס הוא הגבוה מבין ציון ההתחדשות וציון הרווח. 75 ומעלה המלצת קנייה, 55 עד 74 בדיקה מעמיקה. רווח מיידי של ₪100,000 מקבל 95, ו־₪200,000 ומעלה מקבל 100.</p>`}
 document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.closest("[data-hotsign]");if(!b)return;const x=deals.find(d=>d.id===b.dataset.hotsign);if(!x||!canHotSign())return;
   const rec=x.hotRec?null:{...hotSig(),by:me,at:Date.now()};if(rec&&!rec.sig){toast("חסר שם לחתימה בפרופיל");return}b.disabled=true;
-  try{await db.collection("deals").doc(x.id).update({hotRec:rec,updatedAt:Date.now()});x.hotRec=rec;await syncPublic(x.id,x);toast(rec?"נחתם: המלצת קנייה חמה":"ההמלצה בוטלה");if(curDeal===x.id)openDeal(x.id,true)}catch(err){b.disabled=false;toast("החתימה נכשלה")}});
+  try{if(rec)await db.doc("hot/"+me+"/recs/"+x.id).set({...rec,dealId:x.id});else if(x.hotRec&&x.hotRec.by===me)await db.doc("hot/"+me+"/recs/"+x.id).delete();await db.collection("deals").doc(x.id).update({hotRec:rec,updatedAt:Date.now()});x.hotRec=rec;await syncPublic(x.id,x);toast(rec?"נחתם: המלצת קנייה חמה":"ההמלצה בוטלה");if(curDeal===x.id)openDeal(x.id,true)}catch(err){b.disabled=false;toast("החתימה נכשלה")}});
 /* signature font for the canvas PDF */
 let sigFontP=null;const sigFont=()=>sigFontP||(sigFontP=(document.fonts&&document.fonts.load?document.fonts.load('64px "Great Vibes"').catch(()=>null):Promise.resolve()));
 /* personal deal room (nadav 2026-12-09 22:08): each agent picks which externally-visible deals show in his room, and writes his own text per deal (fees, highlights) */
@@ -1913,7 +1964,7 @@ function renderPhotos(ids,editable){
 
 /* ---------- capabilities ---------- */
 let db=null,user=null,assets=null,me=null,isOwner=false,realOwner=false,finAll=false,myFin={},myGuide={},finCache={};
-let bizOpen="",xs={},xsSub={},dealsRaw=[],invRaw=[],deals=[],investors=[],names={},profiles={},myContacts=[],myPipe=[],teamPipes=null,teamForms=null,teamGuide=null;
+let bizOpen="",xs={},xsSub={},dealsRaw=[],invRaw=[],invShared=[],deals=[],investors=[],names={},profiles={},myContacts=[],myPipe=[],teamPipes=null,teamForms=null,teamGuide=null;
 let myVers={},myVer=null;
 const verOf=x=>{const v=x&&myVers[x.id];return v&&v.data?{...x,...v.data,id:x.id,ownerId:x.ownerId,photos:x.photos,docs:x.docs}:x};
 const mineAs=x=>{const p=(typeof profiles!=="undefined"&&profiles[me])||{};return p.name?{...x,agentName:p.name,agentPhone:p.phone||x.agentPhone}:x};
@@ -1927,14 +1978,14 @@ async function boot(){
   if(db){
     const t=setTimeout(()=>{if(!deals.length)$("deal-list").innerHTML=`<div class="empty">החיבור לחדר העסקאות איטי. העסקאות יופיעו כשהחיבור יחזור.</div>`},10000);
     db.collection("deals").onSnapshot(s=>{clearTimeout(t);dealsRaw=s.docs.map(x=>({id:x.id,...x.data()}));refilter();loadNames();renderDeals();fillPick();if(pendingDeal&&(deals.some(d=>d.id===pendingDeal)||watchDeals.some(d=>d.id===pendingDeal))){const p=pendingDeal;pendingDeal=null;openDeal(p)}else if(curDeal)openDeal(curDeal,true);renderInvestors();runMatchReqs();reMatch()},e=>{clearTimeout(t);$("deal-list").innerHTML=`<div class="empty">לא הצלחנו לטעון עסקאות (${esc(e.code)}).</div>`});
-    db.collection("investors").onSnapshot(s=>{invRaw=s.docs.map(x=>({id:x.id,...x.data()}));refilter();loadNames();renderInvestors();if(curDeal)openDeal(curDeal,true);renderMe();runMatchReqs();reMatch()});
+    db.collection("investors").onSnapshot(s=>{invShared=s.docs.map(x=>({id:x.id,...x.data()}));invPiiMigrate();invPiiSubs();invRaw=invShared.map(invMerge);refilter();loadNames();renderInvestors();if(curDeal)openDeal(curDeal,true);renderMe();runMatchReqs();reMatch()});
     db.collection("changes").onSnapshot(s=>{changes=s.docs.map(x=>({id:x.id,...x.data()}));if(curDeal)openDeal(curDeal,true);renderMe()},()=>{});
     db.collection("matches").onSnapshot(s=>{matchesAll=s.docs.map(x=>({id:x.id,...x.data()}));if(pendingMatch){const p=pendingMatch;pendingMatch=null;openMatch(p)}else if(!$("v-match").hidden){const h=location.hash.match(/^#m-(.+)$/);if(h)openMatch(h[1])}renderMe()},()=>{});
     db.collection("news").onSnapshot(s=>{newsAll=s.docs.map(x=>({id:x.id,...x.data()}));renderTicker();if(!$("v-news").hidden)renderNews()},()=>{});
     db.collection("compounds").onSnapshot(s=>{zones=s.docs.map(x=>({id:x.id,...x.data()}));renderZones();zHint();zFillCalc()},()=>{});
     db.collection("public").onSnapshot(s=>{pubDeals=s.docs.map(x=>({id:x.id,...x.data()}));renderShop()},()=>{});
-    if(user&&user.can){try{if((await user.can("data.write"))===false){viewOnly=true;if(!shop&&!clientTok)enterShop()}}catch(e){}}if(shop)renderShop();
-    db.collection("profiles").onSnapshot(s=>{const bl=s.docs.find(x=>x.id==="_blocked");blockedIds=new Set(((bl&&bl.data().ids)||[]));selfIds=new Set(((bl&&bl.data().self)||[]));profiles=Object.fromEntries(s.docs.filter(x=>x.id!=="_blocked").map(x=>[x.id,x.data()]));applyBlocked();if(!realOwner)isOwner=finAll&&(profiles[me]||{}).rank==="סמנכ״ל";refilter();subXs();renderMe();renderDeals();renderInvestors();renderShop();if(pendingDeal&&(deals.some(d=>d.id===pendingDeal)||watchDeals.some(d=>d.id===pendingDeal))){const p=pendingDeal;pendingDeal=null;openDeal(p)}else if(curDeal)openDeal(curDeal,true);runMatchReqs();reMatch()},()=>{});
+    if(user&&user.can){try{if((await user.can("data.write"))===false){viewOnly=true;if(!shop&&!clientTok)enterShop()}}catch(e){}}if(shop)renderShop();secInit();
+    db.collection("profiles").onSnapshot(s=>{const bl=s.docs.find(x=>x.id==="_blocked");blockedIds=new Set(((bl&&bl.data().ids)||[]));selfIds=new Set(((bl&&bl.data().self)||[]));const rk=s.docs.find(x=>x.id==="_ranks");verRanks=Object.assign({},(rk&&rk.data().ids)||{});profiles=Object.fromEntries(s.docs.filter(x=>x.id!=="_blocked"&&x.id!=="_ranks").map(x=>[x.id,vRank(x.id,x.data())]));ownRankSync(s);subHot();applyBlocked();if(!realOwner)isOwner=finAll&&(profiles[me]||{}).rank==="סמנכ״ל";refilter();subXs();renderMe();renderDeals();renderInvestors();renderShop();if(pendingDeal&&(deals.some(d=>d.id===pendingDeal)||watchDeals.some(d=>d.id===pendingDeal))){const p=pendingDeal;pendingDeal=null;openDeal(p)}else if(curDeal)openDeal(curDeal,true);runMatchReqs();reMatch()},()=>{});
     subXs();
     if(me){db.collection("private/"+me+"/contacts").onSnapshot(s=>{myContacts=s.docs.map(x=>({id:x.id,...x.data()}));renderMe()},()=>{});
       db.collection("private/"+me+"/versions").onSnapshot(s=>{myVers=Object.fromEntries(s.docs.map(x=>[x.id,x.data()]));if(curDeal&&!$("v-deal").hidden)openDeal(curDeal,true)},()=>{});
@@ -1964,6 +2015,93 @@ $("rb-b").onclick=()=>{isOwner=!isOwner;roleBar();renderDeals();renderInvestors(
 $("nav-back").onclick=goBack;
 /* roles (nadav 2026-12-04): analysts and agents publish business plans, brokers add investor profiles, mentors and the manager do both */
 const myRank=()=>(profiles[me]||{}).rank||"";
+/* security 2026-12-13 (nadav: names may be shared, contact details may not): an investor's email and notes live in
+   private/<broker>/invpii/<investorId>, which only that broker, the owner and Editors can read. The shared investors
+   document keeps the criteria and money fields, so matching, mentor approval and the deal room keep working. */
+var INV_PII=["email","notes"],invPii={},invPiiOn=new Set(),invPiiDone=new Set(),invPiiLoaded=new Set();
+function canPii(owner){return !!me&&(owner===me||!!finAll)}
+function invMerge(x){const p=invPii[(x.ownerId||"")+"|"+x.id];if(p)return {...x,alias:p.alias||x.alias||"",email:p.email||x.email||"",notes:p.notes||x.notes||""};
+  return x.alias?x:{...x,alias:"לקוח של "+agentOf(x),email:x.email||"",notes:x.notes||"",piiHidden:true}}
+function invRebuild(){invRaw=invShared.map(invMerge);refilter();try{renderInvestors();renderMe();if(curDeal)openDeal(curDeal,true)}catch(e){}}
+function invPiiSubs(){if(!db||!me)return;const owners=new Set([me]);if(finAll)for(const x of invShared)if(x.ownerId)owners.add(x.ownerId);
+  for(const o of owners){if(invPiiOn.has(o)||invPiiOn.size>=40)continue;invPiiOn.add(o);
+    db.collection("private/"+o+"/invpii").onSnapshot(s=>{for(const k of Object.keys(invPii))if(k.startsWith(o+"|"))delete invPii[k];for(const d of s.docs)invPii[o+"|"+d.id]=d.data();invPiiLoaded.add(o);invRebuild()},()=>{invPiiOn.delete(o)})}}
+async function invPiiSave(owner,id,src){if(!canPii(owner))return;const p={};for(const k of INV_PII)p[k]=String(src[k]||"");p.updatedAt=Date.now();await db.doc("private/"+owner+"/invpii/"+id).set(p)}
+function invStrip(x){const c={...x};delete c.id;delete c.piiHidden;for(const k of INV_PII)delete c[k];return c}
+/* details left in the shared document (older investors, or ones added from WhatsApp) move to the private area when their broker or the owner opens the app */
+function invPiiMigrate(){if(!db||!me)return;for(const x of invShared){if(invPiiDone.has(x.id)||!INV_PII.some(k=>x[k])||!canPii(x.ownerId||me))continue;invPiiDone.add(x.id);
+  (async()=>{try{const ex=invPii[(x.ownerId||me)+"|"+x.id]||{};await invPiiSave(x.ownerId||me,x.id,{alias:ex.alias||x.alias,email:ex.email||x.email,notes:ex.notes||x.notes});await db.collection("investors").doc(x.id).set(invStrip(x))}catch(e){invPiiDone.delete(x.id)}})()}}
+function mAlias(m){const i=invRaw.find(x=>x.id===m.invId);return (i&&i.alias)||m.alias||"משקיע"}
+/* permissions by role (nadav 2026-12-13). "שרת" = enforced by the database rules; "אפליקציה" = enforced by the app's screens only,
+   because the platform knows just three access levels: the owner, Editor and Contributor. */
+var PERM_ROLES=[["ceo","מנכ״ל"],["vp","סמנכ״ל"],["lead","מנהל / מנטור"],["agent","סוכן / ברוקר"]];
+var PERMS=[
+ ["חדר העסקאות: עסקאות מאושרות","הכול","הכול","הכול","הכול","שרת"],
+ ["עסקאות ומשקיעים שממתינים לאישור","הכול","הכול","הצוות ושלו","שלו","אפליקציה"],
+ ["עריכה ומחיקה של עסקאות ומשקיעים","הכול","הכול","הצוות ושלו","שלו","אפליקציה"],
+ ["משקיעים: הון, תקציב, ציון ואישור עקרוני","הכול","הכול","הכול","הכול","שרת"],
+ ["שם הלקוח והסוכן המטפל","הכול","הכול","הכול","הכול","שרת"],
+ ["פרטי קשר של לקוח (מייל, הערות)","הכול","הכול","שלו","שלו","שרת"],
+ ["עמלות, צנרת וטפסי עסקה","הכול","הכול","שלו","שלו","שרת"],
+ ["מכירות שיפוץ ומשכנתא","הכול","הכול","הצוות ושלו","שלו","אפליקציה"],
+ ["אישור עסקאות ומשקיעים","הכול","הכול","הצוות","—","אפליקציה"],
+ ["חתימה על המלצת קנייה חמה","כן","כן","—","—","שרת"],
+ ["קביעת תפקידים, מנטורים וניתוק סוכן","כן","כן","—","—","שרת"],
+ ["תמונת מצב של כל החברה","כן","כן","—","—","שרת"]];
+function roleOf(id){if(id===me&&realOwner)return "ceo";const r=(profiles[id]||{}).rank||"";return r==="מנכ״ל"?"ceo":r==="סמנכ״ל"?"vp":["מנטור","מנהל מחלקה"].includes(r)?"lead":"agent"}
+function permBox(){if(!me)return "";const mine=roleOf(me),ix=PERM_ROLES.findIndex(r=>r[0]===mine);
+  const legend='<p class="hint" style="margin:6px 0 0">"שרת": נעול במסד הנתונים, אי אפשר לעקוף. "אפליקציה": מוסתר במסכים של האפליקציה.</p>';
+  if(!isOwner)return `<div class="panel" style="margin-top:16px"><h2 style="margin-top:0">ההרשאות שלך · ${esc(PERM_ROLES[ix][1])}</h2>${tbl(["מה","מה אתה רואה","נאכף ב־"],PERMS.map(p=>tr([esc(p[0]),esc(p[1+ix]),esc(p[5])])).join(""))}${legend}</div>`;
+  const ppl=Object.entries(profiles).filter(([id,p])=>p&&p.name).sort((a,b)=>PERM_ROLES.findIndex(r=>r[0]===roleOf(a[0]))-PERM_ROLES.findIndex(r=>r[0]===roleOf(b[0]))||String(a[1].name).localeCompare(String(b[1].name),"he"));
+  const who=tbl(["עובד","תפקיד","קבוצת הרשאות","מנטור","קוד נעילה"],ppl.map(([id,p])=>tr([esc(p.name),esc(p.rank||(p.rankClaim?p.rankClaim+" (לא אושר)":"—")),esc((PERM_ROLES.find(r=>r[0]===roleOf(id))||[,""])[1]),esc(p.mentorId&&profiles[p.mentorId]?profiles[p.mentorId].name:"—"),id===me?"":`<button class="btn ghost" type="button" data-pinreset="${esc(id)}" style="min-height:0;padding:2px 8px;font-size:12px">איפוס קוד</button>`])).join(""));
+  return `<details class="panel" style="margin-top:16px"><summary style="cursor:pointer"><h2 style="display:inline;margin:0">הרשאות ותפקידים</h2></summary>
+   <p class="hint">כל עובד מקבל קבוצת הרשאות לפי התפקיד שלו. תפקיד משנים בטבלת הצוות למעלה. בשיתוף האפליקציה: לאוהד הרשאת Editor, לכל השאר Contributor.</p>
+   ${tbl(["מה",...PERM_ROLES.map(r=>r[1]),"נאכף ב־"],PERMS.map(p=>tr([esc(p[0]),...p.slice(1,5).map(esc),esc(p[5])])).join(""))}${legend}
+   <h3>מי בכל קבוצה</h3>${who}</details>`}
+/* idle lock (nadav 2026-12-13): after 20 minutes without activity the app locks and asks for the user's personal code.
+   The code's hash lives in private/<uid>/sec/pin (readable by that user, the owner and Editors). The owner or an Editor can reset it. */
+var SEC_IDLE=20*60*1000,secOn=false,secLocked=false,secMode="",secPin=null,secPinKnown=false,secLastW=0;
+function secLast(){try{return +(localStorage.getItem("nxAct")||0)}catch(e){return 0}}
+function secTries(n){try{if(n===undefined)return +(localStorage.getItem("nxSecT")||0);localStorage.setItem("nxSecT",String(n))}catch(e){}return 0}
+function secTouch(){if(secLocked)return;const n=Date.now();if(n-secLastW>5000){secLastW=n;try{localStorage.setItem("nxAct",String(n))}catch(e){}}}
+async function secHash(pin){const b=new TextEncoder().encode("nexus|"+me+"|"+pin);const h=await crypto.subtle.digest("SHA-256",b);return [...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+function secInit(){if(secOn||!db||!me||viewOnly||shop||clientTok)return;secOn=true;
+  const st=document.createElement("style");st.textContent="body.seclock>*:not(#sec-ov){visibility:hidden!important}#sec-ov{position:fixed;inset:0;z-index:2147483000;background:var(--pine,#1E2724);display:flex;align-items:center;justify-content:center;padding:20px}#sec-ov input{font-size:20px;letter-spacing:6px}";document.head.append(st);
+  ["mousemove","mousedown","keydown","touchstart","wheel","scroll"].forEach(ev=>window.addEventListener(ev,secTouch,{passive:true,capture:true}));
+  const l=secLast();if(l&&Date.now()-l>SEC_IDLE)secShow("lock");else secTouch();
+  db.doc("private/"+me+"/sec/pin").onSnapshot(s=>{secPin=s.exists?s.data():null;secPinKnown=true;if(!secPin){if(secMode!=="set")secShow("set")}else if(secMode==="set")secUnlock()},()=>{});
+  setInterval(()=>{if(!secLocked&&Date.now()-secLast()>SEC_IDLE)secShow("lock")},15000)}
+function secShow(mode){if(mode==="lock"&&secPinKnown&&!secPin)mode="set";secLocked=true;secMode=mode;document.body.classList.add("seclock");
+  let o=document.getElementById("sec-ov");if(!o){o=document.createElement("div");o.id="sec-ov";document.body.append(o)}
+  const nm=esc((profiles[me]||{}).name||""),inp=(id,ph,ac)=>`<input id="${id}" type="password" inputmode="numeric" autocomplete="${ac}" placeholder="${ph}" maxlength="8" style="width:100%;margin:6px 0;text-align:center">`;
+  o.innerHTML=mode==="set"
+   ?`<div class="panel" style="max-width:380px;width:100%;text-align:center"><h2 style="margin-top:0">קביעת קוד אישי</h2><p class="hint">כדי להגן על המידע, המערכת ננעלת אחרי 20 דקות בלי פעילות. בחרו קוד של 4 עד 8 ספרות, שישמש לפתיחה.</p>${inp("sec-a","קוד חדש","new-password")}${inp("sec-b","שוב, לאימות","new-password")}<button class="btn" type="button" id="sec-go" style="width:100%;margin-top:6px">שמירת הקוד</button><p class="hint" id="sec-m"></p></div>`
+   :`<div class="panel" style="max-width:380px;width:100%;text-align:center"><h2 style="margin-top:0">🔒 המערכת ננעלה</h2><p class="hint">${nm?"שלום "+nm+". ":""}עברו 20 דקות בלי פעילות. הקלידו את הקוד האישי כדי להמשיך.</p>${inp("sec-a","קוד אישי","current-password")}<button class="btn" type="button" id="sec-go" style="width:100%;margin-top:6px">כניסה</button><p class="hint" id="sec-m"></p><p class="hint" style="margin-top:10px">שכחתם את הקוד? המנכ״ל או הסמנכ״ל מאפסים אותו במסך ההרשאות.</p></div>`;
+  const a=document.getElementById("sec-a");setTimeout(()=>{try{a.focus()}catch(e){}},50);
+  document.getElementById("sec-go").onclick=secSubmit;o.querySelectorAll("input").forEach(i=>i.onkeydown=e=>{if(e.key==="Enter")secSubmit()})}
+async function secSubmit(){const m=document.getElementById("sec-m"),a=(document.getElementById("sec-a")||{}).value||"";if(!m)return;
+  if(secMode==="set"){const b=(document.getElementById("sec-b")||{}).value||"";if(!/^\d{4,8}$/.test(a)){m.textContent="קוד של 4 עד 8 ספרות";return}if(a!==b){m.textContent="שני הקודים לא זהים";return}
+    try{await db.doc("private/"+me+"/sec/pin").set({h:await secHash(a),at:Date.now()});secUnlock()}catch(e){m.textContent="השמירה נכשלה, נסו שוב"}return}
+  if(secTries()>=5){m.textContent="יותר מדי ניסיונות. פנו למנכ״ל או לסמנכ״ל לאיפוס הקוד.";return}
+  if(!secPin){m.textContent="טוען… נסו שוב בעוד רגע";return}
+  if((await secHash(a))===secPin.h)secUnlock();else{const t=secTries()+1;secTries(t);m.textContent=t>=5?"יותר מדי ניסיונות. פנו למנכ״ל או לסמנכ״ל לאיפוס הקוד.":`קוד שגוי (נותרו ${5-t} ניסיונות)`}}
+function secUnlock(){secLocked=false;secMode="";secTries(0);document.body.classList.remove("seclock");const o=document.getElementById("sec-ov");if(o)o.remove();secLastW=0;secTouch()}
+document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.closest("[data-pinreset]");if(!b||!isOwner||!db)return;if(!b.dataset.sure){b.dataset.sure=1;b.textContent="בטוח?";return}
+  try{await db.doc("private/"+b.dataset.pinreset+"/sec/pin").delete();b.textContent="אופס";b.disabled=true;toast("הקוד אופס. בכניסה הבאה העובד יקבע קוד חדש")}catch(err){toast("האיפוס נכשל")}});
+/* security 2026-12-13: a leadership rank (מנטור, מנהל מחלקה, סמנכ״ל, מנכ״ל) counts only when profiles/_ranks confirms it.
+   Only the owner and Editors can write that document, so a broker cannot promote himself by editing his own profile. */
+var verRanks={};
+function openRank(r){return ["ברוקר","אנליסט","סוכן נדל״ן"].includes(r)}
+function vRank(id,p){return p&&p.rank&&!openRank(p.rank)&&verRanks[id]!==p.rank?{...p,rank:"",rankClaim:p.rank}:p}
+async function saveRank(id,rank){const ids={...verRanks};if(!rank||openRank(rank))delete ids[id];else ids[id]=rank;if(JSON.stringify(ids)===JSON.stringify(verRanks))return;await db.doc("profiles/_ranks").set({ids,updatedAt:Date.now(),by:me||""});verRanks=ids}
+var rankSyncing=false;
+function ownRankSync(s){if(!realOwner||!me||rankSyncing||!db)return;const d=s.docs.find(x=>x.id===me);const r=d&&d.data().rank;if(r&&!openRank(r)&&verRanks[me]!==r){rankSyncing=true;saveRank(me,r).catch(()=>{}).finally(()=>{rankSyncing=false})}}
+/* security 2026-12-13: a hot buy recommendation is shown only when the signer's own record exists under hot/<signer>/recs/<deal>.
+   Only the signer can write there, and only a confirmed CEO or VP is trusted as a signer. */
+var hotVer=new Map(),hotSubs=new Set();
+function hotOf(d){const r=d&&d.hotRec;if(!r||!r.by||!d.id||!hotVer)return null;const rk=verRanks[r.by];if(rk!=="מנכ״ל"&&rk!=="סמנכ״ל")return null;const v=hotVer.get(r.by+"|"+d.id);if(!v||v.at!==r.at)return null;if(rk!=="מנכ״ל"&&v.sig===CEO_SIG)return null;return {sig:rk==="מנכ״ל"?CEO_SIG:(v.sig||""),title:rk,at:v.at,by:r.by}}
+function subHot(){if(!db)return;for(const [uid,rk] of Object.entries(verRanks)){if((rk!=="מנכ״ל"&&rk!=="סמנכ״ל")||hotSubs.has(uid))continue;hotSubs.add(uid);
+  db.collection("hot/"+uid+"/recs").onSnapshot(s=>{for(const k of [...hotVer.keys()])if(k.startsWith(uid+"|"))hotVer.delete(k);for(const x of s.docs)hotVer.set(uid+"|"+x.id,x.data());try{renderDeals();renderShop();if(curDeal)openDeal(curDeal,true)}catch(e){}},()=>{hotSubs.delete(uid)})}}
 let blockedIds=new Set(),selfIds=new Set();
 function applyBlocked(){const on=!!(me&&blockedIds.has(me)&&!realOwner);document.body.classList.toggle("blocked",on);let o=$("blocked-ov");if(on&&!o){o=document.createElement("div");o.id="blocked-ov";o.innerHTML='<div class="panel" style="max-width:420px;text-align:center"><h2 style="margin-top:0">החשבון נותק</h2><p>הגישה שלך לאפליקציה נותקה על ידי ההנהלה. לפרטים פנה למנכ״ל.</p></div>';document.body.append(o)}else if(!on&&o)o.remove()}
 async function setSelfPub(id,on){const s=new Set(selfIds);if(on)s.add(id);else s.delete(id);try{await db.doc("profiles/_blocked").set({ids:[...blockedIds],self:[...s],updatedAt:Date.now(),by:me||""});selfIds=s;toast(on?"מעכשיו מעלה עסקאות בלי אישור מנטור":"העסקאות שלו יעברו שוב לאישור המנטור")}catch(e){toast("הפעולה נכשלה")}}
@@ -2031,9 +2169,9 @@ async function syncMatches(o){if(!db||!me)return 0;let n=0;
     let f;try{f=fits(d,i)}catch(e){continue}if(!f.ok)continue;
     try{const ex=await db.collection("matches").doc(id).get();if(ex&&ex.exists)continue}catch(e){}
     const same=d.ownerId===i.ownerId,link=APP_URL+"#m-"+id,place=`${d.address||""}${d.city?", "+d.city:""}`;
-    const m={dealId:d.id,invId:i.id,dealOwner:d.ownerId||"",invOwner:i.ownerId||"",place,alias:i.alias||"",reason:o.reason||"",why:f.why.slice(0,6),status:"open",createdAt:Date.now(),createdBy:me,toSend:true,
-      notify:{deal:{uid:d.ownerId||"",status:d.ownerId?"pending":"skip",tries:0,text:same?`יש לך לקוח (${i.alias||"משקיע"}) שמתאים לעסקה שלך ב${place}.\n${link}`:`יש ל${nameOf(i.ownerId)} לקוח שמתאים לעסקה שלך ב${place}.\n${link}`},
-              inv:{uid:i.ownerId||"",status:same||!i.ownerId?"skip":"pending",tries:0,text:`יש ל${nameOf(d.ownerId)} עסקה שמתאימה ללקוח שלך (${i.alias||"משקיע"}).\n${link}`}}};
+    const m={dealId:d.id,invId:i.id,dealOwner:d.ownerId||"",invOwner:i.ownerId||"",place,alias:"",reason:o.reason||"",why:f.why.slice(0,6),status:"open",createdAt:Date.now(),createdBy:me,toSend:true,
+      notify:{deal:{uid:d.ownerId||"",status:d.ownerId?"pending":"skip",tries:0,text:same?`יש לך לקוח שמתאים לעסקה שלך ב${place}.\n${link}`:`יש ל${nameOf(i.ownerId)} לקוח שמתאים לעסקה שלך ב${place}.\n${link}`},
+              inv:{uid:i.ownerId||"",status:same||!i.ownerId?"skip":"pending",tries:0,text:`יש ל${nameOf(d.ownerId)} עסקה שמתאימה ללקוח שלך.\n${link}`}}};
     try{await db.collection("matches").doc(id).set(m);matchesAll.push({id,...m});n++}catch(e){}}
   return n}
 /* items updated from WhatsApp ask for a match check (matchReq); the next person who may edit them runs it */
@@ -2042,7 +2180,7 @@ async function runMatchReqs(){if(!db||!me)return;for(const [col,arr] of [["inves
 const SST={pending:["ממתינה לשליחה","mid"],sent:["נשלחה","ok"],failed:["נכשלה","bad"],skip:["לא נדרשת","" ]};
 const sideTag=s=>{const t=SST[(s&&s.status)||"pending"]||SST.pending;return `<span class="tag ${t[1]}">${t[0]}</span>`};
 const myMatch=m=>isOwner||m.dealOwner===me||m.invOwner===me||canApprove({ownerId:m.dealOwner})||canApprove({ownerId:m.invOwner});
-function matchRow(m){return `<div class="mi"><a href="#m-${esc(m.id)}" style="color:var(--gold2);font-weight:700">${esc(m.place)} ⟷ ${esc(m.alias)}</a><br><span class="hint">${esc(nameOf(m.dealOwner))}: ${sideTag(m.notify&&m.notify.deal)} · ${esc(nameOf(m.invOwner))}: ${sideTag(m.notify&&m.notify.inv)} · ${new Date(m.createdAt||0).toLocaleDateString("he-IL")}</span></div>`}
+function matchRow(m){return `<div class="mi"><a href="#m-${esc(m.id)}" style="color:var(--gold2);font-weight:700">${esc(m.place)} ⟷ ${esc(mAlias(m))}</a><br><span class="hint">${esc(nameOf(m.dealOwner))}: ${sideTag(m.notify&&m.notify.deal)} · ${esc(nameOf(m.invOwner))}: ${sideTag(m.notify&&m.notify.inv)} · ${new Date(m.createdAt||0).toLocaleDateString("he-IL")}</span></div>`}
 function renderRev(x){const el=$("d-rev");if(!el)return;let h="";
   if(isPend(x)){const fix=x.review==="fix";
     h+=`<div class="panel" style="margin-bottom:12px;border-color:${fix?"var(--bad)":"var(--gold)"}"><b style="color:${fix?"var(--bad)":"var(--gold2)"}">${fix?"הוחזר לתיקון":x.src==="wa"?"טיוטה למעקב מווטסאפ · ממתינה לאישור המנטור":"ממתין לאישור המנטור"}</b>${fix&&x.reviewNote?`<p style="margin:6px 0">${esc(x.reviewBy||"המנטור")}: ${esc(x.reviewNote)}</p>`:""}<p class="hint" style="margin:4px 0 0">${fix?"מתקנים ב״להשלמת התוכנית״ או בעריכה ושומרים, והעסקה חוזרת לאישור המנטור.":"עד האישור העסקה גלויה רק לסוכן, למנטור ולהנהלה. אין פרסום ואין התאמות."}</p>${!fix&&canApprove(x)?`<div class="row" style="gap:6px;margin-top:8px"><button class="btn" type="button" data-approve="deals|${esc(x.id)}">אישור</button><button class="btn ghost" type="button" data-return="deals|${esc(x.id)}">החזרה לתיקון</button></div>`:""}</div>`}
@@ -2055,7 +2193,7 @@ function openMatch(id,keep){const m=matchesAll.find(z=>z.id===id),el=$("v-match"
   const d=dealsRaw.find(x=>x.id===m.dealId),i=invRaw.find(x=>x.id===m.invId),canD=d&&(deals.some(x=>x.id===d.id)||watchDeals.some(x=>x.id===d.id)),f=d&&i?fits(d,i):null,b=d?plan(d):null;
   const side=(k,who)=>{const s=(m.notify||{})[k]||{};const mine=isOwner||m.dealOwner===me||m.invOwner===me||canApprove({ownerId:k==="deal"?m.dealOwner:m.invOwner});
     return `<div class="mi"><b>${who}</b> ${sideTag(s)}${s.at?`<span class="hint"> · ${new Date(s.at).toLocaleString("he-IL",{dateStyle:"short",timeStyle:"short"})}</span>`:""}${s.err?`<br><span class="hint">${esc(s.err)}</span>`:""}${s.status==="failed"&&mine?` <button class="btn ghost" type="button" data-mresend="${esc(m.id)}|${k}" style="padding:4px 10px;min-height:0;font-size:13px">שליחה חוזרת</button>`:""}</div>`};
-  el.innerHTML=`<div style="display:grid;gap:14px;max-width:900px"><div><h1 style="margin-bottom:4px">התאמה: ${esc(m.place)} ⟷ ${esc(m.alias)}</h1><p class="sub" style="margin:0">נוצרה ${new Date(m.createdAt||0).toLocaleString("he-IL",{dateStyle:"short",timeStyle:"short"})}${m.reason?` · ${esc({deal_approved:"אחרי אישור העסקה",change_approved:"אחרי אישור שינוי בתוכנית",investor_approved:"אחרי אישור המשקיע",investor_updated:"אחרי עדכון המשקיע",wa_update:"אחרי עדכון מווטסאפ"}[m.reason]||"")}`:""}</p></div>
+  el.innerHTML=`<div style="display:grid;gap:14px;max-width:900px"><div><h1 style="margin-bottom:4px">התאמה: ${esc(m.place)} ⟷ ${esc(mAlias(m))}</h1><p class="sub" style="margin:0">נוצרה ${new Date(m.createdAt||0).toLocaleString("he-IL",{dateStyle:"short",timeStyle:"short"})}${m.reason?` · ${esc({deal_approved:"אחרי אישור העסקה",change_approved:"אחרי אישור שינוי בתוכנית",investor_approved:"אחרי אישור המשקיע",investor_updated:"אחרי עדכון המשקיע",wa_update:"אחרי עדכון מווטסאפ"}[m.reason]||"")}`:""}</p></div>
   <div class="grid2"><div class="panel"><h2>העסקה · ${esc(nameOf(m.dealOwner))}</h2>${d?`<p style="margin:0"><b>${esc(d.address)}, ${esc(d.city)}</b><br>${ils(d.price)} · ${esc((KINDS.find(k=>k[0]===d.kind)||[,""])[1])}${b?` · הון נדרש ${ils(Math.max(0,b.cost-b.loan))}`:""}</p>${canD?`<button class="btn ghost" type="button" data-open="${esc(d.id)}" style="margin-top:8px">לתיק העסקה</button>`:`<p class="hint">העסקה במעקב פנימי. לפרטים המלאים פונים ל${esc(nameOf(m.dealOwner))}.</p>`}`:`<p class="hint">העסקה כבר לא בחדר.</p>`}</div>
   <div class="panel"><h2>הלקוח · ${esc(nameOf(m.invOwner))}</h2>${i?`<p style="margin:0"><b>${esc(i.alias)}</b><br>הון ${ils(i.equity)}${i.area?" · "+esc(i.area):""}</p><div class="row" style="gap:6px;margin-top:6px">${fundTag(i)}<span class="tag ${invScore(i).v[2]}">דירוג ${invScore(i).total}</span></div>`:`<p class="hint">המשקיע כבר לא בחדר.</p>`}</div></div>
   <div class="panel"><h2>למה זה מתאים</h2><p class="hint" style="margin:0">${esc((f?f.why:m.why||[]).join(" · "))}</p>${f&&!f.ok?`<p class="hint" style="color:var(--bad)">נכון להיום כבר לא מתאים לפי הנתונים המעודכנים.</p>`:""}</div>
@@ -2064,8 +2202,25 @@ function openMatch(id,keep){const m=matchesAll.find(z=>z.id===id),el=$("v-match"
 
 
 /* ---------- views ---------- */
-const VGROUP={me:"me",home:"me",deals:"room",deal:"room",match:"room",investors:"room",build:"room",quick:"room",coop:"room",hot:"room",news:"news",zones:"ur",renewal:"ur",nxcalc:"ur",urauth:"ur",mortgage:"mort"};
-const VIEWS=["home","deals","deal","match","news","quick","coop","hot","nxcalc","build","investors","zones","renewal","urauth","mortgage","me"];
+const VGROUP={me:"me",home:"me",deals:"room",deal:"room",match:"room",investors:"room",build:"room",quick:"room",coop:"room",hot:"room",news:"news",zones:"ur",renewal:"ur",nxcalc:"ur",urauth:"ur",mortgage:"mort",yesodot:"ys"};
+const VIEWS=["home","deals","deal","match","news","quick","coop","hot","nxcalc","build","investors","zones","renewal","urauth","mortgage","me","yesodot"];
+/* תיווך יסודות 2026-12-13: joint space with the partner office lives in a separate artifact (DB rules there let partners see only it). Owner exports a snapshot here and imports it there. */
+const YS_HUB="https://claude.ai/artifact/QWmjziGRJp6XaYREsu9sdM";
+const YS_CF=["alias","agentName","agentPhone","approval","area","cash","cfCap","deposit","equity","equityVerified","goal","maxPrice","needLoan","loanOk","loanBank","loanAmt","loanPay","loanYears","income","urgency","createdAt"];
+const YS_DF=["address","city","kind","assetType","status","flow","price","propSqm","sqm","rooms","floor","rent","asisValue","newValue","existing","newUnits","signed","stage","cond","split","yearsDel","summary","drivers","risks","s1n","s1p","s1m","s2n","s2p","s2m","s3n","s3p","s3m","compoundId","compoundName","hot","agentName","createdAt"];
+const YS_ZF=["name","city","hood","stage","developer","existing","newUnits","mult","planNo"];
+function ysPick(o,f){const r={};for(const k of f)if(o[k]!==undefined&&o[k]!==null&&o[k]!=="")r[k]=o[k];return r}
+function ysSnap(){const clients=investors.filter(i=>!isPend(i)&&!i.hidden).map(i=>({id:i.id,...ysPick(i,YS_CF)}));
+  const dl=deals.filter(d=>!isPend(d)&&!CLOSEDF.includes(flowOf(d))&&d.visibility!=="external").map(d=>{const o={id:d.id,...ysPick(d,YS_DF)};if(d.hotRec&&hotOf(d))o.hotRec={sig:d.hotRec.sig||"",title:d.hotRec.title||""};return o});
+  const zs=zones.map(z=>{const o={id:z.id,...ysPick(z,YS_ZF)};if(z.geo&&z.geo.s)o.streets=z.geo.s;return o});
+  return {v:1,at:Date.now(),clients,deals:dl,zones:zs}}
+function renderYs(){const box=$("ys-body");if(!box)return;
+  box.innerHTML=`<h1 style="margin:0">תיווך יסודות</h1><p class="sub" style="margin:4px 0 14px">מרחב משותף עם משרד יסודות: הלקוחות, הדירות והעסקאות של שני המשרדים, ומתחמי ההתחדשות עם ציון קנייה. אנשי יסודות רואים רק את המרחב הזה, לא את שאר נקסוס.</p>
+  <div class="row" style="gap:8px"><a class="btn" href="${YS_HUB}" target="_blank" rel="noopener">פתיחת תיווך יסודות</a></div>
+  ${realOwner?`<div class="panel" style="margin-top:14px"><h2 style="margin-top:0">עדכון הנתונים של נקסוס במרחב</h2><p class="hint">לוחצים על "העתקת נתוני נקסוס", ובמרחב תיווך יסודות לוחצים "ייבוא מנקסוס" ומדביקים. עובר: שם הלקוח, הסוכן המטפל והפרופיל הפיננסי (בלי טלפון, מייל והערות), העסקאות הפעילות כפי שהן מוצגות (בלי עמלות, מסמכים ופרטי מתווך), ורשימת המתחמים.</p>
+   <div class="row" style="gap:8px"><button class="btn" type="button" id="ys-copy">העתקת נתוני נקסוס</button><span class="hint" id="ys-msg"></span></div><textarea id="ys-out" readonly hidden style="width:100%;min-height:120px;margin-top:8px"></textarea></div>`:""}`;
+  const b=$("ys-copy");if(b)b.onclick=async()=>{const s=JSON.stringify(ysSnap()),o=$("ys-out");o.value=s;const n=JSON.parse(s);$("ys-msg").textContent=`${n.clients.length} לקוחות · ${n.deals.length} עסקאות · ${n.zones.length} מתחמים`;
+    try{await navigator.clipboard.writeText(s);toast("הועתק. עכשיו מדביקים בתיווך יסודות")}catch(e){o.hidden=false;o.select();toast("לא הצלחתי להעתיק אוטומטית. מסמנים את הטקסט ומעתיקים")}}}
 let zones=[],zFilt={city:"",st:"",q:""},zEdit=null,zOpen=null,zView="live",zVB=null,zSel=null,zPick=null;
 const bcSent=new Set(),bcSel=new Set();let viewOnly=false,navStack=[],navCur=null,navBack=false;
 function goBack(){const p=navStack.pop();if(!p){navUpd();return}navBack=true;if(p.v==="deal"&&p.deal&&(deals.some(d=>d.id===p.deal)||watchDeals.some(d=>d.id===p.deal)))openDeal(p.deal);else show(p.v==="deal"?"deals":p.v);window.scrollTo(0,0)}
@@ -2080,8 +2235,8 @@ function show(v){
   const sn=$("subnav");if(sn){let any=false;sn.querySelectorAll("button").forEach(b=>{const on=b.dataset.sg===g;b.style.display=on?"":"none";if(on&&!b.hidden)any=true;b.setAttribute("aria-current",String(b.dataset.v===v||(v==="deal"&&b.dataset.v==="deals")))});sn.hidden=!any}
   try{const t=$("tick"),h=document.querySelector("header.top");if(t&&h)t.style.setProperty("--toph",h.offsetHeight+"px")}catch(e){}
   if(v!=="deal")curDeal=null;
-  if(v==="zones")renderZones();if(v==="build")fillPick();if(v==="quick")renderQuick();if(v==="coop")renderCoop();if(v==="hot")renderHot();if(v==="nxcalc")renderNxc();if(v==="news")renderNews();
-  if(["me","deals","news","quick","coop","hot","nxcalc","build","investors","zones","renewal","urauth","mortgage","me"].includes(v)&&location.hash!=="#"+v)history.replaceState(null,"","#"+v);
+  if(v==="zones")renderZones();if(v==="build")fillPick();if(v==="quick")renderQuick();if(v==="coop")renderCoop();if(v==="hot")renderHot();if(v==="nxcalc")renderNxc();if(v==="news")renderNews();if(v==="yesodot")renderYs();
+  if(["me","deals","news","quick","coop","hot","nxcalc","build","investors","zones","renewal","urauth","mortgage","me","yesodot"].includes(v)&&location.hash!=="#"+v)history.replaceState(null,"","#"+v);
   window.scrollTo(0,0);
 }
 document.addEventListener("click",e=>{const b=e.target.closest("[data-v],[data-go]");if(b){const v=b.dataset.v||b.dataset.go;if(v==="build"&&(b.dataset.go||editingId))startNew();show(v)}});
@@ -2114,11 +2269,44 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-hinv]");if
 $("fk").innerHTML+=KINDS.map(([v,n])=>`<option value="${v}">${n}</option>`).join("");
 $("fl").innerHTML+=FLOW.map(([v,n])=>`<option value="${v}">${n}</option>`).join("");
 ["q","fk","fs","fa","fl"].forEach(id=>$(id).addEventListener("input",renderDeals));
+let viewMode=(()=>{try{return localStorage.getItem("nxView")||"cards"}catch(e){return "cards"}})();
+function viewBar(){const b=(m,l)=>`<button type="button" data-vmode="${m}" aria-pressed="${viewMode===m}">${l}</button>`;return `<div class="vbar" role="group" aria-label="סוג תצוגה">${b("table","טבלה")}${b("cards","גדול")}${b("list","רשימה")}</div>`}
+const SRCN={"יד 2":"יד 2","מדלן":"מדלן","מתווך":"מתווך","מתווך בשת״פ":"מתווך בשת״פ","שוק חופשי":"שוק חופשי (בעלים)","אחר":"מקור אחר"};
+function srcInfo(x){const ag=agentOf(x),grp=x.groupName&&canEdit(x)?x.groupName:"";
+  if(x.src==="wa")return {l:"קבוצת מתווכים בווטסאפ"+(grp?" · "+grp:""),by:ag,pre:"העלה"};
+  if(x.status==="market")return {l:SRCN[x.marketSrc]||x.marketSrc||"שוק",by:ag,pre:"הזין"};
+  if(x.src==="nxcalc")return {l:"מחשבון נקסוס",by:ag,pre:"הזין"};
+  return {l:"סוכן",by:ag,pre:""}}
+function srcTag(x){const s=srcInfo(x);return `<span class="tag srct">מקור: ${esc(s.l)}${s.by?` <i>· ${s.pre?esc(s.pre)+": ":""}${esc(s.by)}</i>`:""}</span>`}
+/* photo collage: rank each deal's photos in the browser (light, contrast, colour, sharpness; floor plans and documents rank last) and lead with the best one. Scores are cached on this device. */
+const phScore=(()=>{try{return JSON.parse(localStorage.getItem("nxPhS")||"{}")}catch(e){return {}}})();const phBusy=new Set();let phQ=[],phRun=0,phT=0;
+function photoOrder(x){const p=(x.photos||[]).filter(Boolean);if(p.length<2)return p;const sc=id=>phScore[id]??-1;return p.map((id,i)=>({id,i})).sort((a,b)=>(sc(b.id)-sc(a.id))||(a.i-b.i)).map(o=>o.id)}
+function phRate(id){return new Promise(ok=>{const im=new Image();im.decoding="async";im.onload=()=>{try{const W=72,H=54,c=document.createElement("canvas");c.width=W;c.height=H;const g=c.getContext("2d",{willReadFrequently:true});g.drawImage(im,0,0,W,H);const d=g.getImageData(0,0,W,H).data,L=new Float32Array(W*H);let sum=0,sq=0,rg=0,yb=0,rg2=0,yb2=0,wh=0,sat=0;
+  for(let i=0,j=0;i<d.length;i+=4,j++){const r=d[i],gg=d[i+1],b=d[i+2],l=.299*r+.587*gg+.114*b;L[j]=l;sum+=l;sq+=l*l;if(l>225)wh++;const mx=Math.max(r,gg,b);if(mx>0)sat+=(mx-Math.min(r,gg,b))/mx;const a=r-gg,y=.5*(r+gg)-b;rg+=a;yb+=y;rg2+=a*a;yb2+=y*y}
+  const n=W*H,m=sum/n,sd=Math.sqrt(Math.max(0,sq/n-m*m)),mrg=rg/n,myb=yb/n,col=Math.sqrt(Math.max(0,rg2/n-mrg*mrg)+Math.max(0,yb2/n-myb*myb))+.3*Math.sqrt(mrg*mrg+myb*myb);let lap=0,lq=0,k=0;
+  for(let y=1;y<H-1;y++)for(let x2=1;x2<W-1;x2++){const j=y*W+x2,v=4*L[j]-L[j-1]-L[j+1]-L[j-W]-L[j+W];lap+=v;lq+=v*v;k++}
+  const sharp=Math.sqrt(Math.max(0,lq/k-(lap/k)**2)),light=1-Math.min(1,Math.abs(m-135)/110),land=im.naturalWidth>=im.naturalHeight?1:.75;
+  const doc=1-.6*Math.max(0,wh/n-.25)/.75;ok(Math.round((light*30+Math.min(sd,70)/70*20+Math.min(col,80)/80*15+Math.min(sat/n,.35)/.35*20+Math.min(sharp,40)/40*15)*land*doc*10)/10)}catch(e){ok(0)}};im.onerror=()=>ok(0);im.src="/_blob/"+encodeURIComponent(id)})}
+function phPump(){while(phRun<3&&phQ.length){const id=phQ.shift();phRun++;phRate(id).then(v=>{phScore[id]=v;phRun--;phBusy.delete(id);clearTimeout(phT);phT=setTimeout(()=>{try{localStorage.setItem("nxPhS",JSON.stringify(phScore))}catch(e){}if(!document.body.classList.contains("shop"))try{renderDeals()}catch(e){}},500);phPump()})}}
+function phNeed(x){for(const id of (x.photos||[]).slice(0,12))if(id&&phScore[id]==null&&!phBusy.has(id)){phBusy.add(id);phQ.push(id)}phPump()}
+function clgCls(x){return (x.photos||[]).filter(Boolean).length?" has-clg":""}
+function clg(x){const p=photoOrder(x);if((x.photos||[]).length>1)phNeed(x);if(!p.length)return "";const show=p.slice(0,p.length>=4?4:p.length),more=p.length-show.length,u=id=>`background-image:url('/_blob/${encodeURIComponent(id)}')`;
+  return `<div class="clg n${show.length}" aria-hidden="true">${show.map((id,i)=>`<i style="${u(id)}"${i===show.length-1&&more>0?` class="more" data-more="+${more}"`:""}></i>`).join("")}</div>`}
+function viewCls(){return viewMode==="list"?"as-list":"as-big"}
+function dealsView(arr){
+  if(viewMode!=="table")return `<div class="cards ${viewCls()}">${arr.map(dealCard).join("")}</div>`;
+  return `<div class="scroll"><table class="vtab"><thead><tr><th>נכס</th><th>סוג</th><th>ציון</th><th>מחיר</th><th>הון עצמי</th><th>תשואה על ההון</th><th>מקור</th><th>סטטוס</th><th>סוכן</th></tr></thead><tbody>${arr.map(x=>{const b=plan(x),s=score(x),best=b.sc.reduce((a,c)=>!a||c.roe>a.roe?c:a,null),kn=(KINDS.find(k=>k[0]===x.kind)||[,""])[1];
+    return `<tr data-deal="${esc(x.id)}"><td class="t"><b>${esc(x.address)}</b><small>${esc(x.city)}</small></td><td data-l="סוג">${esc(kn)}</td><td data-l="ציון"><span class="tag ${s.v[2]}">${s.total} · ${esc(s.v[0])}</span></td><td class="n" data-l="מחיר">${ils(x.price)}</td><td class="n" data-l="הון עצמי">${ils(b.equity)}</td><td class="n" data-l="תשואה על ההון">${best?pct(best.roe):"–"}</td><td data-l="מקור">${srcTag(x)}</td><td data-l="סטטוס">${esc(stLabel(x))}</td><td data-l="סוכן">${esc(agentOf(x))}</td></tr>`}).join("")}</tbody></table></div>`}
+function coopView(arr){
+  if(viewMode!=="table")return `<div class="cards ${viewCls()}">${arr.map(coopCard).join("")}</div>`;
+  return `<div class="scroll"><table class="vtab"><thead><tr><th>נכס</th><th>מקור</th><th>ציון נקסוס</th><th>מחיר מבוקש</th><th>מחיר מטרה</th><th>שטח</th></tr></thead><tbody>${arr.map(x=>{const s=score(x),t=targetInfo(x),z=hotZone(x);
+    return `<tr data-deal="${esc(x.id)}"><td class="t"><b>${esc(x.address)}</b><small>${esc(x.city)}${z?" · 🔥 "+esc(z.name):""}</small></td><td data-l="מקור">${srcTag(x)}</td><td data-l="ציון נקסוס"><span class="tag ${s.v[2]}">${s.total} · ${esc(s.v[0])}</span></td><td class="n" data-l="מחיר מבוקש">${ils(x.price)}</td><td class="n" data-l="מחיר מטרה">${t.use?ils(t.use):t.auto===null?"עומד בסף":"–"}</td><td class="n" data-l="שטח">${+x.propSqm?fmt(x.propSqm)+" מ״ר":"–"}</td></tr>`}).join("")}</tbody></table></div>`}
+document.addEventListener("click",e=>{const v=e.target.closest("[data-vmode]");if(!v)return;viewMode=v.dataset.vmode;try{localStorage.setItem("nxView",viewMode)}catch(_){}renderDeals()});
 function dealCard(x){
   const b=plan(x),s=score(x),best=b.sc.reduce((a,c)=>!a||c.roe>a.roe?c:a,null),kn=(KINDS.find(k=>k[0]===x.kind)||[,""])[1];
-  const ph=x.photos&&x.photos[0]?`background-image:url('/_blob/${encodeURIComponent(x.photos[0])}')`:"";
-  return `<button class="card" data-deal="${esc(x.id)}"><div class="ph" style="${ph}"><span class="tag">${esc(kn)}</span><span class="tag">${esc((ATYPES.find(t=>t[0]===x.assetType)||[,"דירה בבניין דירות"])[1])}</span><span class="tag ${s.v[2]}">ציון ${s.total} · ${s.v[0]}</span></div>
-  <div class="bd"><h3>${esc(x.address)}, ${esc(x.city)}</h3><div class="row" style="gap:6px">${x.incomplete?'<span class="tag gold">'+(x.src==="wa"?"בבדיקה":"תוכנית בהשלמה")+'</span>':""}${x.src==="wa"?'<span class="tag ok">מקור: ווטסאפ</span>':""}${pendTag(x)}${isTrack(x)&&+x.price?(()=>{const t=targetInfo(x);return t.use?`<span class="tag ${t.hit?"ok":""}">${t.hit?"הגיע למחיר המטרה":"מטרה "+ils(t.use)}</span>`:""})():""}${x.approved?'<span class="tag gold">אושר בשיטת נקסוס</span>':""}${flowTag(x)}${(()=>{const p=x.ownerId===me&&nxProfit(x,myFin[x.id]);return p?`<span class="tag gold">רווח נקסוס ${sgn(p.profit)}</span>`:""})()}${extraTags(x)}${agrTag(x)}${docTag(x)}<span class="tag">${esc(stLabel(x))}</span>${x.visibility&&x.visibility!=="brokers"?'<span class="tag ok">גלוי לחיצוניים</span>':""}<span class="tag">${esc(agentOf(x))}</span></div>
+  const ph="";
+  return `<button class="card" data-deal="${esc(x.id)}"><div class="ph${clgCls(x)}" style="${ph}">${clg(x)}<span class="tag">${esc(kn)}</span><span class="tag">${esc((ATYPES.find(t=>t[0]===x.assetType)||[,"דירה בבניין דירות"])[1])}</span><span class="tag ${s.v[2]}">ציון ${s.total} · ${s.v[0]}</span></div>
+  <div class="bd"><h3>${esc(x.address)}, ${esc(x.city)}</h3><div class="row" style="gap:6px">${x.incomplete?'<span class="tag gold">'+(x.src==="wa"?"בבדיקה":"תוכנית בהשלמה")+'</span>':""}${srcTag(x)}${pendTag(x)}${isTrack(x)&&+x.price?(()=>{const t=targetInfo(x);return t.use?`<span class="tag ${t.hit?"ok":""}">${t.hit?"הגיע למחיר המטרה":"מטרה "+ils(t.use)}</span>`:""})():""}${x.approved?'<span class="tag gold">אושר בשיטת נקסוס</span>':""}${flowTag(x)}${(()=>{const p=x.ownerId===me&&nxProfit(x,myFin[x.id]);return p?`<span class="tag gold">רווח נקסוס ${sgn(p.profit)}</span>`:""})()}${extraTags(x)}${agrTag(x)}${docTag(x)}<span class="tag">${esc(stLabel(x))}</span>${x.visibility&&x.visibility!=="brokers"?'<span class="tag ok">גלוי לחיצוניים</span>':""}<span class="tag">${esc(agentOf(x))}</span></div>
   <div class="nums"><span>מחיר<b>${ils(x.price)}</b></span><span>הון עצמי<b>${ils(b.equity)}</b></span><span>תשואה על ההון<b>${best?pct(best.roe):"–"}</b>${best?`<small style="display:block;font-size:11px">${pct(best.annual)} לשנה</small>`:""}</span></div></div></button>`;
 }
 function renderDeals(){
@@ -2128,8 +2316,8 @@ function renderDeals(){
   const tr=watchDeals.filter(x=>(!k||x.kind===k)&&(!q||[x.address,x.city,agentOf(x)].join(" ").includes(q))).map(d=>({d,t:targetInfo(d)})).sort((a,b)=>(b.t.hit-a.t.hit)||((a.t.gap??9)-(b.t.gap??9)));
   const trBox=tr.length&&(!st||st==="track")?`<div class="panel" style="margin-bottom:14px"><h2 style="margin-top:0">עסקאות במעקב · לא פורסמו (${tr.length})</h2><p class="hint">עסקאות שנשמרו למעקב עם ניתוח ותוכנית עסקית, בלי פרסום. רק מי ששמר, המנטור שלו וההנהלה רואים אותן. כשהמחיר המבוקש מגיע למחיר המטרה, העסקה עולה לחדר לבד. אם לא הוזן מחיר מטרה, הוא מחושב לפי ציון 75 של נקסוס.</p><div class="scroll"><table style="width:100%;border-collapse:collapse;font-size:14px"><thead><tr>${["נכס","אנליסט","ציון","מחיר מבוקש","מחיר מטרה","פער"].map(h=>`<th style="text-align:start;padding:6px;border-bottom:1px solid var(--line);color:var(--mute)">${h}</th>`).join("")}</tr></thead><tbody>${tr.map(({d,t})=>`<tr><td style="padding:6px"><a href="#" data-open="${esc(d.id)}" style="color:var(--gold2);font-weight:700">${esc(d.address)}, ${esc(d.city)}</a> ${pendTag(d)}</td><td>${esc(agentOf(d))}</td><td>${score(d).total}</td><td style="white-space:nowrap">${ils(t.P)}</td><td style="white-space:nowrap">${t.use?ils(t.use)+(t.T?"":" (אוטו׳)"):t.auto===null?"כבר כדאי":"לא בר השגה"}</td><td>${t.hit?'<span class="tag ok">הגיע למטרה</span>':t.auto===null&&!t.T?'<span class="tag ok">כבר כדאית</span>':t.gap==null?"–":pct(t.gap)}</td></tr>`).join("")}</tbody></table></div></div>`:"";
   if(st==="review"){const rv=[...deals,...watchDeals].filter((x,j,a)=>x.incomplete&&a.findIndex(y=>y.id===x.id)===j&&(!k||x.kind===k)&&(!q||[x.address,x.city,agentOf(x),x.qText].join(" ").includes(q))).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
-    $("deal-list").innerHTML=`<h2 style="margin:0 0 6px">עסקאות בבדיקה (${rv.length})</h2><p class="hint" style="margin:0 0 12px">עסקאות שנכנסו מווטסאפ או מהעלאה מהירה ועוד לא הושלמו. פותחים, בודקים את ההודעה המקורית ומשלימים את התוכנית.</p>`+(rv.length?`<div class="cards">${rv.map(dealCard).join("")}</div>`:`<div class="empty">אין עסקאות בבדיקה</div>`);return}
-  $("deal-list").innerHTML=trBox+(st==="track"?(tr.length?"":`<div class="empty"><h2 style="color:var(--cream)">אין עסקאות במעקב</h2><p>בתוכנית עסקית חדשה לוחצים "שמירה למעקב (בלי פרסום)".</p></div>`):list.length?`<div class="cards">${list.map(dealCard).join("")}</div>`:`<div class="empty"><h2 style="color:var(--cream)">${deals.length?"אין עסקאות שמתאימות לסינון":"החדר עוד ריק"}</h2><p>${db?"פרסמו את העסקה הראשונה: ממלאים תוכנית עסקית, אנליזה ותמונות, והיא מופיעה כאן לכל הסוכנים.":"פרסום עסקאות זמין כשהחדר פתוח ב־claude.ai עם חשבון מחובר. המחשבונים עובדים גם בלי."}</p><button class="btn" data-go="build">+ פרסום עסקה</button></div>`);
+    $("deal-list").innerHTML=`<h2 style="margin:0 0 6px">עסקאות בבדיקה (${rv.length})</h2><p class="hint" style="margin:0 0 12px">עסקאות שנכנסו מווטסאפ או מהעלאה מהירה ועוד לא הושלמו. פותחים, בודקים את ההודעה המקורית ומשלימים את התוכנית.</p>`+(rv.length?viewBar()+dealsView(rv):`<div class="empty">אין עסקאות בבדיקה</div>`);return}
+  $("deal-list").innerHTML=trBox+(st==="track"?(tr.length?"":`<div class="empty"><h2 style="color:var(--cream)">אין עסקאות במעקב</h2><p>בתוכנית עסקית חדשה לוחצים "שמירה למעקב (בלי פרסום)".</p></div>`):list.length?viewBar()+dealsView(list):`<div class="empty"><h2 style="color:var(--cream)">${deals.length?"אין עסקאות שמתאימות לסינון":"החדר עוד ריק"}</h2><p>${db?"פרסמו את העסקה הראשונה: ממלאים תוכנית עסקית, אנליזה ותמונות, והיא מופיעה כאן לכל הסוכנים.":"פרסום עסקאות זמין כשהחדר פתוח ב־claude.ai עם חשבון מחובר. המחשבונים עובדים גם בלי."}</p><button class="btn" data-go="build">+ פרסום עסקה</button></div>`);
 }
 document.addEventListener("click",e=>{const c=e.target.closest("[data-deal]");if(c)openDeal(c.dataset.deal)});
 
@@ -2227,10 +2415,10 @@ function coopCompsLine(x){const q=compsCalc(x);if(x.compsReq)return `<span class
   return parseComps(x.comps).length?`<span class="tag">אין עסקאות השוואה מתאימות</span>`:`<span class="tag bad">אין עדיין נתוני רשות המיסים</span>`}
 function coopValue(x){const q=compsCalc(x);if(!q.total)return "–";return q.rng&&!q.manual?`${ils(Math.round((q.lo+q.add)/1000)*1000)} – ${ils(Math.round((q.hi+q.add)/1000)*1000)}`:ils(q.total)}
 function coopCard(x){const s=score(x),t=targetInfo(x),kn=(KINDS.find(k=>k[0]===x.kind)||[,""])[1],col=s.v[2]==="ok"?"var(--ok,#3c7a4e)":s.v[2]==="mid"?"var(--copper)":"var(--mist)";
-  const ph=x.photos&&x.photos[0]?`background-image:url('/_blob/${encodeURIComponent(x.photos[0])}')`:"";
+  const ph=x.photos&&x.photos[0]?`background-image:url('/_blob/${encodeURIComponent(photoOrder(x)[0])}')`:"";
   return `<div class="card coop" style="cursor:default"><div class="bd">
    <div class="row" style="justify-content:space-between;align-items:flex-start;gap:10px"><div style="flex:1;min-width:12em"><h3 style="margin:0">${esc(x.address)}, ${esc(x.city)}</h3>
-    <div class="row" style="gap:6px;margin-top:6px">${(()=>{const z=hotZone(x);return z?`<span class="tag gold">🔥 ${esc(z.name)}${z.stage?" · "+esc(zStName(z.stage)):""}</span>`:""})()}<span class="tag">${esc(x.status==="market"?(x.marketSrc||"שוק"):"עסקה שלנו")}${x.groupName&&canEdit(x)?" · "+esc(x.groupName):""}</span><span class="tag">${esc(kn)}</span>${x.incomplete?'<span class="tag gold">תוכנית בהשלמה</span>':""}${coopCompsLine(x)}${flowTag(x)}</div></div>
+    <div class="row" style="gap:6px;margin-top:6px">${(()=>{const z=hotZone(x);return z?`<span class="tag gold">🔥 ${esc(z.name)}${z.stage?" · "+esc(zStName(z.stage)):""}</span>`:""})()}${srcTag(x)}<span class="tag">${esc(kn)}</span>${x.incomplete?'<span class="tag gold">תוכנית בהשלמה</span>':""}${coopCompsLine(x)}${flowTag(x)}</div></div>
     ${ph?`<div style="width:84px;height:64px;border-radius:8px;background:#ccc center/cover;${ph}"></div>`:""}</div>
    <div class="coopbig"><div><span>ציון נקסוס</span><b style="color:${col}">${s.total}</b><small>${esc(s.v[0])}</small></div>
     <div><span>מחיר מטרה</span><b class="tp">${t.use?ils(t.use):t.auto===null?"עומד בסף":"–"}</b><small>${t.hit||t.auto===null?"המחיר המבוקש כבר בסף הקנייה":t.auto===0?"מחיר לבד לא יספיק":t.gap!=null?`${pct(t.gap)} מתחת למבוקש`:""}</small></div></div>
@@ -2253,7 +2441,7 @@ function renderCoop(){const box=$("coop-body");if(!box)return;
    <div class="row" style="gap:8px"><button class="btn" type="button" id="c-save">שמירה, תוכנית עסקית ומשיכת נתונים</button><button class="btn ghost" type="button" id="c-cancel">ביטול</button><span class="hint" id="c-msg" style="margin:0"></span></div></div>`:"";
   box.innerHTML=`<div class="row" style="justify-content:space-between;align-items:flex-end;gap:10px"><div><h1 style="margin:0">נכסי מתווכים ושוק חופשי</h1><p class="sub" style="margin:4px 0 0">נכסים של מתווכים בשיתוף פעולה ומהשוק החופשי. לכל נכס נבנית תוכנית עסקית לפי המתחמים ושיטת נקסוס, ונמשכות עסקאות השוואה מרשות המיסים.</p></div>
    <div class="row" style="gap:6px">${can?`<button class="btn" type="button" id="c-new">+ נכס חדש</button>`:""}<select id="c-filter" style="max-width:12em"><option value="">הכול (${all.length})</option><option value="coop"${f==="coop"?" selected":""}>מתווכים בשת״פ</option><option value="free"${f==="free"?" selected":""}>שוק חופשי</option></select></div></div>
-   ${form}${list.length?`<div class="cards" style="margin-top:12px">${list.map(r=>coopCard(r.x)).join("")}</div>`:`<div class="empty" style="margin-top:12px"><h2 style="color:var(--cream)">עוד אין נכסים כאן</h2><p>לוחצים "+ נכס חדש", מדביקים את המודעה, והמערכת בונה תוכנית עסקית ומבקשת נתונים מרשות המיסים.</p></div>`}`;
+   ${form}${list.length?`<div style="margin-top:12px">${viewBar()}</div>`+coopView(list.map(r=>r.x)):`<div class="empty" style="margin-top:12px"><h2 style="color:var(--cream)">עוד אין נכסים כאן</h2><p>לוחצים "+ נכס חדש", מדביקים את המודעה, והמערכת בונה תוכנית עסקית ומבקשת נתונים מרשות המיסים.</p></div>`}`;
   const nb=$("c-new");if(nb)nb.onclick=()=>{coopForm=true;renderCoop();const a=$("c-text");if(a)a.focus()};
   $("c-filter").onchange=e=>{coopF.src=e.target.value;renderCoop()};
   if(!coopForm||!can)return;
@@ -2298,7 +2486,7 @@ function renderHot(){const box=$("hot-body");if(!box)return;
   const list=all.filter(x=>(!hotF.st||(hotZone(x).stage||"")===hotF.st)&&(!hotF.city||x.city===hotF.city)).map(x=>({x,s:score(x).total})).sort((a,b)=>b.s-a.s);
   box.innerHTML=`<div class="row" style="justify-content:space-between;align-items:flex-end;gap:10px"><div><h1 style="margin:0">🔥 עסקאות חמות · מתחמי התחדשות עירונית ועדה מחוזית</h1><p class="sub" style="margin:4px 0 0">כל נכס שנמצא בתוך אחד ממתחמי ההתחדשות שלנו, מכל מקור: עסקאות שלנו, מתווכים, שוק חופשי, יד 2 וקבוצות הווטסאפ. לכל נכס תוכנית עסקית לפי נתוני המתחם, ציון נקסוס ומחיר מטרה.</p></div>
    <div class="row" style="gap:6px"><select id="h-st" style="max-width:12em"><option value="">כל השלבים (${all.length})</option>${ZST.map(([v,n])=>{const c=all.filter(x=>(hotZone(x).stage||"")===v).length;return c?`<option value="${v}"${hotF.st===v?" selected":""}>${n} (${c})</option>`:""}).join("")}</select><select id="h-city" style="max-width:10em"><option value="">כל הערים</option>${cities.map(c=>`<option${hotF.city===c?" selected":""}>${esc(c)}</option>`).join("")}</select></div></div>
-   ${list.length?`<div class="cards" style="margin-top:12px">${list.map(r=>coopCard(r.x)).join("")}</div>`:`<div class="empty" style="margin-top:12px"><h2 style="color:var(--cream)">עוד אין עסקאות במתחמים</h2><p>כל עסקה, מודעת מתווך או מודעה מהבוט שהכתובת שלה בתוך מתחם התחדשות תופיע כאן אוטומטית.</p></div>`}`;
+   ${list.length?`<div style="margin-top:12px">${viewBar()}</div>`+coopView(list.map(r=>r.x)):`<div class="empty" style="margin-top:12px"><h2 style="color:var(--cream)">עוד אין עסקאות במתחמים</h2><p>כל עסקה, מודעת מתווך או מודעה מהבוט שהכתובת שלה בתוך מתחם התחדשות תופיע כאן אוטומטית.</p></div>`}`;
   $("h-st").onchange=e=>{hotF.st=e.target.value;renderHot()};$("h-city").onchange=e=>{hotF.city=e.target.value;renderHot()}}
 
 /* ---------- v91: Nexus urban-renewal deal calculator (nadav's updated calculator, 2026-12-09).
@@ -2619,8 +2807,8 @@ function invForm(x){
     if(!invEdit&&!canInv()){$("i-msg").textContent=myRank()?"הוספת משקיעים פתוחה לברוקרים, לסוכני נדל״ן, למנטורים ולמנהל.":"מלאו קודם את הפרופיל ב\"האזור שלי\" ובחרו תפקיד.";return}
     try{const ref=invEdit?db.collection("investors").doc(invEdit):db.collection("investors").doc();
       const old=investors.find(i=>i.id===invEdit)||{};
-      const rv=invEdit?(old.review==="fix"?"pending":(old.review||"ok")):(needsReview("inv")?"pending":"ok");await ref.set({...d,...(old.incomplete?{incomplete:false,completedAt:Date.now()}:{}),...(old.src?{src:old.src}:{}),ownerId:old.ownerId||me||"",review:rv,reviewBy:old.reviewBy||"",createdAt:old.createdAt||Date.now(),updatedAt:Date.now()});
-      if($("g-fee")&&["g-fee","g-succ","g-reno","g-mort","g-refname","g-refpay","g-bfmine"].some(k=>$(k).value)){const own=old.ownerId||me,iid=invEdit||ref.id,gv={fee:+$("g-fee").value||0,refName:$("g-refname").value.trim(),refPay:+$("g-refpay").value||0,brokerage:+$("g-succ").value||0,bfTo:$("g-bfto").value,bfMine:+$("g-bfmine").value||0,reno:+$("g-reno").value||0,mort:+$("g-mort").value||0};try{await db.doc("fin/"+own+"/guide/"+iid).set({...gv,alias:d.alias,updatedAt:Date.now()});for(const t of ["reno","mort"]){const xd=db.doc("xsales/"+own+"/items/g-"+iid+"-"+t);try{if(gv[t])await xd.set({type:t,title:"הפניה מליווי · "+d.alias,amount:gv[t],date:new Date().toISOString().slice(0,10),fromGuide:iid});else if((xs[own]||[]).some(r=>r.id==="g-"+iid+"-"+t))await xd.delete()}catch(e){}}}catch(e){toast("תוכנית הליווי לא נשמרה")}}
+      const rv=invEdit?(old.review==="fix"?"pending":(old.review||"ok")):(needsReview("inv")?"pending":"ok");const pOwn=old.ownerId||me||"";if(!old.piiHidden||invPiiLoaded.has(pOwn))await invPiiSave(pOwn,ref.id,d);await ref.set({...invStrip(d),...(canPii(pOwn)||old.piiHidden?{}:Object.fromEntries(INV_PII.filter(k=>old[k]).map(k=>[k,old[k]]))),...(old.incomplete?{incomplete:false,completedAt:Date.now()}:{}),...(old.src?{src:old.src}:{}),ownerId:old.ownerId||me||"",review:rv,reviewBy:old.reviewBy||"",createdAt:old.createdAt||Date.now(),updatedAt:Date.now()});
+      if($("g-fee")&&["g-fee","g-succ","g-reno","g-mort","g-refname","g-refpay","g-bfmine"].some(k=>$(k).value)){const own=old.ownerId||me,iid=invEdit||ref.id,gv={fee:+$("g-fee").value||0,refName:$("g-refname").value.trim(),refPay:+$("g-refpay").value||0,brokerage:+$("g-succ").value||0,bfTo:$("g-bfto").value,bfMine:+$("g-bfmine").value||0,reno:+$("g-reno").value||0,mort:+$("g-mort").value||0};try{await db.doc("fin/"+own+"/guide/"+iid).set({...gv,alias:d.alias,updatedAt:Date.now()});for(const t of ["reno","mort"]){const xd=db.doc("xsales/"+own+"/items/g-"+iid+"-"+t);try{if(gv[t])await xd.set({type:t,title:"הפניה מליווי",amount:gv[t],date:new Date().toISOString().slice(0,10),fromGuide:iid});else if((xs[own]||[]).some(r=>r.id==="g-"+iid+"-"+t))await xd.delete()}catch(e){}}}catch(e){toast("תוכנית הליווי לא נשמרה")}}
       $("iform").hidden=true;let mn=0;if(rv==="ok"){const iid=invEdit||ref.id;const cur=invRaw.find(i=>i.id===iid);if(cur)Object.assign(cur,d,{review:"ok",incomplete:false});else invRaw.push({id:iid,...d,ownerId:old.ownerId||me||"",review:"ok"});mn=await syncMatches({invId:iid,reason:"investor_updated"})}toast(!invEdit&&needsReview("inv")?"המשקיע נשמר ונשלח לאישור המנטור":mn?`המשקיע נשמר. נמצאו ${mn} התאמות חדשות`:"המשקיע נשמר")}catch(e){$("i-msg").textContent="השמירה נכשלה."}
   };
 }
@@ -2653,7 +2841,7 @@ document.addEventListener("click",async e=>{
   const ap=e.target.closest("[data-approve]");if(ap){e.preventDefault();const [c,i]=ap.dataset.approve.split("|");ap.disabled=true;try{await approveItem(c,i)}catch(err){ap.disabled=false;toast("האישור נכשל")}return}
   const o=e.target.closest("[data-open]");if(o){e.preventDefault();openDeal(o.dataset.open);return}
   const ie=e.target.closest("[data-iedit]");if(ie){invForm(investors.find(i=>i.id===ie.dataset.iedit));$("iform").scrollIntoView({behavior:"smooth"});return}
-  const id=e.target.closest("[data-idel]");if(id){if(!id.dataset.sure){id.dataset.sure=1;id.textContent="בטוח? לחצו שוב";return}try{await db.collection("investors").doc(id.dataset.idel).delete();toast("המשקיע נמחק")}catch(err){toast("המחיקה נכשלה")}}
+  const id=e.target.closest("[data-idel]");if(id){if(!id.dataset.sure){id.dataset.sure=1;id.textContent="בטוח? לחצו שוב";return}try{const io=(investors.find(i=>i.id===id.dataset.idel)||{}).ownerId||me;await db.collection("investors").doc(id.dataset.idel).delete();if(canPii(io))db.doc("private/"+io+"/invpii/"+id.dataset.idel).delete().catch(()=>{});toast("המשקיע נמחק")}catch(err){toast("המחיקה נכשלה")}}
 });
 
 /* urban renewal calculator (same formula as the guide) */
@@ -2864,7 +3052,7 @@ function renderMe(force){
     ${ids.map(id=>{const p=profiles[id],t=teamPipes&&teamPipes[id]?pipeSum(teamPipes[id]):null;return `<tr><td style="padding:6px">${avHTML(p,28)} <b>${esc(p.name||"")}</b>${blockedIds.has(id)?' <span class="tag" style="color:var(--bad)">מנותק</span>':""}${p.phone?`<br><span class="hint">${esc(p.phone)}</span>`:""}${isOwner&&id!==me?`<br><button class="btn ${blockedIds.has(id)?"ghost":"danger"}" type="button" data-block="${esc(id)}" data-on="${blockedIds.has(id)?0:1}" style="font-size:12px;padding:2px 8px;min-height:0;margin-top:4px">${blockedIds.has(id)?"חיבור מחדש":"ניתוק סוכן"}</button>`:""}</td><td>${isOwner?`<select data-setrank="${esc(id)}" style="font-size:12px;padding:2px;min-height:0;max-width:9em">${RANKS.map(r=>`<option${p.rank===r?" selected":""}>${r}</option>`).join("")}</select>`:esc(p.rank||"")}${isOwner?`<br><select data-setmentor="${esc(id)}" style="font-size:12px;padding:2px;min-height:0;max-width:9em"><option value="">ללא מנטור</option>${Object.entries(profiles).filter(([mid,mp])=>mid!==id&&LEADS.includes(mp.rank)).map(([mid,mp])=>`<option value="${esc(mid)}"${p.mentorId===mid?" selected":""}>${esc(mp.name)}</option>`).join("")}</select>`:""}${BASE_RANKS.includes(p.rank||BASE_RANKS[0])?(isOwner?`<br><label style="font-size:12px;white-space:nowrap;display:inline-flex;gap:4px;align-items:center;margin-top:4px"><input type="checkbox" data-selfpub="${esc(id)}"${selfIds.has(id)?" checked":""}> מעלה עסקאות לבד</label>`:(selfIds.has(id)?'<br><span class="tag">מעלה עסקאות לבד</span>':"")):""}</td><td>${seniority(p.start)}</td><td>${esc(p.areas||"")}</td><td>${deals.filter(d=>d.ownerId===id).length}</td><td>${investors.filter(i=>i.ownerId===id).length}</td><td>${deals.filter(d=>d.ownerId===id&&flowOf(d)==="sold").length}</td><td style="white-space:nowrap">${ils(deals.filter(d=>d.ownerId===id&&flowOf(d)==="sold").reduce((a,d)=>a+(+d.soldPrice||+d.price||0),0))}</td><td style="white-space:nowrap">${t?ils(t.closedSum+(teamForms&&teamForms[id]?deals.filter(d=>d.ownerId===id&&flowOf(d)==="sold").reduce((a,d)=>a+(+(teamForms[id][d.id]||{}).commission||0),0):0)):"–"}</td><td style="white-space:nowrap">${t?ils(t.forecast):"–"}</td>${(()=>{if(!teamForms)return "<td>–</td><td>–</td><td>–</td><td>–</td>";const tf=teamForms[id]||{},tg=(teamGuide&&teamGuide[id])||{},np=deals.filter(d=>d.ownerId===id).map(d=>nxProfit(d,tf[d.id])).filter(Boolean),gi=investors.filter(i=>i.ownerId===id).map(i=>guideCalc(i,tg[i.id]));return `<td style="white-space:nowrap">${sgn(np.filter(p=>p.sold).reduce((a,p)=>a+p.profit,0))}</td><td style="white-space:nowrap">${sgn(np.filter(p=>!p.sold).reduce((a,p)=>a+p.profit,0))}</td><td style="white-space:nowrap">${ils(gi.reduce((a,c)=>a+c.earned,0))}</td><td style="white-space:nowrap">${ils(gi.reduce((a,c)=>a+c.forecast,0))}</td>`})()}</tr>`}).join("")||'<tr><td colspan="14" class="hint" style="padding:10px">עוד אין ברוקרים עם פרופיל.</td></tr>'}</tbody></table></div></div>`}
   const ae=document.activeElement;
   if(ae&&box.contains(ae)&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)&&!force)return; // don't redraw under someone who is typing
-  box.innerHTML=`<h1>${isOwner?"האזור של ה"+(realOwner?"מנכ״ל":"סמנכ״ל"):vp?"האזור של הסמנכ״ל":pr.rank==="מנהל מחלקה"?"האזור של מנהל המחלקה":pr.rank==="מנטור"?"האזור של המנטור":"האזור שלי"}</h1><p class="sub">${isOwner||vp?"תמונת מצב של כל החברה, הצוותים והכסף. רק אתה ומי שקיבל הרשאת עריכה רואים את זה.":"הפרופיל, הקשרים והעמלות שלך. העמלות ומרכז הקשרים גלויים רק לך ולמנהל."}</p>${ceo}${pendBox}${chgBox}${pr.name?money:""}${prof}${pr.name?kpis:""}${teamBox}<div class="build" style="grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);margin-top:16px"><div style="display:grid;gap:16px">${moneyBox}${xBox}${soldBox}${pipe}${myDeals}</div>${contacts}</div>${team}`;
+  box.innerHTML=`<h1>${isOwner?"האזור של ה"+(realOwner?"מנכ״ל":"סמנכ״ל"):vp?"האזור של הסמנכ״ל":pr.rank==="מנהל מחלקה"?"האזור של מנהל המחלקה":pr.rank==="מנטור"?"האזור של המנטור":"האזור שלי"}</h1><p class="sub">${isOwner||vp?"תמונת מצב של כל החברה, הצוותים והכסף. רק אתה ומי שקיבל הרשאת עריכה רואים את זה.":"הפרופיל, הקשרים והעמלות שלך. העמלות ומרכז הקשרים גלויים רק לך ולמנהל."}</p>${ceo}${pendBox}${chgBox}${pr.name?money:""}${prof}${pr.name?kpis:""}${teamBox}${permBox()}<div class="build" style="grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);margin-top:16px"><div style="display:grid;gap:16px">${moneyBox}${xBox}${soldBox}${pipe}${myDeals}</div>${contacts}</div>${team}`;
 }
 document.addEventListener("click",async e=>{
   const t=e.target;if(!t.closest||!t.closest("#me-body"))return;
@@ -2873,7 +3061,7 @@ document.addEventListener("click",async e=>{
   if(t.id==="p-edit"){meEdit=true;renderMe(1)}
   else if(t.id==="p-cancel"){meEdit=false;renderMe(1)}
   else if(t.id==="p-save"){const d={code:(profiles[me]&&profiles[me].code)||newCode(),name:val("p-name").trim(),nameEn:($("p-nameen")?val("p-nameen").trim():((profiles[me]||{}).nameEn||"")),rank:isOwner?val("p-rank"):((profiles[me]||{}).rank||(BASE_RANKS.includes(val("p-rank"))?val("p-rank"):BASE_RANKS[0])),mentorId:val("p-mentor"),start:val("p-start"),phone:val("p-phone").trim(),areas:val("p-areas").trim(),exp:val("p-exp").trim(),photo:pPhoto||"",roomHide:(profiles[me]||{}).roomHide||[],roomNotes:(profiles[me]||{}).roomNotes||{},updatedAt:Date.now()};
-    if(!d.name){$("p-msg").textContent="חסר שם.";return}t.blur();await db.doc("profiles/"+me).set(d);meEdit=false;pPhoto=null;renderMe(1);renderHome();toast("הפרופיל נשמר")}
+    if(!d.name){$("p-msg").textContent="חסר שם.";return}t.blur();if(isOwner&&d.rank!==((profiles[me]||{}).rank||""))await saveRank(me,d.rank);await db.doc("profiles/"+me).set(d);meEdit=false;pPhoto=null;renderMe(1);renderHome();toast("הפרופיל נשמר")}
   else if(t.id==="x-save"){const amt=+val("x-amount")||0;if(!amt){toast("חסר סכום");return}await db.collection("xsales/"+me+"/items").add({type:val("x-type"),title:val("x-title").trim(),amount:amt,date:val("x-date")||new Date().toISOString().slice(0,10),createdAt:Date.now()});toast("נרשם")}
   else if(t.dataset&&t.dataset.xdel){e.preventDefault();if(!t.dataset.sure){t.dataset.sure=1;t.textContent="בטוח?";return}await db.doc("xsales/"+me+"/items/"+t.dataset.xdel).delete();toast("נמחק")}
   else if(t.id==="q-save"){const d={title:val("q-title").trim(),type:val("q-type"),amount:+val("q-amount")||0,prob:val("q-type")==="closed"?100:Math.max(0,Math.min(100,+val("q-prob")||0)),date:val("q-date"),updatedAt:Date.now()};
@@ -2890,7 +3078,7 @@ document.addEventListener("click",async e=>{
   else if(t.id==="t-load"){t.textContent="טוען…";await loadTeamFin();renderMe()}
   }catch(err){toast("הפעולה נכשלה"+(err&&err.code?" ("+err.code+")":""))}
 });
-document.addEventListener("change",async e=>{if(e.target.dataset&&e.target.dataset.selfpub){if(isOwner)await setSelfPub(e.target.dataset.selfpub,e.target.checked);renderMe(true);return}if(e.target.dataset&&e.target.dataset.setrank){try{await db.doc("profiles/"+e.target.dataset.setrank).update({rank:e.target.value});toast("התפקיד עודכן")}catch(err){toast("העדכון נכשל")}return}if(e.target.dataset&&e.target.dataset.setmentor){try{await db.doc("profiles/"+e.target.dataset.setmentor).update({mentorId:e.target.value});toast("השיוך עודכן")}catch(err){toast("השיוך נכשל")}return}if(e.target.id==="q-type"){const x=PTYPES.find(p=>p[0]===e.target.value);if(x&&$("q-prob"))$("q-prob").value=x[2]}});
+document.addEventListener("change",async e=>{if(e.target.dataset&&e.target.dataset.selfpub){if(isOwner)await setSelfPub(e.target.dataset.selfpub,e.target.checked);renderMe(true);return}if(e.target.dataset&&e.target.dataset.setrank){try{await saveRank(e.target.dataset.setrank,e.target.value);await db.doc("profiles/"+e.target.dataset.setrank).update({rank:e.target.value});toast("התפקיד עודכן")}catch(err){toast("העדכון נכשל")}return}if(e.target.dataset&&e.target.dataset.setmentor){try{await db.doc("profiles/"+e.target.dataset.setmentor).update({mentorId:e.target.value});toast("השיוך עודכן")}catch(err){toast("השיוך נכשל")}return}if(e.target.id==="q-type"){const x=PTYPES.find(p=>p[0]===e.target.value);if(x&&$("q-prob"))$("q-prob").value=x[2]}});
 
 /* ---------- deal flow + deal details form (טופס פרטים לעסקה). The form holds buyer/seller personal details, so it lives in the deal owner's private area: only that broker and the manager can open it ---------- */
 const FF=[
@@ -3058,7 +3246,7 @@ const guideHTML=`<div class="panel" id="g-box" style="margin-top:12px;background
 /* ---------- public storefront: externals see only deals marked visible, through the sender's personal page ---------- */
 const newCode=()=>[...crypto.getRandomValues(new Uint8Array(8))].map(b=>"abcdefghijkmnpqrstuvwxyz23456789"[b%32]).join("");
 const shopUrl=(code,id)=>`${APP_URL}#s-${code}${id?"-"+id:""}`;
-function publicCopy(d){const c={...d};for(const k of ["agentName","agentPhone","agreeNote","ownerId","marketLink","approved","flowLog","soldPrice","buyerInv","coopName","coopPhone","coopFee","qText","qPhone","qFiles","compsReq","groupName"])delete c[k];if(c.hotRec)c.hotRec={sig:c.hotRec.sig,title:c.hotRec.title,at:c.hotRec.at};return c}
+function publicCopy(d){const c={...d};for(const k of ["agentName","agentPhone","agreeNote","ownerId","marketLink","approved","flowLog","soldPrice","buyerInv","coopName","coopPhone","coopFee","qText","qPhone","qFiles","compsReq","groupName"])delete c[k];if(c.hotRec)c.hotRec={sig:c.hotRec.sig,title:c.hotRec.title,at:c.hotRec.at,by:c.hotRec.by||""};return c}
 async function syncPublic(id,d){if(!db)return;try{if(d&&d.visibility&&d.visibility!=="brokers"&&d.review!=="pending"&&!d.watch)await db.doc("public/"+id).set(publicCopy(d));else await db.doc("public/"+id).delete()}catch(e){}}
 function shopMsg(x,my){const b=plan(x),best=b.sc.reduce((a,c)=>!a||c.roe>a.roe?c:a,null),kn=(KINDS.find(k=>k[0]===x.kind)||[,""])[1];
   return [`היי, כאן ${my.name} מ־Nexus World.`,`שולח לך נכס שיכול לעניין אותך:`,``,`🏠 ${x.address}, ${x.city} · ${kn}`,`מחיר: ${ils(x.price)} · הון עצמי נדרש: ${ils(b.cost-b.loan)}`,best?`תשואה צפויה על ההון: ${pct(best.roe)} כוללת, ${pct(best.annual)} לשנה (${best.n})`:"",nsTxt(score(x),x),``,`כל הפרטים, התוכנית העסקית, האנליזה, התמונות והמסמכים:`,shopUrl(my.code,x.id),``,`בקישור תוכל לראות גם עוד נכסים שלנו. לכל שאלה אני כאן: ${my.phone||""}`].filter((l,i,a)=>l!==""||a[i-1]!=="").join("\n")}
@@ -3069,8 +3257,8 @@ function renderShop(){
   const agentId=Object.keys(profiles).find(id=>profiles[id].code===shop.code),ag=agentId?profiles[agentId]:{name:"NEXSUS Capital",phone:"050-6667830",rank:""};
   const asAgent=x=>({...x,agentName:ag.name,agentPhone:ag.phone,roomNote:((ag.roomNotes||{})[x.id]||"")}),hideS=new Set(ag.roomHide||[]);
   const cur=shop.deal&&!hideS.has(shop.deal)&&pubDeals.find(d=>d.id===shop.deal);
-  const card=x=>{const b=plan(x),best=b.sc.reduce((a,c)=>!a||c.roe>a.roe?c:a,null),kn=(KINDS.find(k=>k[0]===x.kind)||[,""])[1],ph=x.photos&&x.photos[0]?`background-image:url('/_blob/${encodeURIComponent(x.photos[0])}')`:"";
-    return `<a class="card" href="${esc("#s-"+shop.code+"-"+x.id)}" style="text-decoration:none"><div class="ph" style="${ph}"><span class="tag">${esc(kn)}</span><span class="tag">${esc((ATYPES.find(t=>t[0]===x.assetType)||[,"דירה בבניין דירות"])[1])}</span>${extraTags(x)}</div><div class="bd"><div class="row" style="gap:6px">${flowTag(x)}</div><h3>${esc(x.address)}, ${esc(x.city)}</h3><div class="nums"><span>מחיר<b>${ils(x.price)}</b></span><span>הון עצמי<b>${ils(b.cost-b.loan)}</b></span><span>תשואה על ההון<b>${best?pct(best.roe):"–"}</b>${best?`<small style="display:block;font-size:11px">${pct(best.annual)} לשנה</small>`:""}</span></div></div></a>`};
+  const card=x=>{const b=plan(x),best=b.sc.reduce((a,c)=>!a||c.roe>a.roe?c:a,null),kn=(KINDS.find(k=>k[0]===x.kind)||[,""])[1],ph="";
+    return `<a class="card" href="${esc("#s-"+shop.code+"-"+x.id)}" style="text-decoration:none"><div class="ph${clgCls(x)}" style="${ph}">${clg(x)}<span class="tag">${esc(kn)}</span><span class="tag">${esc((ATYPES.find(t=>t[0]===x.assetType)||[,"דירה בבניין דירות"])[1])}</span>${extraTags(x)}</div><div class="bd"><div class="row" style="gap:6px">${flowTag(x)}</div><h3>${esc(x.address)}, ${esc(x.city)}</h3><div class="nums"><span>מחיר<b>${ils(x.price)}</b></span><span>הון עצמי<b>${ils(b.cost-b.loan)}</b></span><span>תשואה על ההון<b>${best?pct(best.roe):"–"}</b>${best?`<small style="display:block;font-size:11px">${pct(best.annual)} לשנה</small>`:""}</span></div></div></a>`};
   const others=pubDeals.filter(d=>d.id!==shop.deal&&!hideS.has(d.id)).sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0));
   box.innerHTML=`${db&&me&&!viewOnly?`<div class="panel" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px;border-color:var(--gold)"><span>זו תצוגה מקדימה של חדר העסקאות שלך, כפי שמי שמקבל את הקישור רואה אותו. מופיעות כאן רק עסקאות שסימנתם שגלויות לחיצוניים.</span><button class="btn" type="button" id="s-exit">→ חזרה לחדר העסקאות</button></div>`:""}<div class="panel" style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between"><div><div class="hint" style="margin:0">חדר העסקאות של Nexus World · </div><h1 style="margin:0">${esc(ag.name)}</h1><div class="row" style="gap:6px">${ag.rank?`<span class="tag gold">${esc(ag.rank)}</span>`:""}${ag.phone?`<span class="tag">${esc(ag.phone)}</span>`:""}${ag.areas?`<span class="tag">${esc(ag.areas)}</span>`:""}</div></div>${waBtn(ag.phone,`היי ${ag.name}, אני מתעניין בנכסים של NEXSUS.`,`פנייה ל${esc(ag.name)} בווטסאפ`)}</div>
   ${cur?`<div style="margin-top:18px"><div class="row" style="justify-content:space-between;margin-bottom:10px"><h2 style="margin:0">${esc(cur.address)}, ${esc(cur.city)}</h2><div class="row" id="s-act">${waBtn(ag.phone,`היי ${ag.name}, אני מתעניין בנכס ב${cur.address}, ${cur.city}. אשמח לפרטים.`,"מתעניין בנכס? פנייה")}</div></div><div id="s-ext"></div>${roomNoteHTML(asAgent(cur))}${flowHTML(cur)}<div class="panel" style="margin:12px 0">${scoreHTML0(asAgent(cur),{pub:1})}</div>
@@ -3272,5 +3460,6 @@ window.__h0x=window.__h0;const h0=location.hash.slice(1);if(parseClient())enterC
 boot();
 }
 </script>
+
 
 </body></html>
