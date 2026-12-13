@@ -178,6 +178,9 @@
 #nx-adm select,#nx-adm input{font:15px Mik,Arial;color:#F2EEE6;background:#1E2724;border:1.5px solid rgba(216,208,194,.28);border-radius:8px;padding:6px 8px}
 #nx-adm button{font:700 14px Mik,Arial;border-radius:9px;padding:7px 12px;cursor:pointer;border:1px solid #F2EEE6;background:#F2EEE6;color:#1E2724}#nx-adm button.gh{background:transparent;color:#F2EEE6;border-color:rgba(242,238,230,.55)}
 #nx-adm .pn{background:#232E2A;border:1px solid rgba(216,208,194,.28);border-radius:14px;padding:14px}#nx-adm .hint{color:#D8D0C2;font-size:13px}`;
+  /* v102: one "role" choice = site access level + role in the app (rank, confirmed in profiles/_ranks) */
+  const RL = [["none", "חסום", "none"], ["view", "צפייה בחלון הראווה בלבד", "view"], ["broker", "ברוקר", "interact"], ["senior", "ברוקר בכיר", "interact"], ["mentor", "מנטור", "interact"], ["vp", "סמנכ״ל", "admin"]];
+  const roleNow = (m) => m.level === "none" || m.level === "view" ? m.level : ((window.nxRole && window.nxRole.get(m.app_uid)) || (m.level === "admin" ? "vp" : "broker"));
   const LV = [["none", "חסום"], ["view", "צפייה בחלון הראווה בלבד"], ["interact", "שימוש (סוכן, ברוקר, מנטור)"], ["admin", "עריכה (סמנכ״ל, הנהלה)"], ["owner", "בעלים"]];
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   function authBox(mode, msg) {
@@ -231,15 +234,22 @@
     const site = location.origin + "/";
     o.innerHTML = `<div class="in"><div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">משתמשים והרשאות</h2><button class="gh" id="nx-x" type="button">סגירה</button></div>
       <div class="pn"><b>הזמנת סוכן</b><p class="hint" style="margin:4px 0 8px">יוצרים הזמנה, ושולחים לסוכן את הקישור בווטסאפ. הקוד עובד פעם אחת ורק עם המייל הזה.</p>
-        <div style="display:flex;flex-wrap:wrap;gap:6px"><input id="nx-i-em" type="email" placeholder="מייל הסוכן" style="direction:ltr;flex:1;min-width:200px"><select id="nx-i-lv">${["interact", "admin", "view"].map((k) => LV.find((l) => l[0] === k)).map((l) => `<option value="${l[0]}">${l[1]}</option>`).join("")}</select><button id="nx-i-go" type="button">יצירת הזמנה</button></div><div id="nx-i-out" style="margin-top:8px"></div></div>
-      <div class="pn"><table><thead><tr><th>מייל</th><th>שם</th><th>הרשאה</th></tr></thead><tbody>${(ms || []).map((m) => `<tr><td style="direction:ltr;text-align:right">${esc(m.email)}</td><td>${esc(m.name)}</td><td>${m.level === "owner" ? "בעלים" : `<select data-u="${esc(m.app_uid)}">${LV.filter((l) => l[0] !== "owner").map((l) => `<option value="${l[0]}"${l[0] === m.level ? " selected" : ""}>${l[1]}</option>`).join("")}</select>`}</td></tr>`).join("")}</tbody></table>
-        <p class="hint">תפקיד בחדר (ברוקר, מנטור, סמנכ״ל) נקבע כמו קודם, בטבלת הצוות במבט מנכ״ל. כאן קובעים רק מי נכנס ובאיזו רמה.</p></div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px"><input id="nx-i-em" type="email" placeholder="מייל הסוכן" style="direction:ltr;flex:1;min-width:200px"><select id="nx-i-lv">${RL.filter((r) => r[0] !== "none").map((r) => `<option value="${r[2]}">${r[1]}</option>`).join("")}</select><button id="nx-i-go" type="button">יצירת הזמנה</button></div><div id="nx-i-out" style="margin-top:8px"></div></div>
+      <div class="pn"><table><thead><tr><th>מייל</th><th>שם</th><th>תפקיד</th></tr></thead><tbody>${(ms || []).map((m) => `<tr><td style="direction:ltr;text-align:right">${esc(m.email)}</td><td>${esc(m.name)}</td><td>${m.level === "owner" ? "מנכ״ל (בעלים)" : `<select data-u="${esc(m.app_uid)}" data-lv="${esc(m.level)}">${RL.map((r) => `<option value="${r[0]}"${r[0] === roleNow(m) ? " selected" : ""}>${r[1]}</option>`).join("")}</select>`}</td></tr>`).join("")}</tbody></table>
+        <p class="hint">התפקיד קובע מה כל אחד יכול לעשות: ברוקר שולח לאישור, ברוקר בכיר מאשר לעצמו, מנטור מאשר את הצוות, סמנכ״ל רואה ועורך הכול. מה בדיוק מותר לכל תפקיד משנים באזור האישי, ב"תפקידים וסמכויות". סוכן חדש מקבל תפקיד כאן אחרי שנכנס בפעם הראשונה.</p></div>
       ${(inv || []).length ? `<div class="pn"><b>הזמנות</b><table><tbody>${inv.map((i) => `<tr><td style="direction:ltr;text-align:right">${esc(i.email)}</td><td>${esc((LV.find((l) => l[0] === i.level) || [, i.level])[1])}</td><td>${i.used_at ? "נוצל" : `<code>${esc(i.code)}</code>`}</td></tr>`).join("")}</tbody></table></div>` : ""}
       <div class="pn"><b>ייבוא נתונים מ־Claude</b><p class="hint" style="margin:4px 0 8px">פעם אחת, במעבר: קובץ הנתונים (nexsus-export.json) ותיקיית הקבצים (assets).</p>
         <div style="display:grid;gap:6px"><label>קובץ הנתונים <input type="file" id="nx-imp-j" accept=".json"></label><label>הקבצים (בוחרים את כולם) <input type="file" id="nx-imp-a" multiple></label><button id="nx-imp-go" type="button">ייבוא</button><div id="nx-imp-out" class="hint"></div></div></div></div>`;
     const g = (i) => document.getElementById(i);
     g("nx-x").onclick = () => o.remove();
-    o.querySelectorAll("select[data-u]").forEach((s) => (s.onchange = async () => { const { error } = await sb.rpc("set_member", { target: s.dataset.u, new_level: s.value }); if (error) alertish(error.message); }));
+    o.querySelectorAll("select[data-u]").forEach((s) => (s.onchange = async () => {
+      const r = RL.find((x) => x[0] === s.value); if (!r) return; s.disabled = true;
+      try {
+        if (r[2] !== s.dataset.lv) { const { error } = await sb.rpc("set_member", { target: s.dataset.u, new_level: r[2] }); if (error) { alertish(error.message); return; } s.dataset.lv = r[2]; }
+        if (r[2] === "interact" || r[2] === "admin") { if (window.nxRole) await window.nxRole.set(s.dataset.u, r[0]); else alertish("פותחים את האפליקציה פעם אחת ומנסים שוב"); }
+        alertish("התפקיד עודכן: " + r[1]);
+      } catch (e) { alertish(String((e && e.message) || e)); } finally { s.disabled = false; }
+    }));
     g("nx-i-go").onclick = async () => {
       const em = g("nx-i-em").value.trim(); if (!em) return;
       const { data: c, error } = await sb.rpc("create_invite", { inv_email: em, inv_level: g("nx-i-lv").value });
