@@ -1107,6 +1107,18 @@ nav button{white-space:nowrap;flex:0 0 auto;padding:6px 12px;min-height:36px}
 .cap-t td input[type=checkbox]{width:20px;height:20px}
 @media(max-width:900px){.apr{grid-template-columns:repeat(2,minmax(0,1fr))}.apr-t{grid-column:1/-1}.apr-s{grid-column:1/-1}}
 .capx select{width:auto;flex:1 1 10em;max-width:18em}.rsg select{width:auto;max-width:12em}
+/* v103: in-app confirm + Tax Authority pull settings */
+.acf{position:fixed;inset:0;z-index:9999;background:rgba(10,14,12,.62);display:flex;align-items:center;justify-content:center;padding:16px}
+.acf>div{background:var(--card,#1E2724);color:var(--cream,#F2EEE6);border:1px solid var(--line,#3a4540);border-radius:14px;max-width:420px;width:100%;padding:20px;box-shadow:0 10px 40px rgba(0,0,0,.4)}
+.acf p{margin:0 0 16px;font-size:18px;line-height:1.5}
+.acf .row{gap:8px;justify-content:flex-start}
+.ccfg{border:1px solid var(--line,#3a4540);border-radius:12px;padding:12px;margin-top:10px;display:grid;gap:8px;flex-basis:100%;width:100%;box-sizing:border-box}
+.ccfg h4{margin:0;font-size:15px}
+.ccfg .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.ccfg label{display:grid;gap:3px;font-size:13px}
+.ccfg input,.ccfg textarea{width:100%;box-sizing:border-box}
+.ccfg .w{grid-column:1/-1}
+.ccfg .sum{font-size:13px;margin:0}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap">
 
@@ -1154,7 +1166,7 @@ nav button{white-space:nowrap;flex:0 0 auto;padding:6px 12px;min-height:36px}
     <div><h1 id="b-title">תוכנית עסקית חדשה</h1><p class="sub" style="margin:0">ממלאים בצד, והמסמך נבנה בפורמט של NEXSUS: תוכנית עסקית, מסמך תמורות ואנליזה, ותמונות. הטקסטים (הנדון, הפתיחה, ההנחות, התמורה, הסיכונים) מתמלאים לבד מנתוני העסקה. טקסט שעורכים ידנית לא ישתנה.</p></div>
     <div class="row" id="b-act"><select id="b-pick" aria-label="עריכת תוכנית קיימת" style="max-width:260px"><option value="">✏️ עריכת תוכנית קיימת…</option></select><button class="btn ghost" id="b-reset">טופס ריק</button><button class="btn ghost" id="b-watch" type="button">שמירה למעקב (בלי פרסום)</button><button class="btn" id="b-save">פרסום לחדר העסקאות</button></div>
   </div>
-  <p class="hint" id="b-msg"></p><div id="b-ext"></div>
+  <div id="b-comps"></div><p class="hint" id="b-msg"></p><div id="b-ext"></div>
   <div class="build">
     <form class="form panel" id="bform" onsubmit="return false"></form>
     <div>
@@ -2254,6 +2266,56 @@ document.addEventListener("change",async e=>{const t=e.target;if(!t.dataset)retu
 /* the users screen (shim) sets a person's role through this */
 window.nxRole={get:uid=>profiles[uid]?roleKey(uid):"",set:async(uid,rk)=>{const R={broker:"ברוקר",senior:"ברוקר בכיר",mentor:"מנטור",vp:"סמנכ״ל"}[rk];if(!R||!db)return;await saveRank(uid,R);if(profiles[uid])await db.collection("profiles").doc(uid).update({rank:R});else await db.collection("profiles").doc(uid).set({rank:R,code:newCode(),updatedAt:Date.now()});renderMe(true)}};
 window.__v102={cap:c=>cap(c),capOf:(u,c)=>capOf(u,c),roleKey:u=>roleKey(u),submitItem:(a,b)=>submitItem(a,b),rejectItem:(a,b,n)=>rejectItem(a,b,n),reassignItem:(a,b,u)=>reassignItem(a,b,u),setLife:(a,b)=>setLife(a,b),needsReview:k=>needsReview(k),canApprove:x=>canApprove(x),canEdit:x=>canEdit(x)};
+/* ---------- v103 (nadav 2026-12-13): "are you sure" before saving an investor / business plan,
+   readable save errors, and manual settings for the Tax Authority pull (streets, house numbers,
+   number of buildings, apartment size, start price). Stored on the deal as compsCfg and sent in compsReq.cfg. ---------- */
+const numIn=v=>{let s=String(v==null?"":v).trim();if(!s)return 0;let m=1;if(/מיליון|מליון|m$/i.test(s))m=1e6;else if(/אלף|k$/i.test(s))m=1e3;s=s.replace(/[^\d.\-]/g,"");const n=parseFloat(s);return isFinite(n)?n*m:0};
+function appConfirm(text,yes,no){return new Promise(res=>{const w=document.createElement("div");w.className="acf";w.setAttribute("role","dialog");
+  w.innerHTML=`<div><p>${esc(text)}</p><div class="row"><button class="btn" type="button" data-acf="1">${esc(yes||"כן")}</button><button class="btn ghost" type="button" data-acf="0">${esc(no||"ביטול")}</button></div></div>`;
+  const done=v=>{w.remove();document.removeEventListener("keydown",kd,true);res(v)};const kd=e=>{if(e.key==="Escape"){e.preventDefault();done(false)}else if(e.key==="Enter"){e.preventDefault();done(true)}};
+  w.addEventListener("click",e=>{const b=e.target.closest("[data-acf]");if(b)done(b.dataset.acf==="1");else if(e.target===w)done(false)});
+  document.addEventListener("keydown",kd,true);document.body.appendChild(w);setTimeout(()=>{const b=w.querySelector("[data-acf='1']");if(b)b.focus()},0)})}
+function iErr(t,fid){const m=$("i-msg");if(m){m.textContent=t;m.style.color="var(--bad)"}toast(t);const f=fid&&$(fid);if(f){f.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(()=>{try{f.focus()}catch(e){}},300)}else if(m)m.scrollIntoView({behavior:"smooth",block:"center"})}
+const errTxt=e=>{const s=e&&(e.message||e.code||e.error_description||e.details)||String(e||"");return s?String(s).slice(0,160):""};
+/* street + number from a free address ("יוסף טל 81" / "יוספטל 81, בת ים") */
+function addrParts(a){const s=String(a||"").split(",")[0].trim();const m=s.match(/^(.*?)[\s]+(\d+[א-ת]?)\s*$/);return m?{st:m[1].trim(),no:m[2]}:{st:s,no:""}}
+function compsCfgDef(d){d=d||{};const p=addrParts(d.address),q=+d.propSqm||0;return {streets:p.st,nums:p.no,bldg:0,sqmMin:q?Math.max(0,Math.round(q-10)):0,sqmMax:q?Math.round(q+10):0,pMin:0,pMax:0,note:""}}
+function compsCfgHTML(pfx,cfg,d){const c={...compsCfgDef(d),...(cfg||{})},v=k=>esc(c[k]?String(c[k]):"");
+  return `<div class="g">
+  <label class="w">רחובות לחיפוש (מפרידים בפסיק)<input id="${pfx}-streets" type="text" value="${v("streets")}" placeholder="לדוגמה: יוסף טל, הרצל"></label>
+  <label class="w">מספרי בתים / כתובות (מפרידים בפסיק, אפשר טווח 75-85)<input id="${pfx}-nums" type="text" value="${v("nums")}" placeholder="לדוגמה: 79, 81, 83"></label>
+  <label>כמה בניינים לבדוק (ריק = כולם)<input id="${pfx}-bldg" type="text" inputmode="numeric" value="${v("bldg")}"></label>
+  <label>גודל דירה ממ״ר<input id="${pfx}-sqmMin" type="text" inputmode="decimal" value="${v("sqmMin")}"></label>
+  <label>גודל דירה עד מ״ר<input id="${pfx}-sqmMax" type="text" inputmode="decimal" value="${v("sqmMax")}"></label>
+  <label>מחיר התחלתי לחיפוש (₪)<input id="${pfx}-pMin" type="text" inputmode="numeric" value="${v("pMin")}" placeholder="לדוגמה: 900,000"></label>
+  <label>מחיר מקסימלי (₪, לא חובה)<input id="${pfx}-pMax" type="text" inputmode="numeric" value="${v("pMax")}"></label>
+  <label class="w">הערה למשיכה (לא חובה)<input id="${pfx}-note" type="text" value="${v("note")}" placeholder="לדוגמה: רק דירות בקומה 2 ומעלה"></label></div>`}
+function compsCfgRead(pfx){const g=k=>{const e=$(pfx+"-"+k);return e?e.value.trim():""};
+  return {streets:g("streets").slice(0,300),nums:g("nums").slice(0,300),bldg:Math.round(numIn(g("bldg"))),sqmMin:numIn(g("sqmMin")),sqmMax:numIn(g("sqmMax")),pMin:Math.round(numIn(g("pMin"))),pMax:Math.round(numIn(g("pMax"))),note:g("note").slice(0,300)}}
+function compsCfgSum(c){if(!c)return "";const a=[];if(c.streets)a.push("רחובות: "+c.streets);if(c.nums)a.push("מספרים: "+c.nums);if(c.bldg)a.push(c.bldg+" בניינים");if(c.sqmMin||c.sqmMax)a.push("גודל "+(c.sqmMin||"?")+"–"+(c.sqmMax||"?")+" מ״ר");if(c.pMin)a.push("מ־"+ils(c.pMin));if(c.pMax)a.push("עד "+ils(c.pMax));if(c.note)a.push(c.note);return a.join(" · ")}
+const myName=()=>(profiles[me]&&profiles[me].name)||"";
+/* deal page: the pull button opens the settings form */
+function compsDealPanel(x,act){
+  const b=document.createElement("button");b.className="btn ghost";b.type="button";b.id="d-comps";
+  b.textContent=x.compsReq?"⏳ המשיכה מרשות המיסים בתור · עדכון הגדרות":"משיכת עסקאות מרשות המיסים";
+  b.onclick=()=>{let p=$("d-ccfg");if(p){p.remove();return}
+    p=document.createElement("div");p.className="ccfg";p.id="d-ccfg";
+    p.innerHTML=`<h4>הגדרות המשיכה מרשות המיסים</h4><p class="hint sum">מגדירים ידנית איפה ואיך לחפש. ברירת המחדל: הרחוב והמספר של העסקה, גודל ±10 מ״ר.</p>${compsCfgHTML("dc",x.compsCfg,x)}<div class="row" style="gap:6px"><button class="btn" type="button" id="dc-go">${x.compsReq?"עדכון הבקשה":"שליחת הבקשה"}</button><button class="btn ghost" type="button" id="dc-x">סגירה</button></div><p class="hint" id="dc-msg"></p>`;
+    act.after(p);p.scrollIntoView({behavior:"smooth",block:"nearest"});
+    $("dc-x").onclick=()=>p.remove();
+    $("dc-go").onclick=async()=>{const cfg=compsCfgRead("dc");if(!cfg.streets){$("dc-msg").textContent="צריך לפחות רחוב אחד.";$("dc-streets").focus();return}
+      if(cfg.sqmMin&&cfg.sqmMax&&cfg.sqmMin>cfg.sqmMax){$("dc-msg").textContent="הגודל המינימלי גדול מהמקסימלי.";return}
+      $("dc-go").disabled=true;try{await db.collection("deals").doc(x.id).update({compsCfg:cfg,compsReq:{at:Date.now(),by:myName(),cfg}});x.compsCfg=cfg;x.compsReq={at:Date.now(),cfg};p.remove();b.textContent="⏳ המשיכה מרשות המיסים בתור · עדכון הגדרות";toast("הבקשה נשלחה. העסקאות והשווי יתעדכנו כאן אוטומטית")}catch(e){$("dc-go").disabled=false;$("dc-msg").textContent="הבקשה נכשלה"+(errTxt(e)?": "+errTxt(e):".")}}};
+  act.append(b);
+  if(x.compsCfg){const s=document.createElement("p");s.className="hint sum";s.style.cssText="flex-basis:100%;margin:4px 0 0";s.textContent="הגדרות משיכה: "+compsCfgSum(x.compsCfg);act.append(s)}
+}
+/* business plan builder */
+function renderBComps(){const box=$("b-comps");if(!box)return;const x=editingId?(dealsRaw.find(d=>d.id===editingId)||watchDeals.find(d=>d.id===editingId)):null;
+  const d=x||(typeof readForm==="function"?readForm():{});const on=!x||!(x.comps&&String(x.comps).trim());
+  box.innerHTML=`<div class="ccfg"><label class="chk" style="display:flex;gap:6px;align-items:center;font-size:15px"><input type="checkbox" id="bc-on" ${on?"checked":""}><b>למשוך עסקאות מרשות המיסים אחרי השמירה</b></label><div id="bc-body" ${on?"":"hidden"}><p class="hint sum">הגדרה ידנית: רחובות, מספרי בתים, כמה בניינים, גודל הדירה ומאיזה מחיר להתחיל. ריק = לפי הכתובת והגודל של העסקה.</p>${compsCfgHTML("bc",x&&x.compsCfg,d)}</div></div>`;
+  $("bc-on").onchange=()=>{$("bc-body").hidden=!$("bc-on").checked;if($("bc-on").checked){const f=readForm(),df=compsCfgDef(f);for(const k of ["streets","nums","sqmMin","sqmMax"]){const e=$("bc-"+k);if(e&&!e.value&&df[k])e.value=df[k]}}}}
+function bCompsRead(){const on=$("bc-on");if(!on)return null;const cfg=compsCfgRead("bc"),df=compsCfgDef(readForm());for(const k of ["streets","nums","sqmMin","sqmMax"])if(!cfg[k]&&df[k])cfg[k]=df[k];return {go:on.checked,cfg}}
+window.__v103={appConfirm,numIn,compsCfgRead,bCompsRead,addrParts};
 const needsReview=k=>!isOwner&&!cap(k==="inv"?"selfInv":"selfDeal")&&!(k!=="inv"&&me&&selfIds.has(me));window.__perm={needsReview:k=>needsReview(k),canApprove:x=>canApprove(x),setBlocked:(a,b)=>setBlocked(a,b)};
 const canApprove=x=>!!me&&x.ownerId!==me&&(isOwner||cap("apprAll")||(cap("apprTeam")&&mentorOf(x.ownerId)===me));
 const isPend=x=>isRev(x)||isOff(x);const isWait=x=>x.review==="pending";
@@ -2375,7 +2437,7 @@ function show(v){
   const sn=$("subnav");if(sn){let any=false;sn.querySelectorAll("button").forEach(b=>{const on=b.dataset.sg===g;b.style.display=on?"":"none";if(on&&!b.hidden)any=true;b.setAttribute("aria-current",String(b.dataset.v===v||(v==="deal"&&b.dataset.v==="deals")))});sn.hidden=!any}
   try{const t=$("tick"),h=document.querySelector("header.top");if(t&&h)t.style.setProperty("--toph",h.offsetHeight+"px")}catch(e){}
   if(v!=="deal")curDeal=null;
-  if(v==="zones")renderZones();if(v==="build")fillPick();if(v==="quick")renderQuick();if(v==="coop")renderCoop();if(v==="hot")renderHot();if(v==="nxcalc")renderNxc();if(v==="news")renderNews();if(v==="yesodot")renderYs();
+  if(v==="zones")renderZones();if(v==="build"){fillPick();renderBComps()}if(v==="quick")renderQuick();if(v==="coop")renderCoop();if(v==="hot")renderHot();if(v==="nxcalc")renderNxc();if(v==="news")renderNews();if(v==="yesodot")renderYs();
   if(["me","deals","news","quick","coop","hot","nxcalc","build","investors","zones","renewal","urauth","mortgage","me","yesodot"].includes(v)&&location.hash!=="#"+v)history.replaceState(null,"","#"+v);
   window.scrollTo(0,0);
 }
@@ -2532,10 +2594,7 @@ function openDeal(id,keep){
   const draw=()=>{document.querySelectorAll("#d-tabs button").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.p===curTab)));$("d-doc").innerHTML=curTab==="plan"?renderPlan(x):curTab==="analysis"?renderAnalysis(x):curTab==="docs"?renderDocs(x.docs,false):curTab==="videos"?renderVideos(x,canEdit(x)):renderPhotos(x.photos||[],false);if(curTab==="videos"&&canEdit(x))vidWire(x,draw)};
   $("d-tabs").onclick=e=>{const b=e.target.closest("button");if(b){curTab=b.dataset.p;draw()}};
   renderRev(x);renderQuickBanner(x);renderFlow(x);renderFin(x);
-  if(canEdit(x)){const b=document.createElement("button");b.className="btn ghost";b.type="button";
-    b.textContent=x.compsReq?"בקשת עסקאות מרשות המיסים בתור…":"משיכת עסקאות מרשות המיסים";b.disabled=!!x.compsReq;
-    b.onclick=async()=>{try{await db.collection("deals").doc(x.id).update({compsReq:{at:Date.now(),by:(profiles[me]&&profiles[me].name)||""}});toast("הבקשה נשלחה. העסקאות והשווי יתעדכנו כאן אוטומטית")}catch(e){toast("הבקשה נכשלה")}};
-    act.append(b)}
+  if(canEdit(x))compsDealPanel(x,act);
   draw();if(!keep)show("deal");try{history.replaceState(null,"","#d-"+id)}catch(e){}
 }
 
@@ -2882,8 +2941,10 @@ function autoFill(){try{if(!$("f-address"))return;const addr=$("f-address").valu
 function autoReset(){autoV={};autoZ=null;autoZaddr=""}
 let pv;$("bform").addEventListener("input",e=>{if(["f-kind","f-agreement","f-status"].includes(e.target.id))applyKind();if(["f-address","f-city","f-subject"].includes(e.target.id))zHint();clearTimeout(pv);pv=setTimeout(()=>{if(!AUTOK.includes(e.target.id.slice(2)))autoFill();renderPreview()},250)});
 $("b-reset").onclick=()=>{myVer=null;$("b-watch").hidden=false;autoReset();editingId=null;editingMeta={};photos=[];docs={};fillForm(BLANK);$("b-title").textContent="תוכנית עסקית חדשה";$("b-save").textContent="פרסום לחדר העסקאות";$("b-watch").textContent="שמירה למעקב (בלי פרסום)";renderPreview()};
-$("b-watch").onclick=()=>saveDeal(true);
-$("b-save").onclick=()=>saveDeal(false);
+async function bSaveAsk(watch){const f=readForm();if(!myVer&&f.address&&f.city&&!await appConfirm(watch?"אתה בטוח שאתה רוצה לשמור את התוכנית העסקית במעקב?":editingId?"אתה בטוח שאתה רוצה לשמור את השינויים בתוכנית העסקית?":"אתה בטוח שאתה רוצה לרשום את התוכנית העסקית?","כן"))return;await saveDeal(watch);const m=$("b-msg");if(m&&m.textContent){toast(m.textContent);m.scrollIntoView({behavior:"smooth",block:"center"})}}
+$("b-watch").onclick=()=>bSaveAsk(true);
+$("b-save").onclick=()=>bSaveAsk(false);
+$("b-pick").addEventListener("change",()=>setTimeout(renderBComps,0));$("b-reset").addEventListener("click",()=>setTimeout(renderBComps,0));
 async function saveDeal(watch){
   if(myVer)return saveMine();
   const d=readForm(),m=$("b-msg");
@@ -2894,12 +2955,13 @@ async function saveDeal(watch){
   try{
     const ref=editingId?db.collection("deals").doc(editingId):db.collection("deals").doc();
     const full={...d,photos,docs,ownerId:editingMeta.ownerId||me||"",approved:!!editingMeta.approved,flow:editingMeta.flow||"first",sellBy:editingMeta.sellBy||"",flowLog:editingMeta.flowLog||[{f:"first",at:Date.now(),by:(profiles[me]&&profiles[me].name)||""}],soldPrice:editingMeta.soldPrice||0,soldAt:editingMeta.soldAt||0,watch:!!watch,review:editingId?(["fix","rejected"].includes(editingMeta.review)?"pending":(editingMeta.review||"ok")):(needsReview()?"pending":"ok"),reviewBy:editingMeta.reviewBy||"",reviewNote:editingMeta.review==="fix"?"":(editingMeta.reviewNote||""),src:editingMeta.src||"",createdAt:editingMeta.createdAt||Date.now(),updatedAt:Date.now(),qText:editingMeta.qText||"",qFiles:editingMeta.qFiles||[],qPhone:editingMeta.qPhone||"",incomplete:false};if(editingMeta.wasIncomplete)full.completedAt=Date.now();
+    {const bc=bCompsRead();if(bc){full.compsCfg=bc.cfg;if(bc.go)full.compsReq={at:Date.now(),by:myName(),cfg:bc.cfg}}}
     if(editingId){try{const cur=await ref.get();const o=cur&&cur.exists?(cur.data()||{}):{};for(const k of Object.keys(o))if(!(k in full))full[k]=o[k];if(Array.isArray(o.videos)&&o.videos.length&&!(Array.isArray(full.videos)&&full.videos.length))full.videos=o.videos;if(!full.src&&o.src)full.src=o.src}catch(e){}}
     if(full.watch&&targetInfo(full).hit){full.watch=false;full.autoPublished=true;full.publishedAt=Date.now()}
     await ref.set(full);await syncPublic(ref.id,full);
     toast(watch&&!full.watch?"המחיר כבר במחיר המטרה, אז העסקה עלתה לחדר":full.watch?"נשמרה במעקב. היא לא מפורסמת ותעלה לבד כשתגיע למחיר המטרה":editingId?"השינויים נשמרו":full.review==="pending"?"העסקה נשמרה ונשלחה לאישור המנטור":"העסקה פורסמה בחדר");m.textContent="";
     const id=ref.id;editingId=null;openDeal(id);
-  }catch(e){m.textContent="הפרסום נכשל"+(e&&e.code==="not_granted"?": אין לכם הרשאת כתיבה בחדר. בקשו מנדב הרשאת שימוש.":".")}
+  }catch(e){console.error("deal save",e);m.textContent="הפרסום נכשל"+(e&&e.code==="not_granted"?": אין לכם הרשאת כתיבה בחדר. בקשו מנדב הרשאת שימוש.":(errTxt(e)?": "+errTxt(e):"."))}
   btn.disabled=false;
 };
 
@@ -2931,10 +2993,10 @@ function invScoreHTML(i){const s=invScore(i);return `<div class="row" style="jus
 let invEdit=null;
 function invForm(x){
   $("iform").hidden=false;invEdit=x?x.id:null;
-  $("iform").innerHTML=`<h2>${x?"עריכת משקיע":"משקיע חדש"}</h2><div class="grid2">${IF.map(f=>fieldHTML([f[0],f[1],f[2],f[3],f[4],f[2]==="area"||f[2]==="check"]).replace(/id="f-/g,'id="i-')).join("")}</div>
+  $("iform").innerHTML=`<h2>${x?"עריכת משקיע":"משקיע חדש"}</h2><div class="grid2">${IF.map(f=>fieldHTML([f[0],f[1],f[2],f[3],f[4],f[2]==="area"||f[2]==="check"]).replace(/id="f-/g,'id="i-').replace(/type="number" inputmode="decimal" step="any"/g,'type="text" inputmode="decimal"')).join("")}</div>
   <div class="panel" style="margin-top:12px;background:var(--g)"><h2 style="font-size:18px">דירוג הלקוח</h2><div id="i-score"></div><p class="hint">לפי שיטת נקסוס: מקדמה, אישור עקרוני והון מאומת, ואז יכולת לספוג תזרים שלילי, ואז גובה ההון העצמי.</p></div>${!x||ownsFin(x)?guideHTML:""}${x&&ownsFin(x)&&db?`<div class="panel" id="i-docs" style="margin-top:12px;background:var(--g)"><h2 style="font-size:18px">📎 מסמכי המשקיע</h2><p class="hint" style="margin-top:0">פרטי: רק הברוקר שלו והמנהל רואים. נכנסים לבד לטופס הפרטים כשבוחרים אותו כקונה בעסקה.</p><div id="i-docs-b">טוען…</div></div>`:""}<div class="row" style="margin-top:10px"><button class="btn" id="i-save" type="button">${x?(["draft","fix","rejected"].includes(x.review)?(needsReview("inv")?"שמירה ושליחה לאישור":"שמירה והפעלה"):"שמירה"):needsReview("inv")?"שליחה לאישור המנטור":"פרסום המשקיע"}</button>${!x||x.review==="draft"?'<button class="btn ghost" id="i-draft" type="button">שמירה כטיוטה</button>':""}<button class="btn ghost" id="i-cancel" type="button">ביטול</button></div><p class="hint" id="i-msg"></p>`;
   for(const [k,,t,dv] of IF){const e=$("i-"+k),v=x?x[k]:dv;if(t==="check")e.checked=!!v;else e.value=v??""}
-  const readI=()=>{const d={};for(const [k,,t] of IF){const e=$("i-"+k);d[k]=t==="num"?(+e.value||0):t==="check"?e.checked:e.value}return d};
+  const readI=()=>{const d={};for(const [k,,t] of IF){const e=$("i-"+k);d[k]=t==="num"?numIn(e.value):t==="check"?e.checked:e.value}return d};
   const gcalc=()=>{if(!$("g-calc"))return;const c=guideCalc({...readI(),id:invEdit||"_"},{fee:$("g-fee").value,refPay:$("g-refpay").value,brokerage:$("g-succ").value,bfTo:$("g-bfto").value,bfMine:$("g-bfmine").value,reno:$("g-reno").value,mort:$("g-mort").value});$("g-calc").innerHTML=c.set?guideText(c):"מלאו את עמלת הליווי כדי לחשב את העמלה."};
   if($("g-box")){(x?loadGuide(x):Promise.resolve({})).then(g=>{if(!$("g-fee"))return;$("g-fee").value=g.fee||"";$("g-refname").value=g.refName||"";$("g-refpay").value=g.refPay||"";$("g-succ").value=g.brokerage||"";$("g-bfto").value=g.bfTo||"house";$("g-bfmine").value=g.bfMine||"";$("g-reno").value=g.reno||"";$("g-mort").value=g.mort||"";gcalc()})}
   if($("i-docs")){const own=x.ownerId||me,path="fin/"+own+"/idocs/"+x.id;let cur={};const draw=()=>{$("i-docs-b").innerHTML=fileSlot("id-appr","אישור עקרוני למשכנתא",cur.approvalFile,cur.approvalName)+fileSlot("id-loan","אישור ההלוואה המשלימה",cur.loanFile,cur.loanName)+fileSlot("id-tz","צילום ת.ז.",cur.idFile,cur.idName);
@@ -2944,15 +3006,16 @@ function invForm(x){
   const live=()=>{$("i-score").innerHTML=invScoreHTML(readI());gcalc()};live();$("iform").oninput=live;
   $("i-cancel").onclick=()=>{$("iform").hidden=true};if($("i-draft"))$("i-draft").onclick=()=>{invDraft=true;$("i-save").click()};
   $("i-save").onclick=async()=>{const asDraft=invDraft;invDraft=false;
-    const d={};for(const [k,,t] of IF){const e=$("i-"+k);d[k]=t==="num"?(+e.value||0):t==="check"?e.checked:e.value}
-    if(!d.alias||!d.equity){$("i-msg").textContent="חסרים כינוי והון עצמי.";return}
-    if(!db){$("i-msg").textContent="הפרסום זמין כשהחדר פתוח ב־claude.ai עם חשבון מחובר.";return}
-    if(!invEdit&&!canInv()){$("i-msg").textContent=myRank()?"הוספת משקיעים פתוחה לברוקרים, לסוכני נדל״ן, למנטורים ולמנהל.":"מלאו קודם את הפרופיל ב\"האזור שלי\" ובחרו תפקיד.";return}
-    try{const ref=invEdit?db.collection("investors").doc(invEdit):db.collection("investors").doc();
+    const d={};for(const [k,,t] of IF){const e=$("i-"+k);d[k]=t==="num"?numIn(e.value):t==="check"?e.checked:e.value}
+    if(!d.alias){iErr("חסר כינוי למשקיע.","i-alias");return}if(!d.equity&&!asDraft){iErr("חסר הון עצמי לעסקה (מספר, לדוגמה 800,000).","i-equity");return}
+    if(!db){iErr("השמירה זמינה רק כשמחוברים לחשבון.");return}
+    if(!invEdit&&!canInv()){iErr(myRank()?"הוספת משקיעים פתוחה לברוקרים, לסוכני נדל״ן, למנטורים ולמנהל.":"מלאו קודם את הפרופיל ב\"האזור שלי\" ובחרו תפקיד.");return}
+    if(!asDraft&&!await appConfirm(invEdit?"אתה בטוח שאתה רוצה לשמור את השינויים במשקיע?":"אתה בטוח שאתה רוצה לרשום משקיע?","כן"))return;
+    const sb=$("i-save");sb.disabled=true;try{const ref=invEdit?db.collection("investors").doc(invEdit):db.collection("investors").doc();
       const old=investors.find(i=>i.id===invEdit)||{};
       const rv=asDraft?"draft":invEdit?(["fix","rejected","draft"].includes(old.review)?(needsReview("inv")?"pending":"ok"):(old.review||"ok")):(needsReview("inv")?"pending":"ok");const pOwn=old.ownerId||me||"";if(!old.piiHidden||invPiiLoaded.has(pOwn))await invPiiSave(pOwn,ref.id,d);await ref.set({...invStrip(d),...(canPii(pOwn)||old.piiHidden?{}:Object.fromEntries(INV_PII.filter(k=>old[k]).map(k=>[k,old[k]]))),...(old.incomplete?{incomplete:false,completedAt:Date.now()}:{}),...(old.src?{src:old.src}:{}),ownerId:old.ownerId||me||"",review:rv,reviewBy:old.reviewBy||"",life:old.life||"",reviewNote:rv===old.review?(old.reviewNote||""):"",reviewLog:rv!==old.review?logPush(old,rv==="pending"?"submit":rv==="draft"?"draft":"self"):(old.reviewLog||[]),createdAt:old.createdAt||Date.now(),updatedAt:Date.now()});
       if($("g-fee")&&["g-fee","g-succ","g-reno","g-mort","g-refname","g-refpay","g-bfmine"].some(k=>$(k).value)){const own=old.ownerId||me,iid=invEdit||ref.id,gv={fee:+$("g-fee").value||0,refName:$("g-refname").value.trim(),refPay:+$("g-refpay").value||0,brokerage:+$("g-succ").value||0,bfTo:$("g-bfto").value,bfMine:+$("g-bfmine").value||0,reno:+$("g-reno").value||0,mort:+$("g-mort").value||0};try{await db.doc("fin/"+own+"/guide/"+iid).set({...gv,alias:d.alias,updatedAt:Date.now()});for(const t of ["reno","mort"]){const xd=db.doc("xsales/"+own+"/items/g-"+iid+"-"+t);try{if(gv[t])await xd.set({type:t,title:"הפניה מליווי",amount:gv[t],date:new Date().toISOString().slice(0,10),fromGuide:iid});else if((xs[own]||[]).some(r=>r.id==="g-"+iid+"-"+t))await xd.delete()}catch(e){}}}catch(e){toast("תוכנית הליווי לא נשמרה")}}
-      $("iform").hidden=true;let mn=0;if(rv==="ok"){const iid=invEdit||ref.id;const cur=invRaw.find(i=>i.id===iid);if(cur)Object.assign(cur,d,{review:"ok",incomplete:false});else invRaw.push({id:iid,...d,ownerId:old.ownerId||me||"",review:"ok"});mn=await syncMatches({invId:iid,reason:"investor_updated"})}toast(rv==="draft"?"נשמר כטיוטה. שולחים לאישור כשהכרטיס מוכן":rv==="pending"?"המשקיע נשמר ונשלח לאישור המנטור":mn?`המשקיע נשמר. נמצאו ${mn} התאמות חדשות`:"המשקיע נשמר")}catch(e){$("i-msg").textContent="השמירה נכשלה."}
+      $("iform").hidden=true;let mn=0;if(rv==="ok"){const iid=invEdit||ref.id;const cur=invRaw.find(i=>i.id===iid);if(cur)Object.assign(cur,d,{review:"ok",incomplete:false});else invRaw.push({id:iid,...d,ownerId:old.ownerId||me||"",review:"ok"});mn=await syncMatches({invId:iid,reason:"investor_updated"})}toast(rv==="draft"?"נשמר כטיוטה. שולחים לאישור כשהכרטיס מוכן":rv==="pending"?"המשקיע נשמר ונשלח לאישור המנטור":mn?`המשקיע נשמר. נמצאו ${mn} התאמות חדשות`:"המשקיע נשמר")}catch(e){console.error("investor save",e);iErr("השמירה נכשלה"+(errTxt(e)?": "+errTxt(e):"."))}sb.disabled=false;
   };
 }
 $("i-new").onclick=()=>invForm(null);
