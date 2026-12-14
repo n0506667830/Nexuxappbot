@@ -1125,6 +1125,11 @@ nav button{white-space:nowrap;flex:0 0 auto;padding:6px 12px;min-height:36px}
 .cst-ok{border-color:var(--ok,#5a8f6a)}
 .cst-none{border-color:var(--bad,#b5543c)}
 .nst.nsv-ok{border-color:var(--ok,#5a8f6a)}.nst.nsv-mid{border-color:var(--gold2,#A9643A)}.nst.nsv-bad{border-color:var(--bad,#b5543c)}.nst .nsvd{display:block;font-style:normal;font-size:12px;margin:2px 0}.nst.nsv-ok .nsvd{color:var(--ok,#5a8f6a)}.nst.nsv-mid .nsvd{color:var(--gold2,#A9643A)}.nst.nsv-bad .nsvd{color:var(--bad,#b5543c)}
+/* v108: Maslow floor */
+.msl{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--mc);border-inline-start:6px solid var(--mc);border-radius:12px;padding:10px;margin:10px 0}
+.msl>b{flex:0 0 auto;width:40px;height:40px;border-radius:50%;background:var(--mc);color:#fff;display:grid;place-items:center;font-size:20px}
+.msl>div{display:grid;gap:3px;font-size:14px;line-height:1.45}
+.msl small{font-weight:400;opacity:.85}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap">
 
@@ -1584,7 +1589,7 @@ function scoreHTML0(d,o){const s=score(d),n=s.ns,kn=(KINDS.find(k=>k[0]===d.kind
   const tile=(t,x,extra)=>x?`<div class="nst nsv-${nsVerdict(x.v)[2]}"><span>${t}</span><b>${x.v}</b><em class="nsvd">${nsVerdict(x.v)[0]}</em>${extra||""}<small>${esc(x.how)}</small><div class="tr"><i style="width:${x.v}%"></i></div></div>`:"";
   const tiles=n.ur||n.pr||n.cf?`<div class="nsts">${tile("ציון התחדשות עירונית",n.ur)}${tile("ציון קנייה בחסר · רווח מהיר",n.pr,n.plus?`<em class="nsplus">+100 רווח מיידי</em>`:"")}${tile("ציון תזרים",n.cf,n.cfPlus?`<em class="nsplus">+100 תזרים חיובי</em>`:"")}</div>`:"";
   const sign=!o.pub&&d.id&&canHotSign()&&deals.some(x=>x.id===d.id)?`<button class="btn ${d.hotRec?"ghost":""}" type="button" data-hotsign="${esc(d.id)}" style="margin-top:8px">${d.hotRec?"ביטול המלצת הקנייה החמה":"🔥 חתימה על המלצת קנייה חמה"}</button>`:"";
-  return `<h2>ציוני נקסוס · ${kn}</h2>${tiles||`<div class="score"><b>${s.total}</b><span>מתוך 100</span></div><div class="verdict ${s.v[1]}">${s.v[0]}</div>`}${hotRecHTML(d)}${sign}
+  return `<h2>ציוני נקסוס · ${kn}</h2>${o.pub?"":maslowTag(d,true)}${tiles||`<div class="score"><b>${s.total}</b><span>מתוך 100</span></div><div class="verdict ${s.v[1]}">${s.v[0]}</div>`}${hotRecHTML(d)}${sign}
   <details class="nsold"><summary>פירוט הבדיקות לפי סוג העסקה</summary><div class="crit">${s.c.map(c=>`<div class="r"><span>${c[0]}</span><b>${Math.round(c[1])}/${c[2]}</b><div class="tr"><i style="width:${c[1]/c[2]*100}%"></i></div><small>${esc(c[3])}</small></div>`).join("")}</div></details>
   <p class="hint">כל ציון עומד בפני עצמו: התחדשות עירונית, קנייה בחסר ותזרים. 75 ומעלה המלצת קנייה, 55 עד 74 בדיקה מעמיקה. רווח מיידי של ₪100,000 מקבל 95, ו־₪200,000 ומעלה מקבל 100.</p>`}
 document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.closest("[data-hotsign]");if(!b)return;const x=deals.find(d=>d.id===b.dataset.hotsign);if(!x||!canHotSign())return;
@@ -2339,6 +2344,30 @@ function compsStatus(x){if(!x)return null;
   return null}
 function compsStatusEl(x){const s=compsStatus(x);if(!s)return null;const p=document.createElement("p");p.className="cst cst-"+s.k;p.id="d-cst";p.textContent=s.t;return p}
 window.__v104={compsStatus,compsNext};
+/* ---------- v108 (nadav 2026-12-14): Maslow floor per deal, from lesson 1 of the Nexus academy:
+   1 קיום (שהכסף לא יישחק) · 2 ביטחון (הכנסה קבועה ושקט) · 3 שייכות (לא להשקיע לבד) · 4 הערכה (להיות משקיע מצליח) · 5 מימוש עצמי (תיק נכסים ומורשת).
+   The deal fits the floor whose "העסקה" line in the lesson it matches; colours are the lesson's pyramid colours. ---------- */
+const MASLOW=[null,
+ {n:"קיום",c:"#c62828",who:"משקיע ראשון שהכסף שלו נשחק בבנק",deal:"נכס יד 2 במחיר כניסה נמוך, שהשכירות מכסה את ההחזר",no:"השקעה על הנייר, מינוף מקסימלי"},
+ {n:"ביטחון",c:"#b8872c",who:"רוצה הכנסה קבועה ושקט, מפחד להפסיד",deal:"נכס מושכר ויציב, מינוף שמרני",no:"התחדשות בשלב מוקדם, שיפוץ גדול, מינוף גבוה"},
+ {n:"שייכות",c:"#1f9c8f",who:"לא רוצה להשקיע לבד, מחפש מישהו לסמוך עליו",deal:"עסקה שמסבירים כל צעד בה, עם הצוות של נקסוס",no:"רשימת נכסים במייל ולהיעלם"},
+ {n:"הערכה",c:"#3b82a0",who:"רוצה להרגיש משקיע חכם ושיראו את זה",deal:"קנייה מתחת לשוק או נכס להשבחה, עם תשואה הונית ברורה",no:"נכס רגיל בלי סיפור של השבחה"},
+ {n:"מימוש עצמי",c:"#6b4fa0",who:"בונה תיק נכסים ומורשת",deal:"התחדשות עירונית, יזמות, עסקה בתוך תוכנית רב־שנתית",no:"משקיע מקומות 1–2 (נבהל ונעלם)"}];
+const MASLOW_ENTRY=1100000;
+function maslowOf(d){if(!d)return null;let ns;try{ns=nexScores(d)}catch(e){return null}
+  const P=+d.price||0,cf=ns.cf?ns.cf.v:null,pr=ns.pr?ns.pr.v:null,z=typeof hotZone==="function"?hotZone(d):null,ur=d.kind==="ur"||!!(z&&z.id);
+  const vadd=!!(d.r_reno||d.r_rights||d.split),why=[];let f,also=0;
+  if(ur){f=5;why.push("התחדשות עירונית");if(pr!=null&&pr>=75)also=4}
+  else if((pr!=null&&pr>=75)||vadd){f=4;why.push(pr!=null&&pr>=75?"קנייה בחסר "+pr:"השבחה");if(cf!=null&&cf>=70)also=2}
+  else if(cf!=null&&cf>=90&&P>0&&P<=MASLOW_ENTRY){f=1;why.push("מחיר כניסה נמוך","השכירות מכסה את ההחזר");also=2}
+  else if(cf!=null&&cf>=70){f=2;why.push("נכס מניב, תזרים "+cf)}
+  else{f=3;why.push("עסקה שצריך ללוות צעד צעד")}
+  return {f,also,why}}
+function maslowTag(d,big){if(document.body.classList.contains("shop")||document.body.classList.contains("client"))return "";const m=maslowOf(d);if(!m)return "";const F=MASLOW[m.f];
+  const t=`קומה ${m.f} · ${F.n}${m.also?` (גם ${m.also})`:""}`;
+  return big?`<div class="msl" style="--mc:${F.c}"><b>${m.f}</b><div><strong>פירמידת מאסלו: קומה ${m.f} · ${F.n}${m.also?` <small>(מתאימה גם לקומה ${m.also} · ${MASLOW[m.also].n})</small>`:""}</strong><span>למי להציע: ${esc(F.who)}. ${esc(F.deal)}.</span><span class="hint" style="margin:0">לא להציע: ${esc(F.no)} · למה: ${esc(m.why.join(", "))}</span></div></div>`
+   :`<span class="tag msl-t" style="background:${F.c};border-color:${F.c};color:#fff" title="${esc(F.who)}">${esc(t)}</span>`}
+window.__v108={maslowOf};
 const needsReview=k=>!isOwner&&!cap(k==="inv"?"selfInv":"selfDeal")&&!(k!=="inv"&&me&&selfIds.has(me));window.__perm={needsReview:k=>needsReview(k),canApprove:x=>canApprove(x),setBlocked:(a,b)=>setBlocked(a,b)};
 const canApprove=x=>!!me&&x.ownerId!==me&&(isOwner||cap("apprAll")||(cap("apprTeam")&&mentorOf(x.ownerId)===me));
 const isPend=x=>isRev(x)||isOff(x);const isWait=x=>x.review==="pending";
@@ -2530,7 +2559,7 @@ document.addEventListener("click",e=>{const v=e.target.closest("[data-vmode]");i
 function dealCard(x){
   const b=plan(x),s=score(x),best=b.sc.reduce((a,c)=>!a||c.roe>a.roe?c:a,null),kn=(KINDS.find(k=>k[0]===x.kind)||[,""])[1];
   const ph="";
-  return `<button class="card" data-deal="${esc(x.id)}"><div class="ph${clgCls(x)}" style="${ph}">${clg(x)}<span class="tag">${esc(kn)}</span><span class="tag">${esc((ATYPES.find(t=>t[0]===x.assetType)||[,"דירה בבניין דירות"])[1])}</span>${s.ns&&(s.ns.ur||s.ns.pr||s.ns.cf)?[["התחדשות",s.ns.ur],["קנייה בחסר",s.ns.pr],["תזרים",s.ns.cf]].filter(q=>q[1]).map(q=>`<span class="tag ${nsVerdict(q[1].v)[2]}">${q[0]} ${q[1].v}</span>`).join(""):`<span class="tag ${s.v[2]}">ציון ${s.total} · ${s.v[0]}</span>`}</div>
+  return `<button class="card" data-deal="${esc(x.id)}"><div class="ph${clgCls(x)}" style="${ph}">${clg(x)}<span class="tag">${esc(kn)}</span><span class="tag">${esc((ATYPES.find(t=>t[0]===x.assetType)||[,"דירה בבניין דירות"])[1])}</span>${s.ns&&(s.ns.ur||s.ns.pr||s.ns.cf)?[["התחדשות",s.ns.ur],["קנייה בחסר",s.ns.pr],["תזרים",s.ns.cf]].filter(q=>q[1]).map(q=>`<span class="tag ${nsVerdict(q[1].v)[2]}">${q[0]} ${q[1].v}</span>`).join("")+maslowTag(x):`<span class="tag ${s.v[2]}">ציון ${s.total} · ${s.v[0]}</span>`}</div>
   <div class="bd"><h3>${esc(x.address)}, ${esc(x.city)}</h3><div class="row" style="gap:6px">${x.incomplete?'<span class="tag gold">'+(x.src==="wa"?"בבדיקה":"תוכנית בהשלמה")+'</span>':""}${srcTag(x)}${pendTag(x)}${isTrack(x)&&+x.price?(()=>{const t=targetInfo(x);return t.use?`<span class="tag ${t.hit?"ok":""}">${t.hit?"הגיע למחיר המטרה":"מטרה "+ils(t.use)}</span>`:""})():""}${x.approved?'<span class="tag gold">אושר בשיטת נקסוס</span>':""}${flowTag(x)}${(()=>{const p=x.ownerId===me&&nxProfit(x,myFin[x.id]);return p?`<span class="tag gold">רווח נקסוס ${sgn(p.profit)}</span>`:""})()}${extraTags(x)}${agrTag(x)}${docTag(x)}<span class="tag">${esc(stLabel(x))}</span>${x.visibility&&x.visibility!=="brokers"?'<span class="tag ok">גלוי לחיצוניים</span>':""}<span class="tag">${esc(agentOf(x))}</span></div>
   <div class="nums"><span>מחיר<b>${ils(x.price)}</b></span><span>הון עצמי<b>${ils(b.equity)}</b></span><span>תשואה על ההון<b>${best?pct(best.roe):"–"}</b>${best?`<small style="display:block;font-size:11px">${pct(best.annual)} לשנה</small>`:""}</span></div></div></button>`;
 }
