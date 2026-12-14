@@ -1130,6 +1130,7 @@ nav button{white-space:nowrap;flex:0 0 auto;padding:6px 12px;min-height:36px}
 .msl>b{flex:0 0 auto;width:40px;height:40px;border-radius:50%;background:var(--mc);color:#fff;display:grid;place-items:center;font-size:20px}
 .msl>div{display:grid;gap:3px;font-size:14px;line-height:1.45}
 .msl small{font-weight:400;opacity:.85}
+.dqa{position:sticky;bottom:12px;z-index:30;display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--g2);border:2px solid var(--gold);border-radius:14px;padding:10px 14px;margin-top:14px;box-shadow:0 6px 24px rgba(0,0,0,.35)}.dqa span{flex:1 1 220px}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap">
 
@@ -1386,7 +1387,7 @@ const F=[
  ["lawyer","שכר טרחת עו״ד (₪)","num",7000],["reno","שיפוץ והשבחה (₪)","num",0],
  ["nexusFee","ליווי נקסוס (₪)","num",0],["advisor","ייעוץ משכנתא (₪)","num",0],
  ["otherName","סעיף נוסף","text",""],["other","סכום הסעיף (₪)","num",0],
- ["taxKind","מס רכישה","select","none",[["none","ללא מס רכישה"],["single","לפי דירה יחידה"],["extra","לפי דירה נוספת"],["manual","סכום ידני"]]],["taxManual","מס רכישה ידני (₪)","num",0],
+ ["taxKind","מס רכישה","select","none",[["none","ללא מס רכישה"],["single","לפי דירה יחידה"],["extra","לפי דירה נוספת"],["manual","סכום ידני"]]],["taxManual","מס רכישה ידני (₪)","num",0],["aptKind","סוג הדירה למשקיע (לחישוב מס שבח)","select","single",[["single","דירה יחידה"],["second","דירה שנייה / נוספת"],["replace","דירה חליפית (משפר דיור)"],["manual","אחוז ידני"]]],
  {h:"עסקאות השוואה ושווי (רשות המיסים)",open:1},
  ["propSqm","שטח הנכס (מ״ר)","num",0,null,0,"בקרקע: שטח המגרש. עסקאות ההשוואה צריכות להיות מאותו סוג נכס"],["cond","מצב הדירה","select","standard",[["standard","מצב סביר"],["renovated","משופצת"],["fix","לשיפוץ"]]],
  ["split","דירה מחולקת","check",false],
@@ -1408,7 +1409,7 @@ const F=[
  ["s2p","תרחיש ב׳: מחיר מכירה (₪)","num",1280000],["s2b","תרחיש ב׳: תיווך במכירה (₪)","num",0],
  ["s3n","תרחיש ג׳: שם (לא חובה)","text",""],["s3m","תרחיש ג׳: חודש מכירה","num",0],
  ["s3p","תרחיש ג׳: מחיר מכירה (₪)","num",0],["s3b","תרחיש ג׳: תיווך במכירה (₪)","num",0],
- ["saleLawyer","עו״ד במכירה (₪)","num",5000],["taxRate","מס על הרווח בתרחיש (%)","num",25],
+ ["saleLawyer","עו״ד במכירה (₪)","num",5000],["taxRate","מס שבח ידני (%) · רק כשבוחרים ״אחוז ידני״","num",25],
  ["assume","הנחות והערות (שורה לכל הערה)","area","משכנתא 75% ממחיר הדירה ל־30 שנה, ריבית קבועה 4.6%, לוח שפיצר, נפרעת במלואה במכירה. הון עצמי 300,000 ₪. ללא מס רכישה וללא עמלת פירעון מוקדם.\nתיווך 35,000 ₪ + מע״מ, עו״ד ברכישה 7,000 ₪, עו״ד במכירה 5,000 ₪, ללא תיווך במכירה. הדירה מושכרת לאורך כל התקופה ב־3,000 ₪ לחודש (הערכה).\nמס חושב כ־25% מהרווח כתרחיש, ובפועל עשוי להיות שונה. לוחות הזמנים תלויים בוועדה המחוזית. אין באמור הבטחה לתשואה או ייעוץ השקעות.",null,1],
  {h:"עמוד 2 · תמורות ואנליזה"},
  ["aSummary","בקצרה","area","מתחם גן נדיר הוא פרויקט פינוי־בינוי משולב מגורים ומסחר, בין רחוב אצ״ל במערב לרחוב משה שרת במזרח. לפי תוכנית 355-0951137 (ועדה מחוזית), 48 הדירות הקיימות יוחלפו ב־293 דירות חדשות בשני מגדלים. בעל דירה במתחם מקבל בתמורה דירה חדשה וגדולה יותר בבניין חדש, עם ממ״ד, מרפסת, חניה ומחסן.",null,1],
@@ -1440,7 +1441,7 @@ const F=[
 const FIELDS=F.filter(x=>Array.isArray(x));
 const DEFAULTS=Object.fromEntries(FIELDS.map(f=>[f[0],f[3]]));
 const BLANK=Object.fromEntries(FIELDS.map(f=>[f[0],f[2]==="num"?0:f[2]==="check"?false:f[2]==="select"?f[4][0][0]:""]));
-Object.assign(BLANK,{visibility:"brokers",marketSrc:"יד 2",kind:"yield",yearsDel:7,track:"private_strong",indexation:"full",status:"have",ltv:75,rate:4.6,term:30,taxKind:"single",taxRate:25,saleLawyer:5000,periods:"12, 18, 24",stage:"0",s1n:"תרחיש בסיס",agentPhone:"050-6667830",brokerVat:true});
+Object.assign(BLANK,{visibility:"brokers",marketSrc:"יד 2",kind:"yield",yearsDel:7,track:"private_strong",indexation:"full",status:"have",ltv:75,rate:4.6,term:30,taxKind:"single",aptKind:"single",taxRate:25,saleLawyer:5000,periods:"12, 18, 24",stage:"0",s1n:"תרחיש בסיס",agentPhone:"050-6667830",brokerVat:true});
 
 function fieldHTML(f){
   const [k,l,t,,o,wide,hint,only]=f,id="f-"+k;
@@ -1492,8 +1493,8 @@ function plan(d,o){
     return {m,paid,rentIn,net,bal,interest:paid-(loan-bal),extra:Math.max(0,net-cushion),left:Math.max(0,cushion-net)}};
   const sc=[1,2,3].map(i=>({n:d["s"+i+"n"]||["תרחיש א׳","תרחיש ב׳","תרחיש ג׳"][i-1],m:d["s"+i+"m"],p:d["s"+i+"p"],b:d["s"+i+"b"],L:["א׳","ב׳","ג׳"][i-1]})).filter(s=>s.p>0&&s.m>0).map(s=>{
     const h=hold(s.m),netP=s.p-d.saleLawyer-s.b-h.bal,inv=equity+h.extra,profit=netP+h.left-inv,roe=inv>0?profit/inv:0;
-    const after=profit>0?profit*(1-d.taxRate/100):profit;
-    return {...s,h,netP,inv,profit,roe,annual:roe>-1?(1+roe)**(12/s.m)-1:-1,after,roeAfter:inv>0?after/inv:0};
+    const G=gainTax(d,s,tax,vat),after=profit-G.tax;
+    return {...s,h,netP,inv,profit,roe,annual:roe>-1?(1+roe)**(12/s.m)-1:-1,after,gain:G.gain,gtax:G.tax,gnote:G.note,roeAfter:inv>0?after/inv:0};
   });
   const periods=[...new Set(String(d.periods).split(/[,\s]+/).map(Number).filter(x=>x>0))].slice(0,6);
   return {d,tax,costRows,cost,loan,equity,eqAuto,cushion,P,hold,sc,periods:periods.length?periods:sc.map(s=>s.m)};
@@ -1840,8 +1841,8 @@ function renderPlan(d){
   <h4>עלות ההחזקה עד המכירה</h4>${tbl(["תקופת החזקה","#החזרי משכנתא","#שכירות","#עלות החזקה נטו","#מתוכו ריבית","#הון נוסף מעבר לכרית"],b.periods.map(m=>{const x=b.hold(m);return tr([`${m} חודשים`,x.paid,x.rentIn,x.net,x.interest,x.extra])}).join(""))}
   <p class="note">רוב ההחזר החודשי בשנים הראשונות הוא ריבית. החלק שהוא החזר קרן מקטין את יתרת המשכנתא וחוזר למשקיע במכירה.</p>`;
   if(s.length){
-    h+=`<div class="dg">${s.map(x=>`<div><h4>תרחיש ${x.L}: ${esc(x.n)} · ${ils(x.p)}</h4>${tbl(["","#"],tr(["מחיר מכירה",x.p])+tr(["פחות: עו״ד במכירה *",d.saleLawyer])+(x.b?tr(["פחות: תיווך במכירה",x.b]):"")+tr(["פחות: סילוק יתרת המשכנתא",x.h.bal])+(x.h.left?tr(["ועוד: יתרת כרית ביטחון",x.h.left]):"")+tr(["תמורה נטו למשקיע",x.netP+x.h.left],"hl")+tr(["פחות: סה״כ הון שהושקע",x.inv])+tr(["רווח נקי (ללא מס)",x.profit],"tot")+tr([`רווח אחרי מס ${d.taxRate}%`,x.after]))}</div>`).join("")}</div>
-    <h4>השוואת התרחישים</h4>${tbl(["תרחיש","#מחיר מכירה","#תקופה","#הון שהושקע","#רווח ללא מס","#תשואה על ההון (כוללת)","#על ההון לשנה",`#רווח במס ${d.taxRate}%`,"#תשואה במס"],s.map(x=>tr([`${x.L} – ${esc(x.n)}`,x.p,`${x.m} ח׳`,x.inv,x.profit,pct(x.roe),pct(x.annual),x.after,pct(x.roeAfter)])).join(""))}`;
+    h+=`<div class="dg">${s.map(x=>`<div><h4>תרחיש ${x.L}: ${esc(x.n)} · ${ils(x.p)}</h4>${tbl(["","#"],tr(["מחיר מכירה",x.p])+tr(["פחות: עו״ד במכירה *",d.saleLawyer])+(x.b?tr(["פחות: תיווך במכירה",x.b]):"")+tr(["פחות: סילוק יתרת המשכנתא",x.h.bal])+(x.h.left?tr(["ועוד: יתרת כרית ביטחון",x.h.left]):"")+tr(["תמורה נטו למשקיע",x.netP+x.h.left],"hl")+tr(["פחות: סה״כ הון שהושקע",x.inv])+tr(["רווח נקי (ללא מס)",x.profit],"tot")+tr([`פחות: ${x.gnote}${x.gtax?` (על שבח של ${ils(x.gain)})`:""}`,x.gtax])+tr(["רווח אחרי מס שבח",x.after],"hl"))}</div>`).join("")}</div>
+    <h4>השוואת התרחישים</h4>${tbl(["תרחיש","#מחיר מכירה","#תקופה","#הון שהושקע","#רווח ללא מס","#תשואה על ההון (כוללת)","#על ההון לשנה","#רווח אחרי מס שבח","#תשואה אחרי מס"],s.map(x=>tr([`${x.L} – ${esc(x.n)}`,x.p,`${x.m} ח׳`,x.inv,x.profit,pct(x.roe),pct(x.annual),x.after,pct(x.roeAfter)])).join(""))}`;
     if(s.length>1){const a=s[0],z=s[s.length-1];h+=`<p class="note">ההמתנה ל${esc(z.n)} ${z.profit>=a.profit?"מוסיפה":"מורידה"} ${ils(Math.abs(z.profit-a.profit))} ${z.profit>=a.profit?"לרווח":"מהרווח"} תמורת ${z.m-a.m} חודשי החזקה נוספים ו־${ils(z.inv-a.inv)} הון נוסף.</p>`}
   }
   if(d.kind==="ur")h+=urBlock(d,true);
@@ -1883,7 +1884,7 @@ function renderAnalysis(d){
     if(cc.total&&d.price)h+=`<p class="note">מחיר הרכישה ${ils(d.price)} ${d.price<=cc.total?"נמוך":"גבוה"} ב־${pct(Math.abs(cc.total-d.price)/cc.total)} מהשווי${cc.add?" כולל התוספות":""}. השווי לפי המחיר החציוני למ״ר של עסקאות בשטח ±10 מ״ר מהנכס.${cc.far?` ${cc.far} עסקאות בשטח שונה לא נכללו.`:""}${cc.old?` ${cc.old} עסקאות ישנות משנתיים לא נכללו.`:""}${cc.rng?" עד שיועלה נסח טאבו השטח לא סופי, ולכן השווי מוצג כטווח.":""}</p>`;
   }}
   const sc0=score(d),ns0=sc0.ns;if(ns0&&(ns0.ur||ns0.pr||ns0.cf))h+=`<h4>ציוני נקסוס</h4><div class="kpis">${[ns0.ur&&["ציון התחדשות עירונית",ns0.ur],ns0.pr&&["ציון קנייה בחסר"+(ns0.plus?" · +100 רווח מיידי":""),ns0.pr],ns0.cf&&["ציון תזרים"+(ns0.cfPlus?" · +100":""),ns0.cf]].filter(Boolean).map(([l,x])=>`<div class="kpi"><b>${x.v}</b><span>${esc(l)}</span></div>`).join("")}</div>${[ns0.ur,ns0.pr,ns0.cf].filter(Boolean).map(x=>`<p class="note">${esc(x.how)}</p>`).join("")}`;if(d.hotRec)h+=hotRecHTML(d);h+=`<h4>בדיקות לפי שיטת נקסוס</h4>${tbl(["בדיקה","ממצא"],sc0.c.map(c=>tr([`<b>${esc(c[0])}</b>`,esc(c[3])])).join(""))}`;
-  if(b.sc.length)h+=`<h4>סיכום כלכלי (מתוך התוכנית העסקית)</h4>${tbl(["תרחיש","#מחיר מכירה","#הון שהושקע","#רווח ללא מס","#תשואה",`#במס ${d.taxRate}%`],b.sc.map(x=>tr([`${x.L} – ${esc(x.n)}`,x.p,x.inv,x.profit,pct(x.roe),x.after])).join(""))}`;
+  if(b.sc.length)h+=`<h4>סיכום כלכלי (מתוך התוכנית העסקית)</h4>${tbl(["תרחיש","#מחיר מכירה","#הון שהושקע","#רווח ללא מס","#תשואה","#אחרי מס שבח"],b.sc.map(x=>tr([`${x.L} – ${esc(x.n)}`,x.p,x.inv,x.profit,pct(x.roe),x.after])).join(""))}`;
   const st=plan(d,{s1p:d.s1p*.9,s1m:d.s1m+12,s2p:0,s3p:0}).sc[0],r1=plan(d,{rate:d.rate+1,s2p:0,s3p:0}).sc[0],v0=plan(d,{rent:0,s2p:0,s3p:0}).sc[0];
   if(b.sc.length)h+=`<h4>רגישות: מה קורה לתרחיש ${b.sc[0].L} אם…</h4>${tbl(["מצב","#רווח","#תשואה"],[["התוכנית כמו שהיא",b.sc[0]],["הריבית עולה ב־1%",r1],["הדירה לא מושכרת בכלל",v0],["מחיר מכירה נמוך ב־10% ועיכוב של שנה",st]].filter(x=>x[1]).map(([n,x])=>tr([n,x.profit,pct(x.roe)])).join(""))}`;
   const nt=rows(d.notes);
@@ -2385,8 +2386,27 @@ function invFloorTag(i,sm){const m=invFloor(i);if(!m.f||!MASLOW[m.f])return "";c
 const floorFit=(d,i)=>{const n=invFl(i);if(!n)return 0;const m=maslowOf(d);return m?(m.f===n?2:m.also===n?1:0):0};
 window.__v111={invFloor,floorFit};
 
+/* ---------- v113 (nadav 2026-12-14 08:01): capital gains tax (מס שבח) in the business plan by apartment kind.
+   His rules of thumb: single (default) or replacement apartment held 18+ months → exempt, under 18 months → 25% of the gain;
+   second apartment → 25% of the gain. Gain = sale price − purchase price − purchase tax, brokerage, lawyer, renovation,
+   mortgage advice, Nexus guidance, other costs, sale lawyer and sale brokerage. ---------- */
+const GAINK=[["single","דירה יחידה"],["second","דירה שנייה / נוספת"],["replace","דירה חליפית (משפר דיור)"],["manual","אחוז ידני"]];
+function gainTax(d,s,ptax,vat){const k=d.aptKind||"single",n=v=>+v||0;
+  const ded=n(ptax)+n(d.broker)+n(vat)+n(d.lawyer)+n(d.reno)+n(d.nexusFee)+n(d.advisor)+n(d.other)+n(d.saleLawyer)+n(s.b),gain=Math.max(0,n(s.p)-n(d.price)-ded);
+  let r,note;if(k==="manual"){r=n(d.taxRate)/100;note=`מס שבח ${n(d.taxRate)}% (ידני)`}
+  else if(k==="second"){r=.25;note="מס שבח 25% (דירה שנייה)"}
+  else{const ok=n(s.m)>=18;r=ok?0:.25;note=(k==="replace"?"דירה חליפית":"דירה יחידה")+(ok?": פטור ממס שבח (מעל 18 חודשים)":": מס שבח 25% (פחות מ־18 חודשים)")}
+  return {gain,ded,rate:r,tax:gain*r,note}}
+function gainAssume(d){const k=d.aptKind||"single",dd="מהרווח אחרי הוצאות (מס רכישה, תיווך, עו״ד, שיפוץ, ייעוץ משכנתא, ליווי)";
+  return (k==="manual"?`מס שבח חושב כ־${+d.taxRate||0}% ${dd}`:k==="second"?`מס שבח: דירה שנייה, 25% ${dd}`:`מס שבח: ${k==="replace"?"דירה חליפית":"דירה יחידה"}, פטור כשמוכרים אחרי 18 חודשים ומעלה, אחרת 25% ${dd}`)+". הערכה בלבד, ובפועל עשוי להיות שונה."}
+/* quick mentor approval bar on a pending deal (nadav 08:01) */
+function quickApprove(x){const v=$("v-deal");let q=$("d-qa");const need=!!x&&isWait(x)&&canApprove(x);if(!need){if(q)q.remove();return}if(!v)return;
+  if(!q){q=document.createElement("div");q.id="d-qa";q.className="dqa"}v.append(q);
+  q.innerHTML=`<span><b>ממתינה לאישור מנטור.</b> קראת את התוכנית העסקית? אפשר לאשר מכאן.</span><button class="btn" type="button" data-approve="deals|${esc(x.id)}">✓ אישור מהיר</button><button class="btn ghost" type="button" data-return="deals|${esc(x.id)}">החזרה לתיקון</button>`}
+window.__v113={gainTax,quickApprove,plan:(d,o)=>plan(d,o)};
+
 const needsReview=k=>!isOwner&&!cap(k==="inv"?"selfInv":"selfDeal")&&!(k!=="inv"&&me&&selfIds.has(me));window.__perm={needsReview:k=>needsReview(k),canApprove:x=>canApprove(x),setBlocked:(a,b)=>setBlocked(a,b)};
-const canApprove=x=>!!me&&x.ownerId!==me&&(isOwner||cap("apprAll")||(cap("apprTeam")&&mentorOf(x.ownerId)===me));
+const canApprove=x=>!!me&&(x.ownerId===me?!needsReview(x.alias!==undefined&&x.address===undefined?"inv":"deal"):(isOwner||cap("apprAll")||(cap("apprTeam")&&mentorOf(x.ownerId)===me)));
 const isPend=x=>isRev(x)||isOff(x);const isWait=x=>x.review==="pending";
 const seePend=x=>!isPend(x)||x.ownerId===me||canApprove(x);
 const isWatch=d=>!!d.watch;
@@ -2457,7 +2477,7 @@ function renderRev(x){const el=$("d-rev");if(!el)return;let h="";
     h+=`<div class="panel" style="margin-bottom:12px;border-color:${fix?"var(--bad)":"var(--gold)"}"><b style="color:${fix?"var(--bad)":"var(--gold2)"}">${x.review==="rejected"?"נדחה":x.review==="draft"?"טיוטה":fix?"נדרשת השלמה":x.src==="wa"?"טיוטה למעקב מווטסאפ · ממתינה לאישור המנטור":"ממתין לאישור המנטור"}</b>${fix&&x.reviewNote?`<p style="margin:6px 0">${esc(x.reviewBy||"המנטור")}: ${esc(x.reviewNote)}</p>`:""}<p class="hint" style="margin:4px 0 0">${fix?"מתקנים ב״להשלמת התוכנית״ או בעריכה ושומרים, והעסקה חוזרת לאישור המנטור.":"עד האישור העסקה גלויה רק לסוכן, למנטור ולהנהלה. אין פרסום ואין התאמות."}</p>${!fix&&canApprove(x)?`<div class="row" style="gap:6px;margin-top:8px"><button class="btn" type="button" data-approve="deals|${esc(x.id)}">אישור</button><button class="btn ghost" type="button" data-return="deals|${esc(x.id)}">החזרה לתיקון</button><button class="btn ghost" type="button" data-rv="reject|deals|${esc(x.id)}">דחייה</button><button class="btn ghost" type="button" data-ddel="deals|${esc(x.id)}">מחיקה</button></div>`:(fix||x.review==="draft")&&x.ownerId===me?`<div class="row" style="gap:6px;margin-top:8px"><button class="btn" type="button" data-submit="deals|${esc(x.id)}">${needsReview("deal")?"שליחה מחדש לאישור":"אישור והפעלה"}</button></div>`:""}</div>`}
   for(const c of changes.filter(c=>c.dealId===x.id&&c.status==="pending"))h+=changeCard(c,x);
   const past=(x.changeLog||[]).slice(-3).reverse();if(past.length)h+=`<details class="panel" style="margin-bottom:12px"><summary style="cursor:pointer;color:var(--gold2);font-weight:700">שינויים שאושרו (${(x.changeLog||[]).length})</summary>${past.map(l=>`<p class="hint" style="margin:6px 0 0">${new Date(l.at).toLocaleString("he-IL",{dateStyle:"short",timeStyle:"short"})} · ${Object.keys(l.fields||{}).map(k=>`${esc(fLabel(k))}: ${esc(fVal(k,(l.before||{})[k]))} ← ${esc(fVal(k,l.fields[k]))}`).join(", ")} · ביקש ${esc(l.byName||"")}, אישר ${esc(l.okByName||"")}</p>`).join("")}</details>`;
-  el.innerHTML=h}
+  el.innerHTML=h;try{quickApprove(x)}catch(e){}}
 function reMatch(){const el=$("v-match");if(!el||el.hidden)return;const h=location.hash.match(/^#m-(.+)$/);if(h&&matchesAll.length)openMatch(h[1],true)}
 function openMatch(id,keep){const m=matchesAll.find(z=>z.id===id),el=$("v-match");if(!el)return;
   if(!m){el.innerHTML=`<div class="empty">ההתאמה לא נמצאה, או שעוד נטענת.</div>`;if(!keep)show("match");return}
@@ -2599,7 +2619,7 @@ document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.c
 function fits(deal,inv){
   if(inv.incomplete)return {ok:false,rank:0,why:["לקוח בבדיקה: ממתין להשלמת הפרטים"],need:0};
   const tk=inv.taxKind==="extra"?"extra":"single";
-  const b=plan(deal,{taxKind:deal.taxKind==="manual"||deal.taxKind==="none"?deal.taxKind:tk});
+  const b=plan(deal,{taxKind:deal.taxKind==="manual"||deal.taxKind==="none"?deal.taxKind:tk,aptKind:deal.aptKind==="manual"?"manual":inv.taxKind==="extra"?"second":inv.taxKind==="upgrade"?"replace":"single"});
   const need=inv.cash?b.cost:b.cost-b.loan,why=[];let ok=true;if(inv.cash)why.push("קונה במזומן");
   const lA=inv.loanOk?(+inv.loanAmt||0):0,eqT=(+inv.equity||0)+lA;if(lA)why.push(`כולל הלוואה משלימה ${ils(lA)}${inv.loanBank?" ("+inv.loanBank+")":""}`);else if(+inv.loanAmt)why.push("הלוואה משלימה בלי אישור לא נספרת");
   if(inv.needLoan&&!inv.loanOk&&!inv.cash)why.push("המימון בהמתנה: חסר אישור להלוואה המשלימה");if(eqT<need){ok=false;why.push(`חסר ${ils(need-eqT)} הון`)}else why.push(`ההון מכסה (נדרש ${ils(need)})`);
@@ -2989,7 +3009,7 @@ function autoGen(d){if(!String(d.address||"").trim())return{};const a=`${d.addre
   g.assume=[d.ltv?`משכנתא ${d.ltv}% ממחיר הדירה ל־${d.term} שנה, ריבית ${d.rate}%, לוח שפיצר, נפרעת במלואה במכירה.`:"ללא משכנתא.",d.equity?`הון עצמי ${fmt(d.equity)} ₪.`:"",tax?tax+".":"",
     [d.broker?`תיווך ${fmt(d.broker)} ₪${d.brokerVat?" + מע״מ":""}`:"",d.lawyer?`עו״ד ברכישה ${fmt(d.lawyer)} ₪`:"",d.saleLawyer?`עו״ד במכירה ${fmt(d.saleLawyer)} ₪`:""].filter(Boolean).join(", ")+".",
     d.rent?`הדירה מושכרת ב־${fmt(d.rent)} ₪ לחודש (הערכה)${d.rentStart?` החל מחודש ${d.rentStart}`:""}.`:"",
-    d.taxRate?`מס חושב כ־${d.taxRate}% מהרווח כתרחיש, ובפועל עשוי להיות שונה.`:"",(d.kind==="ur"?"לוחות הזמנים תלויים בוועדות התכנון. ":"")+"אין באמור הבטחה לתשואה או ייעוץ השקעות."].filter(x=>x&&x!==".").join("\n");
+    gainAssume(d),(d.kind==="ur"?"לוחות הזמנים תלויים בוועדות התכנון. ":"")+"אין באמור הבטחה לתשואה או ייעוץ השקעות."].filter(x=>x&&x!==".").join("\n");
   if(d.kind==="ur"){
     g.aSummary=(z?`${z.name} הוא פרויקט פינוי־בינוי ב${z.city}${z.hood?`, שכונת ${z.hood}`:""}.`:`הנכס נמצא בפרויקט התחדשות עירונית ב${d.city||"עיר"}.`)+(z&&z.planNo?` לפי תוכנית ${z.planNo}`:"")+(d.existing&&d.newUnits?`${z&&z.planNo?",":""} ${fmt(d.existing)} הדירות הקיימות יוחלפו ב־${fmt(d.newUnits)} דירות חדשות (מכפיל ${mult}).`:z&&z.planNo?".":"")+" בעל דירה במתחם מקבל בתמורה דירה חדשה וגדולה יותר בבניין חדש, עם ממ״ד, מרפסת, חניה ומחסן.";
     g.consider=[`הדירה הנוכחית | ${at} ב${a}${z?`, בתוך ${z.name}`:""}`,"הדירה החדשה | דירה חדשה בבניין שייבנה במתחם",`תוספת שטח * | כ־${d.addSqm||25} מ״ר מעל שטח הדירה הנוכחית, כמקובל בפרויקטים דומים`,"ממ״ד ומרפסת | ממ״ד בדירה ומרפסת שמש, כלולים בתוספת השטח","חניה | חניה לפי תקן התוכנית","מחסן | לפי התוכנית והסכם הפינוי־בינוי","בתקופת הבנייה | שכר דירה, ערבויות ומפרט טכני, כמקובל בהסכמי פינוי־בינוי"].join("\n");
