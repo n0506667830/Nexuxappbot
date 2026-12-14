@@ -1119,6 +1119,11 @@ nav button{white-space:nowrap;flex:0 0 auto;padding:6px 12px;min-height:36px}
 .ccfg input,.ccfg textarea{width:100%;box-sizing:border-box}
 .ccfg .w{grid-column:1/-1}
 .ccfg .sum{font-size:13px;margin:0}
+/* v104: comps status line */
+.cst{flex-basis:100%;width:100%;margin:6px 0 0;padding:8px 10px;border-radius:10px;font-size:14px;line-height:1.5;border:1px solid var(--line,#3a4540)}
+.cst-wait{border-color:var(--gold2,#A9643A)}
+.cst-ok{border-color:var(--ok,#5a8f6a)}
+.cst-none{border-color:var(--bad,#b5543c)}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap">
 
@@ -2305,8 +2310,9 @@ function compsDealPanel(x,act){
     $("dc-x").onclick=()=>p.remove();
     $("dc-go").onclick=async()=>{const cfg=compsCfgRead("dc");if(!cfg.streets){$("dc-msg").textContent="צריך לפחות רחוב אחד.";$("dc-streets").focus();return}
       if(cfg.sqmMin&&cfg.sqmMax&&cfg.sqmMin>cfg.sqmMax){$("dc-msg").textContent="הגודל המינימלי גדול מהמקסימלי.";return}
-      $("dc-go").disabled=true;try{await db.collection("deals").doc(x.id).update({compsCfg:cfg,compsReq:{at:Date.now(),by:myName(),cfg}});x.compsCfg=cfg;x.compsReq={at:Date.now(),cfg};p.remove();b.textContent="⏳ המשיכה מרשות המיסים בתור · עדכון הגדרות";toast("הבקשה נשלחה. העסקאות והשווי יתעדכנו כאן אוטומטית")}catch(e){$("dc-go").disabled=false;$("dc-msg").textContent="הבקשה נכשלה"+(errTxt(e)?": "+errTxt(e):".")}}};
+      $("dc-go").disabled=true;try{await db.collection("deals").doc(x.id).update({compsCfg:cfg,compsReq:{at:Date.now(),by:myName(),cfg}});x.compsCfg=cfg;x.compsReq={at:Date.now(),cfg};p.remove();b.textContent="⏳ המשיכה מרשות המיסים בתור · עדכון הגדרות";if(b.isConnected){const o=$("d-cst");if(o)o.remove();const st=compsStatusEl(x);if(st)b.after(st)}toast("הבקשה נשלחה. הריצה הבאה בסביבות "+hhmm(compsNext(Date.now())))}catch(e){$("dc-go").disabled=false;$("dc-msg").textContent="הבקשה נכשלה"+(errTxt(e)?": "+errTxt(e):".")}}};
   act.append(b);
+  {const st=compsStatusEl(x);if(st)act.append(st)}
   if(x.compsCfg){const s=document.createElement("p");s.className="hint sum";s.style.cssText="flex-basis:100%;margin:4px 0 0";s.textContent="הגדרות משיכה: "+compsCfgSum(x.compsCfg);act.append(s)}
 }
 /* business plan builder */
@@ -2316,6 +2322,22 @@ function renderBComps(){const box=$("b-comps");if(!box)return;const x=editingId?
   $("bc-on").onchange=()=>{$("bc-body").hidden=!$("bc-on").checked;if($("bc-on").checked){const f=readForm(),df=compsCfgDef(f);for(const k of ["streets","nums","sqmMin","sqmMax"]){const e=$("bc-"+k);if(e&&!e.value&&df[k])e.value=df[k]}}}}
 function bCompsRead(){const on=$("bc-on");if(!on)return null;const cfg=compsCfgRead("bc"),df=compsCfgDef(readForm());for(const k of ["streets","nums","sqmMin","sqmMax"])if(!cfg[k]&&df[k])cfg[k]=df[k];return {go:on.checked,cfg}}
 window.__v103={appConfirm,numIn,compsCfgRead,bCompsRead,addrParts};
+/* ---------- v104 (nadav 2026-12-14): clear status of the Tax Authority pull, so nobody is left guessing.
+   The pull runs through the hourly comps run (minute 15). Queued -> "בתור" + next run time; done -> how many deals came in;
+   nothing found -> the bot's note (a comps text with no deal rows). ---------- */
+const COMPS_MIN=15;
+function compsNext(at){const d=new Date(Math.max(at||0,Date.now()));const n=new Date(d);n.setSeconds(0,0);n.setMinutes(COMPS_MIN);if(n<=d)n.setHours(n.getHours()+1);return n}
+const hhmm=t=>new Date(t).toLocaleTimeString("he-IL",{hour:"2-digit",minute:"2-digit"});
+function compsStatus(x){if(!x)return null;
+  if(x.compsReq){const at=x.compsReq.at||Date.now(),nx=compsNext(at),late=Date.now()-nx>20*60e3;
+    return {k:"wait",t:`⏳ הבקשה למשיכה מרשות המיסים התקבלה (${hhmm(at)}). המשיכה רצה פעם בשעה, ${late?"והיא תיכנס בריצה הקרובה":"הריצה הבאה בסביבות "+hhmm(nx)}. העסקאות והשווי ייכנסו לכאן ולתוכנית העסקית לבד.`}}
+  if(x.compsAt||x.comps){const rows=parseComps(x.comps).length,when=x.compsAt?new Date(x.compsAt).toLocaleDateString("he-IL")+" "+hhmm(x.compsAt):"";
+    if(rows)return {k:"ok",t:`✓ נמשכו ${rows} עסקאות מרשות המיסים${when?" ("+when+")":""}. הן מופיעות בלשונית האנליזה.`};
+    const note=String(x.comps||"").split("\n").map(s=>s.trim()).filter(Boolean)[0]||"לא נמצאו עסקאות לפי ההגדרות.";
+    return {k:"none",t:`⚠ ${note} אפשר להרחיב את הגדרות המשיכה (גודל או מחיר) ולשלוח שוב.`}}
+  return null}
+function compsStatusEl(x){const s=compsStatus(x);if(!s)return null;const p=document.createElement("p");p.className="cst cst-"+s.k;p.id="d-cst";p.textContent=s.t;return p}
+window.__v104={compsStatus,compsNext};
 const needsReview=k=>!isOwner&&!cap(k==="inv"?"selfInv":"selfDeal")&&!(k!=="inv"&&me&&selfIds.has(me));window.__perm={needsReview:k=>needsReview(k),canApprove:x=>canApprove(x),setBlocked:(a,b)=>setBlocked(a,b)};
 const canApprove=x=>!!me&&x.ownerId!==me&&(isOwner||cap("apprAll")||(cap("apprTeam")&&mentorOf(x.ownerId)===me));
 const isPend=x=>isRev(x)||isOff(x);const isWait=x=>x.review==="pending";
@@ -2941,7 +2963,7 @@ function autoFill(){try{if(!$("f-address"))return;const addr=$("f-address").valu
 function autoReset(){autoV={};autoZ=null;autoZaddr=""}
 let pv;$("bform").addEventListener("input",e=>{if(["f-kind","f-agreement","f-status"].includes(e.target.id))applyKind();if(["f-address","f-city","f-subject"].includes(e.target.id))zHint();clearTimeout(pv);pv=setTimeout(()=>{if(!AUTOK.includes(e.target.id.slice(2)))autoFill();renderPreview()},250)});
 $("b-reset").onclick=()=>{myVer=null;$("b-watch").hidden=false;autoReset();editingId=null;editingMeta={};photos=[];docs={};fillForm(BLANK);$("b-title").textContent="תוכנית עסקית חדשה";$("b-save").textContent="פרסום לחדר העסקאות";$("b-watch").textContent="שמירה למעקב (בלי פרסום)";renderPreview()};
-async function bSaveAsk(watch){const f=readForm();if(!myVer&&f.address&&f.city&&!await appConfirm(watch?"אתה בטוח שאתה רוצה לשמור את התוכנית העסקית במעקב?":editingId?"אתה בטוח שאתה רוצה לשמור את השינויים בתוכנית העסקית?":"אתה בטוח שאתה רוצה לרשום את התוכנית העסקית?","כן"))return;await saveDeal(watch);const m=$("b-msg");if(m&&m.textContent){toast(m.textContent);m.scrollIntoView({behavior:"smooth",block:"center"})}}
+async function bSaveAsk(watch){const f=readForm();if(!myVer&&f.address&&f.city&&!await appConfirm(watch?"אתה בטוח שאתה רוצה לשמור את התוכנית העסקית במעקב?":editingId?"אתה בטוח שאתה רוצה לשמור את השינויים בתוכנית העסקית?":"אתה בטוח שאתה רוצה לרשום את התוכנית העסקית?","כן"))return;const bcq=bCompsRead();await saveDeal(watch);const m=$("b-msg");if(m&&m.textContent){toast(m.textContent);m.scrollIntoView({behavior:"smooth",block:"center"})}else if(bcq&&bcq.go&&!myVer)setTimeout(()=>toast("⏳ המשיכה מרשות המיסים בתור. הריצה הבאה בסביבות "+hhmm(compsNext(Date.now()))+", והעסקאות ייכנסו לתוכנית לבד"),2800)}
 $("b-watch").onclick=()=>bSaveAsk(true);
 $("b-save").onclick=()=>bSaveAsk(false);
 $("b-pick").addEventListener("change",()=>setTimeout(renderBComps,0));$("b-reset").addEventListener("click",()=>setTimeout(renderBComps,0));
