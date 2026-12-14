@@ -1497,7 +1497,7 @@ function plan(d,o){
 function urFair(d){const p=SP[+d.stage]||.35,y=Math.max(0,d.yearsDel),disc=1.05**y,rentPV=y?d.rent*12*(1-1/disc)/.05:0;return rentPV+(p*d.newValue+(1-p)*d.asisValue)/disc}
 /* comparable sales (Tax Authority): last 24 months, the 6 cheapest per sqm, median per sqm -> value, adjusted for condition and split */
 function parseDate(t){let m=String(t).match(/(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{2,4})/);if(m){let y=+m[3];if(y<100)y+=2000;return new Date(y,+m[2]-1,+m[1])}m=String(t).match(/(\d{4})-(\d{1,2})-(\d{1,2})/);return m?new Date(+m[1],+m[2]-1,+m[3]):null}
-function parseComps(text){const out=[];for(const line of String(text||"").split("\n")){const l=line.trim();if(!l)continue;let c;
+function parseComps(text){const out=[];for(const line of String(text||"").split("\n")){const l=line.trim();if(!l||l[0]==="#")continue;let c;
   if(l.includes("|")){const p=l.split("|").map(x=>x.trim()),n=x=>+String(x||"").replace(/[^\d.]/g,"")||0;c={addr:p[0],date:parseDate(p[1]||""),dateTxt:p[1]||"",sqm:n(p[2]),rooms:n(p[3]),price:n(p[4]),note:p[5]||""}}
   else{const dm=l.match(/\d{1,2}[\/.]\d{1,2}[\/.]\d{2,4}|\d{4}-\d{1,2}-\d{1,2}/),rest0=dm?l.replace(dm[0]," "):l,cells=rest0.split(/\t| {2,}/).map(x=>x.trim()).filter(Boolean),ai=cells.length>2?cells.findIndex(x=>/[A-Za-z\u0590-\u05FF]/.test(x)):-1,rest=ai>=0?cells.filter((_,j)=>j!==ai).join(" "):rest0,nums=(rest.match(/\d[\d,]*(?:\.\d+)?/g)||[]).map(x=>+x.replace(/,/g,""));
     const price=Math.max(0,...nums.filter(x=>x>=100000)),sqm=nums.find(x=>x>=15&&x<=500&&x<100000)||0,rooms=nums.find(x=>x>=1&&x<=12&&x!==sqm&&(x*2)%1===0)||0;
@@ -1545,7 +1545,7 @@ function score0(d){
 }
 /* ---------- NEXSUS scores v93 (nadav 2026-12-09): three separate scores (urban renewal, profit, cash flow) + hot buy stamp. Shown to clients too. ---------- */
 const lerpP=(x,pts)=>{if(x<=pts[0][0])return pts[0][1];for(let i=1;i<pts.length;i++){const [a,va]=pts[i-1],[b,vb]=pts[i];if(x<=b)return va+(vb-va)*(x-a)/(b-a)}return pts[pts.length-1][1]};
-const NS_DST=[.2,.3,.6,.75,.9,1];
+const NS_DST=[.1,.2,.4,.8,.92,1];
 function nexScores(d){d={...BLANK,...d};const b=plan(d),P=+d.price||0,q=compsCalc(d),out={ur:null,pr:null,cf:null,plus:false};
   /* profit: the higher of immediate profit (immediate sale value minus price, no taxes or fees) and the business-plan profit */
   const mv=q.total?(q.rng&&!q.manual?(q.lo+q.hi)/2+q.add:q.total):0,imm=mv>0&&P>0?mv-P:null;
@@ -2310,7 +2310,7 @@ function compsDealPanel(x,act){
     $("dc-x").onclick=()=>p.remove();
     $("dc-go").onclick=async()=>{const cfg=compsCfgRead("dc");if(!cfg.streets){$("dc-msg").textContent="צריך לפחות רחוב אחד.";$("dc-streets").focus();return}
       if(cfg.sqmMin&&cfg.sqmMax&&cfg.sqmMin>cfg.sqmMax){$("dc-msg").textContent="הגודל המינימלי גדול מהמקסימלי.";return}
-      $("dc-go").disabled=true;try{await db.collection("deals").doc(x.id).update({compsCfg:cfg,compsReq:{at:Date.now(),by:myName(),cfg}});x.compsCfg=cfg;x.compsReq={at:Date.now(),cfg};p.remove();b.textContent="⏳ המשיכה מרשות המיסים בתור · עדכון הגדרות";if(b.isConnected){const o=$("d-cst");if(o)o.remove();const st=compsStatusEl(x);if(st)b.after(st)}toast("הבקשה נשלחה. הריצה הבאה בסביבות "+hhmm(compsNext(Date.now())))}catch(e){$("dc-go").disabled=false;$("dc-msg").textContent="הבקשה נכשלה"+(errTxt(e)?": "+errTxt(e):".")}}};
+      $("dc-go").disabled=true;try{await db.collection("deals").doc(x.id).update({compsCfg:cfg,compsReq:{at:Date.now(),by:myName(),cfg}});x.compsCfg=cfg;x.compsReq={at:Date.now(),cfg};p.remove();b.textContent="⏳ המשיכה מרשות המיסים בתור · עדכון הגדרות";if(b.isConnected){const o=$("d-cst");if(o)o.remove();const st=compsStatusEl(x);if(st)b.after(st)}toast("⏳ טוען נתונים מרשות המיסים… הריצה הבאה בסביבות "+hhmm(compsNext(Date.now())))}catch(e){$("dc-go").disabled=false;$("dc-msg").textContent="הבקשה נכשלה"+(errTxt(e)?": "+errTxt(e):".")}}};
   act.append(b);
   {const st=compsStatusEl(x);if(st)act.append(st)}
   if(x.compsCfg){const s=document.createElement("p");s.className="hint sum";s.style.cssText="flex-basis:100%;margin:4px 0 0";s.textContent="הגדרות משיכה: "+compsCfgSum(x.compsCfg);act.append(s)}
@@ -2330,10 +2330,10 @@ function compsNext(at){const d=new Date(Math.max(at||0,Date.now()));const n=new 
 const hhmm=t=>new Date(t).toLocaleTimeString("he-IL",{hour:"2-digit",minute:"2-digit"});
 function compsStatus(x){if(!x)return null;
   if(x.compsReq){const at=x.compsReq.at||Date.now(),nx=compsNext(at),late=Date.now()-nx>20*60e3;
-    return {k:"wait",t:`⏳ הבקשה למשיכה מרשות המיסים התקבלה (${hhmm(at)}). המשיכה רצה פעם בשעה, ${late?"והיא תיכנס בריצה הקרובה":"הריצה הבאה בסביבות "+hhmm(nx)}. העסקאות והשווי ייכנסו לכאן ולתוכנית העסקית לבד.`}}
-  if(x.compsAt||x.comps){const rows=parseComps(x.comps).length,when=x.compsAt?new Date(x.compsAt).toLocaleDateString("he-IL")+" "+hhmm(x.compsAt):"";
-    if(rows)return {k:"ok",t:`✓ נמשכו ${rows} עסקאות מרשות המיסים${when?" ("+when+")":""}. הן מופיעות בלשונית האנליזה.`};
-    const note=String(x.comps||"").split("\n").map(s=>s.trim()).filter(Boolean)[0]||"לא נמצאו עסקאות לפי ההגדרות.";
+    return {k:"wait",t:`⏳ טוען נתונים מרשות המיסים… הבקשה התקבלה ב־${hhmm(at)}. ${late?"היא תיכנס בריצה הקרובה":"הריצה הבאה בסביבות "+hhmm(nx)}, והעסקאות והשווי ייכנסו לכאן ולתוכנית העסקית לבד.`}}
+  if(x.compsAt||x.comps){const notes=String(x.comps||"").split("\n").map(s=>s.trim()).filter(s=>s[0]==="#").map(s=>s.replace(/^#+\s*/,"")),rows=parseComps(x.comps).length,when=x.compsAt?new Date(x.compsAt).toLocaleDateString("he-IL")+" "+hhmm(x.compsAt):"";
+    if(rows)return {k:notes.length?"none":"ok",t:`${notes.length?"⚠ "+notes.join(" ")+" ":"✓ "}נמשכו ${rows} עסקאות מרשות המיסים${when?" ("+when+")":""}. הן מופיעות בלשונית האנליזה.`};
+    const note=notes[0]||String(x.comps||"").split("\n").map(s=>s.trim()).filter(Boolean)[0]||"המשיכה רצה, ולא נמצאו דירות שעונות להגדרה.";
     return {k:"none",t:`⚠ ${note} אפשר להרחיב את הגדרות המשיכה (גודל או מחיר) ולשלוח שוב.`}}
   return null}
 function compsStatusEl(x){const s=compsStatus(x);if(!s)return null;const p=document.createElement("p");p.className="cst cst-"+s.k;p.id="d-cst";p.textContent=s.t;return p}
@@ -2717,17 +2717,17 @@ function renderHot(){const box=$("hot-body");if(!box)return;
    Its own screen: it does NOT change the NEXSUS score already shown on deals.
    Connected to: compounds (stage, developer, plan), existing deals (asking price, rent, Tax Authority comps value),
    and the Tax Authority pull (compsReq). Every field can also be typed by hand for deals off the usual track. ---------- */
-const NXC_ST=[[.2,"1 · מתחם מזוהה"],[.3,"2 · החתמות בתהליך"],[.45,"3 · יש רוב דרוש"],[.6,"4 · תוכנית בהליך"],[.75,"5 · תוכנית מאושרת"],[.9,"6 · היתר והריסה"],[1,"7 · לקראת מסירה"]];
-const NXC_ZST={org:.1,plan:.2,sign:.3,review:.6,approved:.75,permit:.9,build:1};
+const NXC_ST=[[.1,"1 · מתחם מזוהה"],[.2,"2 · החתמות בתהליך"],[.3,"3 · יש רוב דרוש"],[.4,"4 · תוכנית בהליך (הופקדה)"],[.8,"5 · תוכנית מאושרת"],[.92,"6 · היתר והריסה"],[1,"7 · לקראת מסירה"]];
+const NXC_ZST={org:.05,plan:.1,sign:.2,review:.4,approved:.8,permit:.92,build:1};
 const NXC_DEV=[[1,"מוכר וחזק"],[.6,"בינוני, עם ניסיון"],[.3,"מקומי וקטן"],[.15,"חברה מארגנת"],[0,"עוד אין יזם"]];
 const NXC_COM=[[1,"מקומית + מחוזית, הוועדה המקומית תומכת"],[.8,"מקומית: פרויקט קטן, היתר מהיר יותר"],[.4,"מחוזית, בלי הסכמה מקומית ברורה"],[.2,"עוד לא ידוע"]];
 const NXC_ADD=["פוטנציאל חלוקה","חצר","זכויות בנייה","הצמדות (חניה, מחסן)"];
 const NXC_COND=[[8,"מחולקת"],[4,"משופצת"],[0,"סבירה"],[-4,"לשיפוץ קל"],[-10,"לשיפוץ מלא"]];
-const NXC_W0={mkt:18,tm:22,rent:10,stage:14,dev:14,com:10,add:3};
-let nxc={zAuto:false,zHow:"",deal:"",zone:"",ask:"",mkt:"",tm:"",rent:"",stage:.45,dev:.6,com:.2,adds:[],cond:0,w:{...NXC_W0},addr:"",city:"",mktAuto:false};
+const NXC_W0={mkt:16,tm:22,rent:8,stage:24,dev:10,com:8,add:3};
+let nxc={zAuto:false,zHow:"",deal:"",zone:"",ask:"",mkt:"",tm:"",rent:"",stage:.3,dev:.6,com:.2,adds:[],cond:0,w:{...NXC_W0},addr:"",city:"",mktAuto:false};
 function nxcScore(c){const cl=x=>Math.max(0,Math.min(1,x)),W=c.w,ask=+c.ask||1,mkt=+c.mkt||0,tm=+c.tm||0,rent=+c.rent||0;
   const d=(mkt-ask)/(mkt||1),u=tm/ask,y=rent*12/ask;
-  const p={mkt:mkt?cl((d+.05)/.15)*W.mkt:0,tm:tm?cl((u-1.1)/.7)*W.tm:0,rent:rent?cl((y-.02)/.02)*W.rent:0,stage:+c.stage*W.stage,dev:+c.dev*W.dev,com:+c.com*W.com,add:c.adds.length*W.add,cond:+c.cond};
+  const p={mkt:mkt?cl((d+.05)/.15)*W.mkt:0,tm:tm?cl((u-1.1)/.7)*W.tm:0,rent:rent?cl((y-.02)/.02)*W.rent:0,stage:+c.stage*W.stage,dev:+c.dev*W.dev,com:(+c.stage>=.8?1:+c.com)*W.com,add:c.adds.length*W.add,cond:+c.cond};
   const t=Math.round(Math.max(0,Math.min(100,Object.values(p).reduce((a,b)=>a+b,0))));
   return {p,t,d,u,y,v:t>=75?["עסקה חזקה","ok"]:t>=55?["לבדוק לעומק","mid"]:["לא עכשיו","bad"]}}
 function nxcFromDeal(x){const q=compsCalc(x),z=hotZone(x);nxc.deal=x.id;nxc.ask=+x.price||"";nxc.rent=+x.rent||"";nxc.addr=x.address||"";nxc.city=x.city||"";
@@ -2963,7 +2963,7 @@ function autoFill(){try{if(!$("f-address"))return;const addr=$("f-address").valu
 function autoReset(){autoV={};autoZ=null;autoZaddr=""}
 let pv;$("bform").addEventListener("input",e=>{if(["f-kind","f-agreement","f-status"].includes(e.target.id))applyKind();if(["f-address","f-city","f-subject"].includes(e.target.id))zHint();clearTimeout(pv);pv=setTimeout(()=>{if(!AUTOK.includes(e.target.id.slice(2)))autoFill();renderPreview()},250)});
 $("b-reset").onclick=()=>{myVer=null;$("b-watch").hidden=false;autoReset();editingId=null;editingMeta={};photos=[];docs={};fillForm(BLANK);$("b-title").textContent="תוכנית עסקית חדשה";$("b-save").textContent="פרסום לחדר העסקאות";$("b-watch").textContent="שמירה למעקב (בלי פרסום)";renderPreview()};
-async function bSaveAsk(watch){const f=readForm();if(!myVer&&f.address&&f.city&&!await appConfirm(watch?"אתה בטוח שאתה רוצה לשמור את התוכנית העסקית במעקב?":editingId?"אתה בטוח שאתה רוצה לשמור את השינויים בתוכנית העסקית?":"אתה בטוח שאתה רוצה לרשום את התוכנית העסקית?","כן"))return;const bcq=bCompsRead();await saveDeal(watch);const m=$("b-msg");if(m&&m.textContent){toast(m.textContent);m.scrollIntoView({behavior:"smooth",block:"center"})}else if(bcq&&bcq.go&&!myVer)setTimeout(()=>toast("⏳ המשיכה מרשות המיסים בתור. הריצה הבאה בסביבות "+hhmm(compsNext(Date.now()))+", והעסקאות ייכנסו לתוכנית לבד"),2800)}
+async function bSaveAsk(watch){const f=readForm();if(!myVer&&f.address&&f.city&&!await appConfirm(watch?"אתה בטוח שאתה רוצה לשמור את התוכנית העסקית במעקב?":editingId?"אתה בטוח שאתה רוצה לשמור את השינויים בתוכנית העסקית?":"אתה בטוח שאתה רוצה לרשום את התוכנית העסקית?","כן"))return;const bcq=bCompsRead();await saveDeal(watch);const m=$("b-msg");if(m&&m.textContent){toast(m.textContent);m.scrollIntoView({behavior:"smooth",block:"center"})}else if(bcq&&bcq.go&&!myVer)setTimeout(()=>toast("⏳ טוען נתונים מרשות המיסים… הריצה הבאה בסביבות "+hhmm(compsNext(Date.now()))+", והעסקאות ייכנסו לתוכנית לבד"),2800)}
 $("b-watch").onclick=()=>bSaveAsk(true);
 $("b-save").onclick=()=>bSaveAsk(false);
 $("b-pick").addEventListener("change",()=>setTimeout(renderBComps,0));$("b-reset").addEventListener("click",()=>setTimeout(renderBComps,0));
