@@ -1124,6 +1124,7 @@ nav button{white-space:nowrap;flex:0 0 auto;padding:6px 12px;min-height:36px}
 .cst-wait{border-color:var(--gold2,#A9643A)}
 .cst-ok{border-color:var(--ok,#5a8f6a)}
 .cst-none{border-color:var(--bad,#b5543c)}
+.nst.nsv-ok{border-color:var(--ok,#5a8f6a)}.nst.nsv-mid{border-color:var(--gold2,#A9643A)}.nst.nsv-bad{border-color:var(--bad,#b5543c)}.nst .nsvd{display:block;font-style:normal;font-size:12px;margin:2px 0}.nst.nsv-ok .nsvd{color:var(--ok,#5a8f6a)}.nst.nsv-mid .nsvd{color:var(--gold2,#A9643A)}.nst.nsv-bad .nsvd{color:var(--bad,#b5543c)}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap">
 
@@ -1418,7 +1419,7 @@ const F=[
  ["docsChecked","בדיקת נכס ומסמכים בוצעה (נסח, היתרים, חובות)","check",false,null,1],
  {h:"נתונים לציון נקסוס",open:1},
  ["asisValue","שווי AS IS של הדירה (₪)","num",0,null,0,"דירות דומות מחוץ למתחמים","ur"],["newValue","שווי דירת התמורה היום (₪)","num",0,null,0,"","ur"],
- ["yearsDel","שנים עד מסירת הדירה החדשה","num",7,null,0,"","ur"],["track","מסלול הפרויקט","select","private_strong",TRACKS,0,"","ur"],
+ ["yearsDel","שנים עד מסירת הדירה החדשה","num",7,null,0,"","ur"],["track","מסלול הפרויקט","select","private_strong",TRACKS,0,"","ur"],["devLevel","חוסן היזם","select","",[["","לפי המתחם והמסלול"],["1","מוכר וחזק"],["0.6","בינוני, עם ניסיון"],["0.3","מקומי וקטן"],["0.15","חברה מארגנת"],["0","עוד אין יזם"]],0,"","ur"],["devProfit","מכפיל הרווח היזמי (מכפיל כמו 1.2, או אחוז כמו 20)","num",0,null,0,"לפי הדו״ח השמאי או תחשיב הכדאיות","ur"],
  ["r_reno","סיבה לעליית ערך: שיפוץ והשבחה","check",false,null,1,"","yield"],["r_rights","סיבה לעליית ערך: תוספת זכויות, תמ״א או פיצול","check",false,null,1,"","yield"],
  ["r_region","סיבה לעליית ערך: פיתוח אזורי או תחבורה","check",false,null,1,"","yield"],["r_distress","סיבה לעליית ערך: מכירה בלחץ, כינוס או ירושה","check",false,null,1,"","yield"],
  ["valueReason","הסיבה לעליית המחיר או לרווח, במילים","area","",null,1,"","yield"],
@@ -1562,16 +1563,16 @@ function nexScores(d){d={...BLANK,...d};const b=plan(d),P=+d.price||0,q=compsCal
     out.cf={v:Math.round(cfPts(net)),net,how:`${b.P>0?`משכנתא ${d.ltv}%: החזר ${ils(Math.round(b.P))} לחודש מול שכירות ${ils(+d.rent||0)}`:`ללא משכנתא · שכירות ${ils(d.rent)}`} · ${net>=0?"תזרים חיובי":"השלמה מהכיס"} של ${ils(Math.round(Math.abs(net)))} לחודש${alt?` · במימון 50%: החזר ${ils(Math.round(alt.pa))}, ציון ${alt.v}`:""}`};out.cfPlus=net>=1000}
   /* urban renewal: the NEXSUS calculator (price vs the new apartment, stage, developer, multiplier), lowered the further away the handover */
   const z=typeof hotZone==="function"?hotZone(d):null;
-  if(d.kind==="ur"||(z&&z.id)){const zs=z&&NXC_ZST[z.stage]!=null?NXC_ZST[z.stage]:null,stage=zs!=null?zs:(NS_DST[+d.stage]??.2),dev=String((z&&z.developer)||d.developer||"").trim()?.6:(d.track==="private_strong"?.6:0);
-    const mk=mv||+d.asisValue||0,r=nxcScore({w:NXC_W0,ask:P||1,mkt:mk,tm:+d.newValue||0,rent:+d.rent||0,stage,dev,com:.2,adds:[],cond:d.cond==="renovated"?4:d.cond==="fix"?-10:d.split?8:0});
+  if(d.kind==="ur"||(z&&z.id)){const zs=z&&NXC_ZST[z.stage]!=null?NXC_ZST[z.stage]:null,stage=zs!=null?zs:(NS_DST[+d.stage]??.2),dev=d.devLevel!==""&&d.devLevel!=null&&isFinite(+d.devLevel)?+d.devLevel:String((z&&z.developer)||d.developer||"").trim()?.6:(d.track==="private_strong"?.6:0),dpv=+d.devProfit||0,devp=dpv>0?(dpv<3?dpv-1:dpv/100):null,bestA=b.sc.reduce((a,s)=>s&&isFinite(s.annual)&&(a==null||s.annual>a)?s.annual:a,null);
+    const mk=mv||+d.asisValue||0,r=nxcScore({w:NXC_W0,ask:P||1,mkt:mk,tm:+d.newValue||0,rent:+d.rent||0,stage,dev,devp,roe:bestA,com:.2,adds:[],cond:d.cond==="renovated"?4:d.cond==="fix"?-10:d.split?8:0});
     const y=+d.yearsDel||0,tf=y>3?1-.3*Math.min(1,(y-3)/7):1,v=Math.round(r.t*tf);
-    out.ur={v,how:[+d.newValue&&P?`מחיר מול שווי דירת התמורה: פי ${(d.newValue/P).toFixed(2)}`:"חסר שווי דירת התמורה",z&&z.name?`מתחם ${z.name}${z.stage?" · "+zStName(z.stage):""}`:`שלב: ${stagesOf(d)[+d.stage]||"–"}`,dev?"יש יזם":"אין יזם רשום",y?`${y} שנים עד המסירה${tf<1?` (‎-${Math.round((1-tf)*100)}%)`:""}`:""].filter(Boolean).join(" · ")}}
+    out.ur={v,how:[+d.newValue&&P?`מחיר מול שווי דירת התמורה: פי ${(d.newValue/P).toFixed(2)}`:"חסר שווי דירת התמורה",z&&z.name?`מתחם ${z.name}${z.stage?" · "+zStName(z.stage):""}`:`שלב: ${stagesOf(d)[+d.stage]||"–"}`,dev?"חוסן יזם "+Math.round(dev*100)+"%":"אין יזם רשום",devp!=null?"רווח יזמי "+Math.round(devp*100)+"%":"רווח יזמי לא הוזן (ניקוד אמצע)",bestA!=null?"תשואה על ההון "+pct(bestA)+" לשנה":"",y?`${y} שנים עד המסירה${tf<1?` (‎-${Math.round((1-tf)*100)}%)`:""}`:""].filter(Boolean).join(" · ")}}
   return out}
 const nsVerdict=t=>t>=75?["המלצת קנייה","v-ok","ok"]:t>=55?["לבדיקה מעמיקה","v-mid","mid"]:["לא מומלץ כרגע","v-bad","bad"];
 /* the headline NEXSUS score = the best of urban renewal and profit; cash flow is always shown on its own */
 function score(d){const o=score0(d),ns=nexScores(d),h=[ns.ur&&ns.ur.v,ns.pr&&ns.pr.v].filter(v=>v!=null&&v!==0||v===0).filter(v=>v!=null);
   if(!ns.ur&&!ns.pr)return {...o,ns,old:true};const total=Math.max(...h);return {...o,total,v:nsVerdict(total),ns}}
-const nsTxt=(s,d)=>{const n=s.ns,a=[];if(n.ur)a.push(`התחדשות עירונית ${n.ur.v}`);if(n.pr)a.push(`רווח ${n.pr.v}${n.plus?" (+100 רווח מיידי)":""}`);if(n.cf)a.push(`תזרים ${n.cf.v}${n.cfPlus?" (+100)":""}`);
+const nsTxt=(s,d)=>{const n=s.ns,a=[];if(n.ur)a.push(`התחדשות עירונית ${n.ur.v}`);if(n.pr)a.push(`קנייה בחסר ${n.pr.v}${n.plus?" (+100 רווח מיידי)":""}`);if(n.cf)a.push(`תזרים ${n.cf.v}${n.cfPlus?" (+100)":""}`);
   return (a.length?`ציוני נקסוס: ${a.join(" · ")}`:`ציון נקסוס: ${s.total}`)+((d&&hotOf(d))?`\n🔥 המלצת קנייה חמה · חתום: ${hotOf(d).sig}, ${hotOf(d).title}`:"")};
 /* hot buy recommendation: only the CEO or a VP signs it */
 const canHotSign=()=>!!me&&(realOwner||["מנכ״ל","סמנכ״ל"].includes(myRank()));
@@ -1580,12 +1581,12 @@ function hotSig(){const pr=profiles[me]||{},ceo=realOwner||pr.rank==="מנכ״ל
 function stampSVG(sz){return `<svg class="nxstamp" viewBox="0 0 120 120" width="${sz||96}" height="${sz||96}" aria-hidden="true"><defs><path id="nxsc" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs><g fill="none" stroke="#A9643A"><circle cx="60" cy="60" r="56" stroke-width="3"/><circle cx="60" cy="60" r="35" stroke-width="1.5"/></g><text font-family="Fog,Georgia,serif" font-size="11" letter-spacing="2.2" fill="#A9643A"><textPath href="#nxsc">HOT BUY · RECOMMENDED · HOT BUY · RECOMMENDED ·</textPath></text><text x="60" y="58" text-anchor="middle" font-family="Fog,Georgia,serif" font-size="15" letter-spacing="1" fill="#1E2724">NEXSUS</text><text x="60" y="74" text-anchor="middle" font-size="11" fill="#A9643A">🔥</text></svg>`}
 function hotRecHTML(d){const r=hotOf(d);if(!r)return "";return `<div class="hotrec"><div class="hotrec-t">🔥 המלצת קנייה חמה</div><div class="hotrec-b">${stampSVG(92)}<div class="hotrec-s"><span class="sigf">${esc(r.sig)}</span><small>${esc(r.title)} · ${new Date(r.at).toLocaleDateString("he-IL")}</small></div></div></div>`}
 function scoreHTML0(d,o){const s=score(d),n=s.ns,kn=(KINDS.find(k=>k[0]===d.kind)||[,""])[1];o=o||{};
-  const tile=(t,x,extra)=>x?`<div class="nst"><span>${t}</span><b>${x.v}</b>${extra||""}<small>${esc(x.how)}</small><div class="tr"><i style="width:${x.v}%"></i></div></div>`:"";
-  const tiles=n.ur||n.pr||n.cf?`<div class="nsts">${tile("ציון התחדשות עירונית",n.ur)}${tile("ציון רווח · קנייה בחסר או מימוש מהיר",n.pr,n.plus?`<em class="nsplus">+100 רווח מיידי</em>`:"")}${tile("ציון תזרים",n.cf,n.cfPlus?`<em class="nsplus">+100 תזרים חיובי</em>`:"")}</div>`:"";
+  const tile=(t,x,extra)=>x?`<div class="nst nsv-${nsVerdict(x.v)[2]}"><span>${t}</span><b>${x.v}</b><em class="nsvd">${nsVerdict(x.v)[0]}</em>${extra||""}<small>${esc(x.how)}</small><div class="tr"><i style="width:${x.v}%"></i></div></div>`:"";
+  const tiles=n.ur||n.pr||n.cf?`<div class="nsts">${tile("ציון התחדשות עירונית",n.ur)}${tile("ציון קנייה בחסר · רווח מהיר",n.pr,n.plus?`<em class="nsplus">+100 רווח מיידי</em>`:"")}${tile("ציון תזרים",n.cf,n.cfPlus?`<em class="nsplus">+100 תזרים חיובי</em>`:"")}</div>`:"";
   const sign=!o.pub&&d.id&&canHotSign()&&deals.some(x=>x.id===d.id)?`<button class="btn ${d.hotRec?"ghost":""}" type="button" data-hotsign="${esc(d.id)}" style="margin-top:8px">${d.hotRec?"ביטול המלצת הקנייה החמה":"🔥 חתימה על המלצת קנייה חמה"}</button>`:"";
-  return `<h2>ציון נקסוס · ${kn}</h2><div class="score"><b>${s.total}</b><span>מתוך 100</span></div><div class="verdict ${s.v[1]}">${s.v[0]}</div>${tiles}${hotRecHTML(d)}${sign}
+  return `<h2>ציוני נקסוס · ${kn}</h2>${tiles||`<div class="score"><b>${s.total}</b><span>מתוך 100</span></div><div class="verdict ${s.v[1]}">${s.v[0]}</div>`}${hotRecHTML(d)}${sign}
   <details class="nsold"><summary>פירוט הבדיקות לפי סוג העסקה</summary><div class="crit">${s.c.map(c=>`<div class="r"><span>${c[0]}</span><b>${Math.round(c[1])}/${c[2]}</b><div class="tr"><i style="width:${c[1]/c[2]*100}%"></i></div><small>${esc(c[3])}</small></div>`).join("")}</div></details>
-  <p class="hint">ציון נקסוס הוא הגבוה מבין ציון ההתחדשות וציון הרווח. 75 ומעלה המלצת קנייה, 55 עד 74 בדיקה מעמיקה. רווח מיידי של ₪100,000 מקבל 95, ו־₪200,000 ומעלה מקבל 100.</p>`}
+  <p class="hint">כל ציון עומד בפני עצמו: התחדשות עירונית, קנייה בחסר ותזרים. 75 ומעלה המלצת קנייה, 55 עד 74 בדיקה מעמיקה. רווח מיידי של ₪100,000 מקבל 95, ו־₪200,000 ומעלה מקבל 100.</p>`}
 document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.closest("[data-hotsign]");if(!b)return;const x=deals.find(d=>d.id===b.dataset.hotsign);if(!x||!canHotSign())return;
   const rec=x.hotRec?null:{...hotSig(),by:me,at:Date.now()};if(rec&&!rec.sig){toast("חסר שם לחתימה בפרופיל");return}b.disabled=true;
   try{if(rec)await db.doc("hot/"+me+"/recs/"+x.id).set({...rec,dealId:x.id});else if(x.hotRec&&x.hotRec.by===me)await db.doc("hot/"+me+"/recs/"+x.id).delete();await db.collection("deals").doc(x.id).update({hotRec:rec,updatedAt:Date.now()});x.hotRec=rec;await syncPublic(x.id,x);toast(rec?"נחתם: המלצת קנייה חמה":"ההמלצה בוטלה");if(curDeal===x.id)openDeal(x.id,true)}catch(err){b.disabled=false;toast("החתימה נכשלה")}});
@@ -1876,7 +1877,7 @@ function renderAnalysis(d){
     if(cc.att&&d.attNote)h+=`<p class="note">פירוט ההצמדות: ${esc(d.attNote)}</p>`;
     if(cc.total&&d.price)h+=`<p class="note">מחיר הרכישה ${ils(d.price)} ${d.price<=cc.total?"נמוך":"גבוה"} ב־${pct(Math.abs(cc.total-d.price)/cc.total)} מהשווי${cc.add?" כולל התוספות":""}. השווי לפי המחיר החציוני למ״ר של עסקאות בשטח ±10 מ״ר מהנכס.${cc.far?` ${cc.far} עסקאות בשטח שונה לא נכללו.`:""}${cc.old?` ${cc.old} עסקאות ישנות משנתיים לא נכללו.`:""}${cc.rng?" עד שיועלה נסח טאבו השטח לא סופי, ולכן השווי מוצג כטווח.":""}</p>`;
   }}
-  const sc0=score(d),ns0=sc0.ns;if(ns0&&(ns0.ur||ns0.pr||ns0.cf))h+=`<h4>ציוני נקסוס</h4><div class="kpis">${[ns0.ur&&["ציון התחדשות עירונית",ns0.ur],ns0.pr&&["ציון רווח"+(ns0.plus?" · +100 רווח מיידי":""),ns0.pr],ns0.cf&&["ציון תזרים"+(ns0.cfPlus?" · +100":""),ns0.cf]].filter(Boolean).map(([l,x])=>`<div class="kpi"><b>${x.v}</b><span>${esc(l)}</span></div>`).join("")}</div>${[ns0.ur,ns0.pr,ns0.cf].filter(Boolean).map(x=>`<p class="note">${esc(x.how)}</p>`).join("")}`;if(d.hotRec)h+=hotRecHTML(d);h+=`<h4>בדיקות לפי שיטת נקסוס</h4>${tbl(["בדיקה","ממצא"],sc0.c.map(c=>tr([`<b>${esc(c[0])}</b>`,esc(c[3])])).join(""))}`;
+  const sc0=score(d),ns0=sc0.ns;if(ns0&&(ns0.ur||ns0.pr||ns0.cf))h+=`<h4>ציוני נקסוס</h4><div class="kpis">${[ns0.ur&&["ציון התחדשות עירונית",ns0.ur],ns0.pr&&["ציון קנייה בחסר"+(ns0.plus?" · +100 רווח מיידי":""),ns0.pr],ns0.cf&&["ציון תזרים"+(ns0.cfPlus?" · +100":""),ns0.cf]].filter(Boolean).map(([l,x])=>`<div class="kpi"><b>${x.v}</b><span>${esc(l)}</span></div>`).join("")}</div>${[ns0.ur,ns0.pr,ns0.cf].filter(Boolean).map(x=>`<p class="note">${esc(x.how)}</p>`).join("")}`;if(d.hotRec)h+=hotRecHTML(d);h+=`<h4>בדיקות לפי שיטת נקסוס</h4>${tbl(["בדיקה","ממצא"],sc0.c.map(c=>tr([`<b>${esc(c[0])}</b>`,esc(c[3])])).join(""))}`;
   if(b.sc.length)h+=`<h4>סיכום כלכלי (מתוך התוכנית העסקית)</h4>${tbl(["תרחיש","#מחיר מכירה","#הון שהושקע","#רווח ללא מס","#תשואה",`#במס ${d.taxRate}%`],b.sc.map(x=>tr([`${x.L} – ${esc(x.n)}`,x.p,x.inv,x.profit,pct(x.roe),x.after])).join(""))}`;
   const st=plan(d,{s1p:d.s1p*.9,s1m:d.s1m+12,s2p:0,s3p:0}).sc[0],r1=plan(d,{rate:d.rate+1,s2p:0,s3p:0}).sc[0],v0=plan(d,{rent:0,s2p:0,s3p:0}).sc[0];
   if(b.sc.length)h+=`<h4>רגישות: מה קורה לתרחיש ${b.sc[0].L} אם…</h4>${tbl(["מצב","#רווח","#תשואה"],[["התוכנית כמו שהיא",b.sc[0]],["הריבית עולה ב־1%",r1],["הדירה לא מושכרת בכלל",v0],["מחיר מכירה נמוך ב־10% ועיכוב של שנה",st]].filter(x=>x[1]).map(([n,x])=>tr([n,x.profit,pct(x.roe)])).join(""))}`;
@@ -2529,7 +2530,7 @@ document.addEventListener("click",e=>{const v=e.target.closest("[data-vmode]");i
 function dealCard(x){
   const b=plan(x),s=score(x),best=b.sc.reduce((a,c)=>!a||c.roe>a.roe?c:a,null),kn=(KINDS.find(k=>k[0]===x.kind)||[,""])[1];
   const ph="";
-  return `<button class="card" data-deal="${esc(x.id)}"><div class="ph${clgCls(x)}" style="${ph}">${clg(x)}<span class="tag">${esc(kn)}</span><span class="tag">${esc((ATYPES.find(t=>t[0]===x.assetType)||[,"דירה בבניין דירות"])[1])}</span><span class="tag ${s.v[2]}">ציון ${s.total} · ${s.v[0]}</span></div>
+  return `<button class="card" data-deal="${esc(x.id)}"><div class="ph${clgCls(x)}" style="${ph}">${clg(x)}<span class="tag">${esc(kn)}</span><span class="tag">${esc((ATYPES.find(t=>t[0]===x.assetType)||[,"דירה בבניין דירות"])[1])}</span>${s.ns&&(s.ns.ur||s.ns.pr||s.ns.cf)?[["התחדשות",s.ns.ur],["קנייה בחסר",s.ns.pr],["תזרים",s.ns.cf]].filter(q=>q[1]).map(q=>`<span class="tag ${nsVerdict(q[1].v)[2]}">${q[0]} ${q[1].v}</span>`).join(""):`<span class="tag ${s.v[2]}">ציון ${s.total} · ${s.v[0]}</span>`}</div>
   <div class="bd"><h3>${esc(x.address)}, ${esc(x.city)}</h3><div class="row" style="gap:6px">${x.incomplete?'<span class="tag gold">'+(x.src==="wa"?"בבדיקה":"תוכנית בהשלמה")+'</span>':""}${srcTag(x)}${pendTag(x)}${isTrack(x)&&+x.price?(()=>{const t=targetInfo(x);return t.use?`<span class="tag ${t.hit?"ok":""}">${t.hit?"הגיע למחיר המטרה":"מטרה "+ils(t.use)}</span>`:""})():""}${x.approved?'<span class="tag gold">אושר בשיטת נקסוס</span>':""}${flowTag(x)}${(()=>{const p=x.ownerId===me&&nxProfit(x,myFin[x.id]);return p?`<span class="tag gold">רווח נקסוס ${sgn(p.profit)}</span>`:""})()}${extraTags(x)}${agrTag(x)}${docTag(x)}<span class="tag">${esc(stLabel(x))}</span>${x.visibility&&x.visibility!=="brokers"?'<span class="tag ok">גלוי לחיצוניים</span>':""}<span class="tag">${esc(agentOf(x))}</span></div>
   <div class="nums"><span>מחיר<b>${ils(x.price)}</b></span><span>הון עצמי<b>${ils(b.equity)}</b></span><span>תשואה על ההון<b>${best?pct(best.roe):"–"}</b>${best?`<small style="display:block;font-size:11px">${pct(best.annual)} לשנה</small>`:""}</span></div></div></button>`;
 }
@@ -2723,11 +2724,11 @@ const NXC_DEV=[[1,"מוכר וחזק"],[.6,"בינוני, עם ניסיון"],[.
 const NXC_COM=[[1,"מקומית + מחוזית, הוועדה המקומית תומכת"],[.8,"מקומית: פרויקט קטן, היתר מהיר יותר"],[.4,"מחוזית, בלי הסכמה מקומית ברורה"],[.2,"עוד לא ידוע"]];
 const NXC_ADD=["פוטנציאל חלוקה","חצר","זכויות בנייה","הצמדות (חניה, מחסן)"];
 const NXC_COND=[[8,"מחולקת"],[4,"משופצת"],[0,"סבירה"],[-4,"לשיפוץ קל"],[-10,"לשיפוץ מלא"]];
-const NXC_W0={mkt:16,tm:22,rent:8,stage:24,dev:10,com:8,add:3};
+const NXC_W0={mkt:12,tm:16,rent:4,stage:22,dev:14,devp:12,roe:14,com:6,add:3};
 let nxc={zAuto:false,zHow:"",deal:"",zone:"",ask:"",mkt:"",tm:"",rent:"",stage:.3,dev:.6,com:.2,adds:[],cond:0,w:{...NXC_W0},addr:"",city:"",mktAuto:false};
 function nxcScore(c){const cl=x=>Math.max(0,Math.min(1,x)),W=c.w,ask=+c.ask||1,mkt=+c.mkt||0,tm=+c.tm||0,rent=+c.rent||0;
-  const d=(mkt-ask)/(mkt||1),u=tm/ask,y=rent*12/ask;
-  const p={mkt:mkt?cl((d+.05)/.15)*W.mkt:0,tm:tm?cl((u-1.1)/.7)*W.tm:0,rent:rent?cl((y-.02)/.02)*W.rent:0,stage:+c.stage*W.stage,dev:+c.dev*W.dev,com:(+c.stage>=.8?1:+c.com)*W.com,add:c.adds.length*W.add,cond:+c.cond};
+  const d=(mkt-ask)/(mkt||1),u=tm/ask,y=rent*12/ask,dpi=c.devp!=null?c.devp:(+c.devpIn>0?(+c.devpIn<3?+c.devpIn-1:+c.devpIn/100):null),roi=c.roe!=null?c.roe:(c.roeIn!==""&&c.roeIn!=null&&isFinite(+c.roeIn)?+c.roeIn/100:null),dp=dpi!=null&&dpi>0?cl((dpi-.10)/.15):.5,ry=roi!=null&&isFinite(roi)?cl((roi-.05)/.20):.5;
+  const p={mkt:mkt?cl((d+.05)/.15)*W.mkt:0,tm:tm?cl((u-1.1)/.7)*W.tm:0,rent:rent?cl((y-.02)/.02)*W.rent:0,stage:+c.stage*W.stage,dev:+c.dev*W.dev,devp:dp*(W.devp||0),roe:ry*(W.roe||0),com:(+c.stage>=.8?1:+c.com)*W.com,add:c.adds.length*W.add,cond:+c.cond};
   const t=Math.round(Math.max(0,Math.min(100,Object.values(p).reduce((a,b)=>a+b,0))));
   return {p,t,d,u,y,v:t>=75?["עסקה חזקה","ok"]:t>=55?["לבדוק לעומק","mid"]:["לא עכשיו","bad"]}}
 function nxcFromDeal(x){const q=compsCalc(x),z=hotZone(x);nxc.deal=x.id;nxc.ask=+x.price||"";nxc.rent=+x.rent||"";nxc.addr=x.address||"";nxc.city=x.city||"";
@@ -2759,6 +2760,8 @@ function renderNxc(){const box=$("nxc-body");if(!box)return;const c=nxc,r=nxcSco
    ${row("rent","שכירות חודשית","בדירה הקיימת",num("nx-rent",c.rent,"₪"))}
    ${row("stage","מיקום בציר הזמן",z?"לפי שלב המתחם, אפשר לשנות":"שלב הפרויקט היום",`<select id="nx-stage">${opt(NXC_ST,c.stage)}</select>`)}
    ${row("dev","יזם","משפיע מאוד",`<select id="nx-dev">${opt(NXC_DEV,c.dev)}</select>`)}
+   ${row("devp","מכפיל הרווח היזמי","מכפיל כמו 1.2 או אחוז כמו 20 · ריק = ניקוד אמצע",`<input id="nx-devp" type="text" inputmode="decimal" value="${esc(c.devpIn||"")}" style="width:7em">`)}
+   ${row("roe","תשואה על ההון לשנה (%)","מהתוכנית העסקית · ריק = ניקוד אמצע",`<input id="nx-roe" type="text" inputmode="decimal" value="${esc(c.roeIn||"")}" style="width:7em">`)}
    ${row("com","ועדה מאשרת","מי בסמכות לאשר את התוכנית",`<select id="nx-com">${opt(NXC_COM,c.com)}</select>`)}
    ${row("add","תוספות","כל תוספת מעלה ערך",`<div class="chk">${NXC_ADD.map(a=>`<label style="display:flex;gap:6px;align-items:center"><input type="checkbox" data-nadd="${esc(a)}"${c.adds.includes(a)?" checked":""}> ${esc(a)}</label>`).join("")}</div>`)}
    ${row("cond","מצב הדירה","מוריד או מעלה ערך וכדאיות",`<select id="nx-cond">${opt(NXC_COND,c.cond)}</select>`)}
@@ -2771,6 +2774,7 @@ function renderNxc(){const box=$("nxc-body");if(!box)return;const c=nxc,r=nxcSco
   const g=id=>$(id),rer=()=>{const a=document.activeElement&&document.activeElement.id;renderNxc();if(a&&$(a)){const e=$(a);e.focus();try{const L=e.value.length;e.setSelectionRange&&e.type!=="number"&&e.setSelectionRange(L,L)}catch(_){}}};
   g("nx-deal").onchange=e=>{const d=[...deals,...watchDeals].find(y=>y.id===e.target.value);if(d)nxcFromDeal(d);else{nxc.deal="";nxc.mktAuto=false}renderNxc()};
   g("nx-zone").onchange=e=>{const q=zones.find(y=>y.id===e.target.value);nxc.zAuto=false;nxc.zMan=true;nxc.zHow="";if(q)nxcFromZone(q);else nxc.zone="";renderNxc()};
+  for(const [id,k] of [["nx-devp","devpIn"],["nx-roe","roeIn"]])if(g(id))g(id).onchange=e=>{nxc[k]=e.target.value.trim();rer()};
   for(const [id,k] of [["nx-ask","ask"],["nx-mkt","mkt"],["nx-tm","tm"],["nx-rent","rent"]])g(id).onchange=e=>{nxc[k]=e.target.value;if(k==="mkt")nxc.mktAuto=false;rer()};
   for(const [id,k] of [["nx-stage","stage"],["nx-dev","dev"],["nx-com","com"],["nx-cond","cond"]])g(id).onchange=e=>{nxc[k]=+e.target.value;rer()};
   box.querySelectorAll("[data-nadd]").forEach(b=>b.onchange=()=>{const a=b.dataset.nadd;nxc.adds=b.checked?[...nxc.adds,a]:nxc.adds.filter(y=>y!==a);rer()});
