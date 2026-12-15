@@ -1291,25 +1291,28 @@ nav button{white-space:nowrap;flex:0 0 auto;padding:6px 12px;min-height:36px}
     <form class="panel" id="mf" onsubmit="return false" style="display:grid;gap:10px">
       <div class="grid2">
         <label class="f">מחיר הנכס (₪)<input id="m-price" type="number" inputmode="numeric" value="1000000" step="10000"></label>
-        <label class="f">סוג הרוכש<select id="m-type"><option value="75">דירה יחידה: עד 75%</option><option value="70">משפר דיור: עד 70%</option><option value="50">דירה נוספת: עד 50%</option></select></label>
-        <label class="f">הון עצמי זמין (₪)<input id="m-eq" type="number" inputmode="numeric" value="300000" step="5000"></label>
-        <label class="f">הוצאות נלוות (₪)<input id="m-side" type="number" inputmode="numeric" value="48300" step="1000"></label>
-        <label class="f">סכום משכנתא מבוקש (₪)<input id="m-loan" type="number" inputmode="numeric" value="750000" step="5000"></label>
+        <label class="f">סוג הרוכש<select id="m-type"><option value="single" data-cap="75">דירה יחידה: עד 75%</option><option value="upgrade" data-cap="70">משפר דיור: עד 70%</option><option value="replace" data-cap="70">דירה חליפית: עד 70%</option><option value="extra" data-cap="50">דירה נוספת / משקיע: עד 50%</option></select></label>
+        <label class="f">אחוז מימון<select id="m-fin"><option value="10">10%</option><option value="15">15%</option><option value="20">20%</option><option value="25">25%</option><option value="30">30%</option><option value="35">35%</option><option value="40">40%</option><option value="45">45%</option><option value="50">50%</option><option value="55">55%</option><option value="60">60%</option><option value="65">65%</option><option value="70">70%</option><option value="75" selected>75%</option></select></label>
+        <label class="f">הון עצמי (₪, מחושב ממחיר הנכס)<input id="m-eq" type="number" readonly tabindex="-1" style="opacity:.8"></label>
+        <label class="f">סכום משכנתא (₪, מחושב אוטומטית)<input id="m-loan" type="number" readonly tabindex="-1" style="opacity:.8"></label>
+        <label class="f">הוצאות נלוות (₪, לא נכללות בהחזר)<input id="m-side" type="number" inputmode="numeric" value="48300" step="1000"></label>
         <label class="f">הכנסה נטו של משק הבית (₪ לחודש)<input id="m-inc" type="number" inputmode="numeric" value="22000" step="500"></label>
       </div>
       <p class="hint" id="m-taxhint"></p>
+      <div class="row" style="gap:8px"><button class="btn" id="m-go" type="button">חישוב</button><button class="btn ghost" id="m-new" type="button">חישוב חדש</button></div>
       <h2 style="margin:8px 0 0">תמהיל המשכנתא</h2>
       <div class="trk"><span class="hdr">מסלול</span><span class="hdr">חלק %</span><span class="hdr">ריבית %</span><span class="hdr">שנים</span></div>
       <div id="m-tracks" style="display:grid;gap:6px"></div>
       <p class="hint">ריביות לדוגמה. מעדכנים לפי הצעת הבנק. במסלולים צמודים החישוב לא כולל את הצמדת המדד.</p>
       <div class="grid2"><label class="f">גרייס על המשכנתא<select id="m-grace"><option value="none">ללא גרייס</option><option value="partial">גרייס חלקי: משלמים רק ריבית</option><option value="full">גרייס מלא: לא משלמים כלום</option></select></label><label class="f">תקופת הגרייס (חודשים)<input id="m-gm" type="number" inputmode="numeric" value="12" min="0" step="1"></label><label class="f">תקופת המשכנתא עם הגרייס<select id="m-gext"><option value="in">ללא שינוי: הגרייס בתוך התקופה</option><option value="ext">הארכה: הגרייס מתווסף לתקופה</option></select></label></div>
       <p class="hint">גרייס חלקי: בתקופת הגרייס משלמים רק ריבית, והקרן לא קטנה. גרייס מלא: לא משלמים כלום, והריבית מצטרפת לקרן. החישוב לפי שיטת הבנקים (כמו בטבלאות הדוגמה של בנק לאומי): אם התקופה לא משתנה, ההחזר אחרי הגרייס עולה. אם מאריכים את התקופה בחודשי הגרייס, ההחזר כמעט לא עולה אבל העלות הכוללת גבוהה יותר.</p>
-      <div class="row" style="justify-content:space-between;margin-top:8px"><h2 style="margin:0">הלוואות משלימות</h2><button class="btn ghost" id="m-fill" type="button">השלמת הפער להלוואה הראשונה</button></div>
+      <div class="row" style="justify-content:space-between;margin-top:8px"><h2 style="margin:0">הלוואות משלימות</h2></div>
+      <p class="hint" style="margin:0">הלוואה משלימה מממנת חלק מההון העצמי, וההחזר שלה נכנס להחזר החודשי.</p>
       <div class="trk l5"><span class="hdr">הלוואה</span><span class="hdr">סכום ₪</span><span class="hdr">ריבית %</span><span class="hdr">שנים</span><span class="hdr">סוג</span></div>
       <div id="m-loans" style="display:grid;gap:6px"></div>
       <p class="hint">בלון: משלמים רק ריבית כל חודש, והקרן נפרעת בסוף התקופה או במכירה.</p>
     </form>
-    <div class="panel">
+    <div class="panel" id="m-res">
       <p style="margin:0;color:var(--mute)">החזר חודשי כולל</p>
       <div class="big" id="m-out">₪0</div>
       <div class="stack" id="m-stack"></div>
@@ -3199,8 +3202,11 @@ $("m-tracks").innerHTML=TR.map((t,i)=>`<div class="trk"><input id="t${i}n" value
 $("m-loans").innerHTML=LN.map((l,i)=>`<div class="trk l5"><input id="l${i}n" value="${l[0]}" placeholder="שם ההלוואה" aria-label="שם הלוואה"><input id="l${i}a" type="number" step="1000" value="${l[1]}" aria-label="סכום"><input id="l${i}r" type="number" step="any" value="${l[2]}" aria-label="ריבית"><input id="l${i}y" type="number" step="any" value="${l[3]}" aria-label="שנים"><select id="l${i}t" aria-label="סוג"><option value="spitzer"${l[4]==="spitzer"?" selected":""}>שפיצר</option><option value="balloon"${l[4]==="balloon"?" selected":""}>בלון</option></select></div>`).join("");
 function mCalc(){
   const v=id=>+$(id).value||0;
-  const price=v("m-price"),cap=+$("m-type").value,eq=v("m-eq"),side=v("m-side"),loan=v("m-loan"),inc=v("m-inc");
-  const kind=cap===50?"extra":"single";$("m-taxhint").textContent=`מס רכישה משוער לפי ${kind==="extra"?"דירה נוספת":"דירה יחידה"}: ${ils(purchaseTax(price,kind))}. כדאי לכלול אותו בהוצאות הנלוות.`;
+  /* v115 (nadav 2026-12-15): equity and loan come from the property price only; side costs are paid in cash and stay out of the monthly payment */
+  const typ=$("m-type"),cap=+typ.selectedOptions[0].dataset.cap,fin=+$("m-fin").value,price=v("m-price"),side=v("m-side"),inc=v("m-inc");
+  const loan=Math.round(price*fin/100),eq=price-loan;$("m-loan").value=loan;$("m-eq").value=eq;
+  const kind=typ.value==="extra"?"extra":"single",tl={single:"דירה יחידה",upgrade:"משפר דיור (מוכר את הדירה הקודמת בתוך 18 חודשים)",replace:"דירה חליפית",extra:"דירה נוספת"}[typ.value];
+  $("m-taxhint").textContent=`מס רכישה משוער לפי ${tl}: ${ils(purchaseTax(price,kind))}. כדאי לכלול אותו בהוצאות הנלוות.`;
   /* grace (nadav 2026-12-06): partial = interest only, full = no payment and interest capitalizes; grace months are inside the total term */
   const gt=$("m-grace").value;let shares=0,mp=0,mi=0,gp=0,mp0=0,mi0=0;const tr=[];
   for(let i=0;i<3;i++){shares+=v(`t${i}s`)}
@@ -3211,24 +3217,27 @@ function mCalc(){
   const gm=gt==="none"?0:gmIn,grace=gt!=="none"&&gm>0;
   let lp=0,la=0,li=0;const lr=[];
   for(let i=0;i<3;i++){const A=v(`l${i}a`);if(!A)continue;const r=v(`l${i}r`),y=v(`l${i}y`)||1,bal=$(`l${i}t`).value==="balloon";const P=bal?A*r/1200:pmt(A,r,y);lp+=P;la+=A;li+=bal?P*y*12:P*y*12-A;lr.push([$(`l${i}n`).value||"הלוואה",A,P,bal])}
-  const need=price+side,gap=need-eq-loan-la,tot=mp+lp,max=price*cap/100,pti=inc?tot/inc:0;
+  const need=price,gap=0,eqOwn=Math.max(0,eq-la),cash=eqOwn+side,tot=mp+lp,max=price*cap/100,pti=inc?tot/inc:0;
   $("m-out").innerHTML=ils(tot)+(grace?`<small style="display:block;font-size:14px;color:var(--mute);font-weight:400">אחרי הגרייס · בתקופת הגרייס ${ils(gp+lp)}</small>`:"");
   const base=Math.max(need,eq+loan+la)||1,seg=(w,c,t)=>w>0?`<div style="width:${w/base*100}%;background:${c}">${w/base>.13?t:""}</div>`:"";
-  $("m-stack").innerHTML=seg(eq,"#8C958F","הון עצמי")+seg(loan,"var(--gold)","משכנתא")+seg(la,"#D8D0C2","הלוואות")+seg(gap,"var(--bad)","פער");
-  $("m-leg").innerHTML=`<span><i style="background:#8C958F"></i>הון עצמי ${ils(eq)}</span><span><i style="background:var(--gold)"></i>משכנתא ${ils(loan)}</span><span><i style="background:#D8D0C2"></i>הלוואות משלימות ${ils(la)}</span>`+(gap>0?`<span><i style="background:var(--bad)"></i>פער לא ממומן ${ils(gap)}</span>`:"");
+  $("m-stack").innerHTML=seg(eqOwn,"#8C958F","הון עצמי")+seg(loan,"var(--gold)","משכנתא")+seg(Math.min(la,eq),"#D8D0C2","הלוואות");
+  $("m-leg").innerHTML=`<span><i style="background:#8C958F"></i>הון עצמי ${ils(eqOwn)}</span><span><i style="background:var(--gold)"></i>משכנתא ${ils(loan)} (${fin}%)</span><span><i style="background:#D8D0C2"></i>הלוואות משלימות ${ils(la)}</span>`;
   const vv=$("m-verdict"),msgs=[];
-  if(loan>max)msgs.push(`המשכנתא עוברת את תקרת המימון (${cap}% = ${ils(max)}) ב־${ils(loan-max)}.`);
-  if(gap>0)msgs.push(`חסרים ${ils(gap)} לסגירת העסקה.`);else if(gap<0)msgs.push(`נשארת יתרה של ${ils(-gap)} לכרית ביטחון.`);
+  if(loan>max)msgs.push(`אחוז המימון (${fin}%) עובר את התקרה ל${tl.split(" (")[0]} (${cap}% = ${ils(max)}) ב־${ils(loan-max)}.`);
+  if(la>eq)msgs.push(`ההלוואות המשלימות גבוהות מההון העצמי הנדרש ב־${ils(la-eq)}.`);
+  msgs.push(`מזומן נדרש: הון עצמי ${ils(eqOwn)} + הוצאות נלוות ${ils(side)} = ${ils(cash)}.`);
   if(Math.abs(shares-100)>.5)msgs.push(`חלקי המסלולים מסתכמים ב־${shares}%, החישוב מנרמל ל־100%.`);
   vv.className="verdict "+(loan>max||gap>0||pti>.4?"v-bad":pti>.33?"v-mid":"v-ok");
-  vv.textContent=msgs.length?msgs.join(" "):"המימון סגור, בתוך תקרת המימון וביחס החזר נוח.";
+  vv.textContent=(loan<=max&&pti<=.33?"בתוך תקרת המימון וביחס החזר נוח. ":"")+msgs.join(" ");
   $("m-g").style.insetInlineStart=`calc(${clamp(pti/.6)*100}% - 2px)`;
   const row=(a,b,c)=>`<span>${a}</span><b style="color:${c||"var(--cream)"}">${b}</b>`;
-  $("m-kv").innerHTML=[row("סה״כ נדרש (מחיר + נלוות)",ils(need)),row("אחוז מימון בפועל",pct(loan/(price||1))),'<div class="sep"></div>',...tr.map(t=>row(`${esc(t[0])} · ${ils(t[1])}`,ils(t[2]))),row("החזר משכנתא חודשי",ils(mp),"var(--gold2)"),...lr.map(l=>row(`${esc(l[0])}${l[3]?" (בלון)":""} · ${ils(l[1])}`,ils(l[2]))),'<div class="sep"></div>',row("החזר חודשי כולל",ils(tot),"var(--gold2)"),row("יחס החזר מהכנסה",inc?pct(pti):"–",pti>.4?"var(--bad)":pti>.33?"var(--mid)":"var(--ok)"),row("סה״כ ריבית לאורך חיי המשכנתא",ils(mi)),...(grace?['<div class="sep"></div>',row(`${gt==="full"?"גרייס מלא":"גרייס חלקי"} · ${gm} חודשים`,gext?"התקופה מתארכת":"התקופה ללא שינוי"),row("החזר משכנתא בתקופת הגרייס",ils(gp),"var(--gold2)"),row("ההחזר החודשי יורד בגרייס ב־",ils(mp0-gp),"var(--ok)"),row("החזר משכנתא אחרי הגרייס",ils(mp)),row("לעומת בלי גרייס",`${ils(mp0)} (עלייה של ${ils(mp-mp0)})`),row("הגרייס מייקר את המשכנתא ב־",ils(mi-mi0),"var(--bad)")]:[]),row("סה״כ ריבית בהלוואות",ils(li))].join("");
+  $("m-kv").innerHTML=[row("מחיר הנכס",ils(price)),row(`אחוז מימון · ${tl.split(" (")[0]}`,`${fin}% (תקרה ${cap}%)`,fin>cap?"var(--bad)":""),row("סכום המשכנתא",ils(loan)),row("הון עצמי (מחיר הנכס פחות המשכנתא)",ils(eq)),...(la?[row("מתוכו ממומן בהלוואות משלימות",ils(Math.min(la,eq)))]:[]),row("הוצאות נלוות (במזומן, לא בהחזר)",ils(side)),row("סה״כ מזומן נדרש",ils(cash),"var(--gold2)"),'<div class="sep"></div>',...tr.map(t=>row(`${esc(t[0])} · ${ils(t[1])}`,ils(t[2]))),row("החזר משכנתא חודשי",ils(mp),"var(--gold2)"),...lr.map(l=>row(`${esc(l[0])}${l[3]?" (בלון)":""} · ${ils(l[1])}`,ils(l[2]))),'<div class="sep"></div>',row("החזר חודשי כולל",ils(tot),"var(--gold2)"),row("יחס החזר מהכנסה",inc?pct(pti):"–",pti>.4?"var(--bad)":pti>.33?"var(--mid)":"var(--ok)"),row("סה״כ ריבית לאורך חיי המשכנתא",ils(mi)),...(grace?['<div class="sep"></div>',row(`${gt==="full"?"גרייס מלא":"גרייס חלקי"} · ${gm} חודשים`,gext?"התקופה מתארכת":"התקופה ללא שינוי"),row("החזר משכנתא בתקופת הגרייס",ils(gp),"var(--gold2)"),row("ההחזר החודשי יורד בגרייס ב־",ils(mp0-gp),"var(--ok)"),row("החזר משכנתא אחרי הגרייס",ils(mp)),row("לעומת בלי גרייס",`${ils(mp0)} (עלייה של ${ils(mp-mp0)})`),row("הגרייס מייקר את המשכנתא ב־",ils(mi-mi0),"var(--bad)")]:[]),row("סה״כ ריבית בהלוואות",ils(li))].join("");
   return gap;
 }
 $("mf").addEventListener("input",mCalc);
-$("m-fill").onclick=()=>{$("l0a").value=0;const g=mCalc();if(g>0){$("l0a").value=Math.ceil(g/1000)*1000;mCalc()}};
+$("m-type").addEventListener("change",()=>{$("m-fin").value=$("m-type").selectedOptions[0].dataset.cap;mCalc()});
+$("m-go").onclick=()=>{mCalc();$("m-res").scrollIntoView({behavior:"smooth",block:"start"})};
+$("m-new").onclick=()=>{$("mf").reset();mCalc();$("m-price").focus();toast("חישוב חדש: הזינו את הפרמטרים")};
 mCalc();
 
 /* ---------- personal broker area ---------- */
