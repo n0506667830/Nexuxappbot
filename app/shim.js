@@ -27,7 +27,13 @@
   const cols = new Map(); // col -> {rows: Map(id->data), cbs:Set, ready, ch}
   const snap = (e) => ({ docs: [...e.rows].map(([id, d]) => ({ id, data: () => d, exists: true })), size: e.rows.size, empty: !e.rows.size });
   function fire(e) { clearTimeout(e.t); e.t = setTimeout(() => { const s = snap(e); for (const f of e.cbs) { try { f(s); } catch (x) { console.error(x); } } }, 20); }
-  async function fetchCol(col) {
+  async function fetchCol(col) { // retries: a load that fails once (token refresh, flaky network) must not leave a tab empty
+    for (let i = 0; ; i++) {
+      try { return await fetchColOnce(col); }
+      catch (x) { if (i >= 2) throw x; await new Promise((r) => setTimeout(r, 1500 * (i + 1))); try { await sb.auth.getSession(); } catch (y) {} }
+    }
+  }
+  async function fetchColOnce(col) {
     const out = []; let from = 0;
     for (;;) {
       const { data, error } = await sb.from("docs").select("id,data").eq("col", col).order("path").range(from, from + 999);
@@ -55,6 +61,11 @@
     return e;
   }
   async function refetch(col) { const e = cols.get(col); if (!e) return; try { const rows = await fetchCol(col); e.rows = new Map(rows.map((r) => [r.id, r.data])); fire(e); } catch (x) {} }
+  /* reload every open collection when the tab comes back (sleep, background, lost connection), so news/deals never stay stale */
+  let hiddenAt = 0;
+  const refetchAll = () => { for (const col of cols.keys()) refetch(col); };
+  document.addEventListener("visibilitychange", () => { if (document.hidden) hiddenAt = Date.now(); else if (hiddenAt && Date.now() - hiddenAt > 60000) refetchAll(); });
+  window.addEventListener("online", refetchAll);
   function localSet(path, d, merge) {
     const e = cols.get(colOf(path)); if (!e) return;
     const id = idOf(path);
@@ -105,10 +116,15 @@
       async add(d) { const r = docRef(col + "/" + rid(20)); await r.set(d); return { id: r.id }; },
       async get() { const rows = await fetchCol(col); return { docs: rows.map((r) => ({ id: r.id, data: () => r.data, exists: true })), size: rows.length, empty: !rows.length }; },
       onSnapshot(cb, onErr) {
-        const e = entry(col);
-        e.cbs.add(cb);
-        e.ready.then(() => cb(snap(e)), (x) => { e.cbs.delete(cb); cols.delete(col); onErr && onErr(err(x)); });
-        return () => e.cbs.delete(cb);
+        let off = false, e = null, tries = 0;
+        const sub = () => {
+          if (off) return;
+          e = entry(col);
+          e.cbs.add(cb);
+          e.ready.then(() => cb(snap(e)), (x) => { e.cbs.delete(cb); if (cols.get(col) === e) cols.delete(col); if (!tries) onErr && onErr(err(x)); tries++; setTimeout(sub, Math.min(60000, 5000 * tries)); });
+        };
+        sub();
+        return () => { off = true; if (e) e.cbs.delete(cb); };
       },
     };
   }
