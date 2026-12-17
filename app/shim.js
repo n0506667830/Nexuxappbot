@@ -204,6 +204,7 @@
     if (!o) { o = document.createElement("div"); o.id = "nx-auth"; document.body.append(o); }
     const h = new URLSearchParams(HASH0.replace(/^#/, ""));
     const join = mode === "join", code = h.get("join") || "", em = h.get("e") || "";
+    if (mode === "forgot" || mode === "reset") return pwBox(o, mode, msg);
     o.innerHTML = `<form class="bx" onsubmit="return false"><div style="text-align:center;direction:ltr;line-height:1"><b style="font:400 34px Fog,Georgia,serif;letter-spacing:.04em">NEXUS</b><br><span style="font-size:11px;letter-spacing:.34em;color:#D8D0C2">W O R L D</span></div>
       <h1>${join ? "הצטרפות לחדר העסקאות" : "כניסה לחדר העסקאות"}</h1>
       <p>${join ? "קיבלת הזמנה מ־Nexus World. בוחרים סיסמה ונכנסים." : "כניסה לסוכנים ולהנהלה. מי שקיבל קישור לעסקה בודדת לא צריך להיכנס."}</p>
@@ -213,7 +214,7 @@
       ${join ? `<input id="nx-code" placeholder="קוד הזמנה" value="${esc(code)}">` : ""}
       <div class="er" id="nx-er">${esc(msg || "")}</div>
       <button id="nx-go" type="submit">${join ? "הצטרפות" : "כניסה"}</button>
-      ${join ? `<button class="gh" type="button" id="nx-sw">כבר יש לי חשבון</button>` : `<button class="gh" type="button" id="nx-cancel">חזרה לחלון הראווה</button>`}</form>`;
+      ${join ? `<button class="gh" type="button" id="nx-sw">כבר יש לי חשבון</button>` : `<button class="gh" type="button" id="nx-fg">שכחתי סיסמה</button><button class="gh" type="button" id="nx-cancel">חזרה לחלון הראווה</button>`}</form>`;
     const $ = (i) => document.getElementById(i);
     $("nx-go").onclick = async () => {
       const email = $("nx-email").value.trim(), pass = $("nx-pass").value;
@@ -227,7 +228,44 @@
       history.replaceState(null, "", location.pathname); location.reload();
     };
     if ($("nx-sw")) $("nx-sw").onclick = () => authBox("login");
+    if ($("nx-fg")) $("nx-fg").onclick = () => { const e = $("nx-email").value.trim(); authBox("forgot"); if (e) $("nx-email").value = e; };
     if ($("nx-cancel")) $("nx-cancel").onclick = () => o.remove();
+  }
+  /* v117: forgot password. "forgot" sends a reset mail (Supabase Auth); the link comes back with #...type=recovery and opens "reset" */
+  function pwBox(o, mode, msg) {
+    const fg = mode === "forgot";
+    o.innerHTML = `<form class="bx" onsubmit="return false"><div style="text-align:center;direction:ltr;line-height:1"><b style="font:400 34px Fog,Georgia,serif;letter-spacing:.04em">NEXUS</b><br><span style="font-size:11px;letter-spacing:.34em;color:#D8D0C2">W O R L D</span></div>
+      <h1>${fg ? "איפוס סיסמה" : "בחירת סיסמה חדשה"}</h1>
+      <p>${fg ? "כותבים את המייל שאיתו נכנסים. נשלח אליו קישור לבחירת סיסמה חדשה." : "בוחרים סיסמה חדשה (8 תווים לפחות) ונכנסים."}</p>
+      ${fg ? `<input id="nx-email" type="email" placeholder="מייל" autocomplete="email">`
+           : `<input id="nx-pass" type="password" placeholder="סיסמה חדשה" autocomplete="new-password"><input id="nx-pass2" type="password" placeholder="שוב את הסיסמה החדשה" autocomplete="new-password">`}
+      <div class="er" id="nx-er">${esc(msg || "")}</div>
+      <button id="nx-go" type="submit">${fg ? "שליחת קישור לאיפוס" : "שמירת הסיסמה"}</button>
+      <button class="gh" type="button" id="nx-back">חזרה לכניסה</button></form>`;
+    const $ = (i) => document.getElementById(i);
+    $("nx-back").onclick = () => { history.replaceState(null, "", location.pathname); authBox("login"); };
+    $("nx-go").onclick = async () => {
+      const go = $("nx-go"), er = $("nx-er");
+      if (fg) {
+        const email = $("nx-email").value.trim();
+        if (!/^\S+@\S+\.\S+$/.test(email)) { er.textContent = "חסר מייל תקין."; return; }
+        go.disabled = true; er.textContent = "";
+        const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + "/" });
+        go.disabled = false;
+        if (error) { er.textContent = /rate|seconds|limit/i.test(error.message) ? "נשלחו יותר מדי בקשות. מחכים כמה דקות ומנסים שוב." : error.message; return; }
+        er.style.color = "#D8D0C2";
+        er.textContent = "אם המייל רשום אצלנו, נשלח אליו עכשיו קישור לאיפוס. בודקים גם בתיקיית הספאם. לא הגיע תוך כמה דקות? פונים לנדב.";
+        return;
+      }
+      const a = $("nx-pass").value, b = $("nx-pass2").value;
+      if (a.length < 8) { er.textContent = "הסיסמה צריכה 8 תווים לפחות."; return; }
+      if (a !== b) { er.textContent = "שתי הסיסמאות לא זהות."; return; }
+      go.disabled = true; er.textContent = "";
+      const { error } = await sb.auth.updateUser({ password: a });
+      if (error) { go.disabled = false; er.textContent = /session|expired|jwt/i.test(error.message) ? "הקישור כבר לא בתוקף. מבקשים קישור חדש בכפתור \"שכחתי סיסמה\"." : /different|same/i.test(error.message) ? "זו הסיסמה הישנה. בוחרים סיסמה אחרת." : error.message; return; }
+      er.style.color = "#D8D0C2"; er.textContent = "הסיסמה עודכנה. נכנסים...";
+      setTimeout(() => { history.replaceState(null, "", location.pathname); location.reload(); }, 900);
+    };
   }
   function bar() {
     let b = document.getElementById("nx-bar");
@@ -308,11 +346,13 @@
       const r = await sb.from("members").select("*").eq("uid", session.user.id).maybeSingle();
       member = r.data || null;
     }
-    sb.auth.onAuthStateChange((ev, s) => { session = s; if (ev === "TOKEN_REFRESHED" || ev === "SIGNED_IN") pushToken(); if (ev === "SIGNED_OUT") { member = null; } });
+    sb.auth.onAuthStateChange((ev, s) => { session = s; if (ev === "TOKEN_REFRESHED" || ev === "SIGNED_IN") pushToken(); if (ev === "SIGNED_OUT") { member = null; } if (ev === "PASSWORD_RECOVERY" && document.body && !document.getElementById("nx-pass2")) authBox("reset"); });
     await swReady();
     const onBody = () => {
       bar();
-      if (/(^|[#&])join=/.test(HASH0) && !session) authBox("join");
+      if (/(^|[#&])type=recovery/.test(HASH0) && session) authBox("reset");
+      else if (/(^|[#&])error_code=/.test(HASH0) && /recovery|otp_expired|access_denied/.test(HASH0)) authBox("forgot", "הקישור לאיפוס פג תוקף או כבר נוצל. מבקשים קישור חדש.");
+      else if (/(^|[#&])join=/.test(HASH0) && !session) authBox("join");
       else if (session && member && member.level === "view") { const d = document.createElement("div"); d.style.cssText = "position:fixed;top:0;left:0;right:0;z-index:160;background:#D8D0C2;color:#1E2724;font:700 14px Mik,Arial;padding:8px 14px;text-align:center;direction:rtl"; d.textContent = "החשבון שלך עוד לא קיבל הרשאה לחדר העסקאות. בקשו מנדב לאשר אותו."; document.body.append(d); }
       else if (session && member && member.level === "none") { document.body.innerHTML = '<div style="padding:40px;text-align:center;font:18px Mik;direction:rtl;color:#F2EEE6;background:#1E2724;min-height:100vh">הגישה שלך לחדר העסקאות הופסקה. לפרטים פנו למנכ״ל.</div>'; }
     };
