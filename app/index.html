@@ -1201,8 +1201,8 @@ nav button{white-space:nowrap;flex:0 0 auto;padding:6px 12px;min-height:36px}
   </div>
   <div class="panel" id="inv-mat" style="margin-bottom:14px"><h2 style="margin-top:0;font-size:18px">חומרים למשקיע</h2>
     <div class="grid2">
-      <div><b>תוכנית ליווי המשקיעים</b><div class="hint" style="margin:2px 0 8px">ההצעה המפורטת של NEXSUS WORLD (13 עמודים)</div><div class="row" style="gap:6px"><button class="btn ghost" type="button" data-iview="plan">פתיחה</button><button class="btn" type="button" data-imat="plan">שליחה למשקיע</button></div></div>
-      <div><b>מצגת NEXSUS</b><div class="hint" style="margin:2px 0 8px">תהליך הליווי ללקוח (29 שקפים)</div><div class="row" style="gap:6px"><button class="btn ghost" type="button" data-iview="deck">פתיחה</button><button class="btn" type="button" data-imat="deck">שליחה למשקיע</button></div></div>
+      <div><b>תוכנית ליווי המשקיעים</b><div class="hint" style="margin:2px 0 8px">ההצעה המפורטת של Nexus World: 30,000 ש״ח + מע״מ, מקדמה 3,000 (13 עמודים)</div><div class="row" style="gap:6px"><button class="btn ghost" type="button" data-iview="plan">פתיחה</button><button class="btn" type="button" data-imat="plan">שליחה למשקיע</button></div></div>
+      <div><b>מצגת Nexus World</b><div class="hint" style="margin:2px 0 8px">תהליך הליווי ללקוח, כולל מחיר ותשלומים (31 שקפים)</div><div class="row" style="gap:6px"><button class="btn ghost" type="button" data-iview="deck">פתיחה</button><button class="btn" type="button" data-imat="deck">שליחה למשקיע</button></div></div>
     </div><p class="hint" style="margin:8px 0 0">בטלפון "שליחה" פותח את תפריט השיתוף עם הקובץ עצמו (ווטסאפ, מייל). אם הדפדפן לא תומך בזה, הקובץ יורד ואפשר לצרף אותו.</p></div>
   <div class="build" style="grid-template-columns:minmax(0,1fr) minmax(300px,420px)">
     <div id="inv-list"></div>
@@ -2905,7 +2905,7 @@ function avHTML(p,sz){sz=sz||36;const n=String((p&&p.name)||"").trim(),st=`width
 document.addEventListener("change",async e=>{if(e.target.id!=="p-photofile")return;const f=e.target.files[0];e.target.value="";if(!f)return;if(!assets){toast("העלאה לא זמינה בחשבון הזה");return}toast("מעלה תמונה…");try{const r=await assets.upload(f);pPhoto=r.id;const a=$("p-av");if(a)a.innerHTML=avHTML({...(profiles[me]||{}),name:(($("p-name")||{}).value||""),photo:pPhoto},64);toast("התמונה עלתה. לחצו שמירה")}catch(err){toast("ההעלאה נכשלה")}});
 document.addEventListener("click",e=>{if(e.target.id==="p-photorm"){pPhoto="";const a=$("p-av");if(a)a.innerHTML=avHTML({name:(($("p-name")||{}).value||"")},64);e.target.remove()}});
 /* ---------- investor materials: guidance plan + presentation (published assets) ---------- */
-const IMAT={plan:{n:13,src:"inv/NEXSUS-plan.pdf",id:"16e31501cd64c1a41a1aa5258c10dabc",file:"NEXSUS-תוכנית-ליווי-משקיעים.pdf",title:"תוכנית ליווי המשקיעים של NEXSUS"},deck:{n:29,src:"inv/NEXSUS-deck.pdf",id:"9fbf2c8f71ec29440811d3c68f9f483b",file:"NEXSUS-מצגת.pdf",title:"מצגת NEXSUS"}};
+const IMAT={plan:{n:13,src:"inv/NEXSUS-plan.pdf",id:"16e31501cd64c1a41a1aa5258c10dabc",file:"Nexus-World-תוכנית-ליווי-משקיעים.pdf",title:"תוכנית ליווי המשקיעים של Nexus World"},deck:{n:31,src:"inv/NEXSUS-deck.pdf",id:"9fbf2c8f71ec29440811d3c68f9f483b",file:"Nexus-World-מצגת.pdf",title:"מצגת Nexus World"}};
 async function sendMat(k,invId){const m=IMAT[k];if(!m)return;const pr=profiles[me]||{},inv=invId&&investors.find(i=>i.id===invId);
   const text=`שלום, מצורפת ${m.title}.${pr.name?`\n${pr.name}${pr.phone?" · "+pr.phone:""}`:""}`;
   toast("מכין את הקובץ…");let blob;try{const r=await fetch(m.src||("/_blob/"+m.id));if(!r.ok)throw 0;blob=await r.blob()}catch(e){viewMat(k);return}
