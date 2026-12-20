@@ -241,9 +241,9 @@
            : `<input id="nx-pass" type="password" placeholder="סיסמה חדשה" autocomplete="new-password"><input id="nx-pass2" type="password" placeholder="שוב את הסיסמה החדשה" autocomplete="new-password">`}
       <div class="er" id="nx-er">${esc(msg || "")}</div>
       <button id="nx-go" type="submit">${fg ? "שליחת קישור לאיפוס" : "שמירת הסיסמה"}</button>
-      <button class="gh" type="button" id="nx-back">חזרה לכניסה</button></form>`;
+      <button class="gh" type="button" id="nx-back">${!fg && session ? "ביטול" : "חזרה לכניסה"}</button></form>`;
     const $ = (i) => document.getElementById(i);
-    $("nx-back").onclick = () => { history.replaceState(null, "", location.pathname); authBox("login"); };
+    $("nx-back").onclick = () => { history.replaceState(null, "", location.pathname); if (!fg && session) o.remove(); else authBox("login"); };
     $("nx-go").onclick = async () => {
       const go = $("nx-go"), er = $("nx-er");
       if (fg) {
@@ -271,12 +271,13 @@
     let b = document.getElementById("nx-bar");
     if (!b) { b = document.createElement("div"); b.id = "nx-bar"; document.body.append(b); }
     b.innerHTML = session
-      ? `${lvl() === "owner" ? `<button type="button" id="nx-b-adm">👥 משתמשים</button>` : ""}<button type="button" id="nx-b-out" title="${esc(session.user.email)}">יציאה</button>`
+      ? `${lvl() === "owner" ? `<button type="button" id="nx-b-adm">👥 משתמשים</button>` : ""}<button type="button" id="nx-b-pw">🔑 החלפת סיסמה</button><button type="button" id="nx-b-out" title="${esc(session.user.email)}">יציאה</button>`
       : `<button type="button" id="nx-b-in">כניסה לסוכנים</button>`;
     const g = (i) => document.getElementById(i);
     if (g("nx-b-in")) g("nx-b-in").onclick = () => authBox("login");
     if (g("nx-b-out")) g("nx-b-out").onclick = async () => { await sb.auth.signOut(); location.reload(); };
     if (g("nx-b-adm")) g("nx-b-adm").onclick = adminPanel;
+    if (g("nx-b-pw")) g("nx-b-pw").onclick = () => authBox("reset");
   }
 
   /* ---------- owner: members, invites, data import ---------- */
