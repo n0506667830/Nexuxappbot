@@ -196,7 +196,7 @@
 #nx-adm .pn{background:#232E2A;border:1px solid rgba(216,208,194,.28);border-radius:14px;padding:14px}#nx-adm .hint{color:#D8D0C2;font-size:13px}`;
   /* v102: one "role" choice = site access level + role in the app (rank, confirmed in profiles/_ranks) */
   const RL = [["none", "חסום", "none"], ["view", "צפייה בחלון הראווה בלבד", "view"], ["broker", "ברוקר", "interact"], ["senior", "ברוקר בכיר", "interact"], ["mentor", "מנטור", "interact"], ["vp", "סמנכ״ל", "admin"]];
-  const roleNow = (m) => m.level === "none" || m.level === "view" ? m.level : ((window.nxRole && window.nxRole.get(m.app_uid)) || (m.level === "admin" ? "vp" : "broker"));
+  const roleNow = (m) => m.level === "none" || m.level === "view" ? m.level : (window.nxRole ? (window.nxRole.get(m.app_uid) || "") : (m.level === "admin" ? "vp" : "broker"));
   const LV = [["none", "חסום"], ["view", "צפייה בחלון הראווה בלבד"], ["interact", "שימוש (סוכן, ברוקר, מנטור)"], ["admin", "עריכה (סמנכ״ל, הנהלה)"], ["owner", "בעלים"]];
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   function authBox(mode, msg) {
@@ -290,7 +290,7 @@
     o.innerHTML = `<div class="in"><div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">משתמשים והרשאות</h2><button class="gh" id="nx-x" type="button">סגירה</button></div>
       <div class="pn"><b>הזמנת סוכן</b><p class="hint" style="margin:4px 0 8px">יוצרים הזמנה, ושולחים לסוכן את הקישור בווטסאפ. הקוד עובד פעם אחת ורק עם המייל הזה.</p>
         <div style="display:flex;flex-wrap:wrap;gap:6px"><input id="nx-i-em" type="email" placeholder="מייל הסוכן" style="direction:ltr;flex:1;min-width:200px"><select id="nx-i-lv">${RL.filter((r) => r[0] !== "none").map((r) => `<option value="${r[2]}">${r[1]}</option>`).join("")}</select><button id="nx-i-go" type="button">יצירת הזמנה</button></div><div id="nx-i-out" style="margin-top:8px"></div></div>
-      <div class="pn"><table><thead><tr><th>מייל</th><th>שם</th><th>תפקיד</th></tr></thead><tbody>${(ms || []).map((m) => `<tr><td style="direction:ltr;text-align:right">${esc(m.email)}</td><td>${esc(m.name)}</td><td>${m.level === "owner" ? "מנכ״ל (בעלים)" : `<select data-u="${esc(m.app_uid)}" data-lv="${esc(m.level)}">${RL.map((r) => `<option value="${r[0]}"${r[0] === roleNow(m) ? " selected" : ""}>${r[1]}</option>`).join("")}</select>`}</td></tr>`).join("")}</tbody></table>
+      <div class="pn"><table><thead><tr><th>מייל</th><th>שם</th><th>תפקיד</th></tr></thead><tbody>${(ms || []).map((m) => `<tr><td style="direction:ltr;text-align:right">${esc(m.email)}</td><td>${esc(m.name)}</td><td>${m.level === "owner" ? "מנכ״ל (בעלים)" : `<select data-u="${esc(m.app_uid)}" data-lv="${esc(m.level)}" data-n="${esc(m.name)}">${roleNow(m) === "" ? `<option value="" selected>— לא הוגדר תפקיד: לבחור —</option>` : ""}${RL.map((r) => `<option value="${r[0]}"${r[0] === roleNow(m) ? " selected" : ""}>${r[1]}</option>`).join("")}</select>`}</td></tr>`).join("")}</tbody></table>
         <p class="hint">התפקיד קובע מה כל אחד יכול לעשות: ברוקר שולח לאישור, ברוקר בכיר מאשר לעצמו, מנטור מאשר את הצוות, סמנכ״ל רואה ועורך הכול. מה בדיוק מותר לכל תפקיד משנים באזור האישי, ב"תפקידים וסמכויות". סוכן חדש מקבל תפקיד כאן אחרי שנכנס בפעם הראשונה.</p></div>
       ${(inv || []).length ? `<div class="pn"><b>הזמנות</b><table><tbody>${inv.map((i) => `<tr><td style="direction:ltr;text-align:right">${esc(i.email)}</td><td>${esc((LV.find((l) => l[0] === i.level) || [, i.level])[1])}</td><td>${i.used_at ? "נוצל" : `<code>${esc(i.code)}</code>`}</td></tr>`).join("")}</tbody></table></div>` : ""}
       <div class="pn"><b>ייבוא נתונים מ־Claude</b><p class="hint" style="margin:4px 0 8px">פעם אחת, במעבר: קובץ הנתונים (nexsus-export.json) ותיקיית הקבצים (assets).</p>
@@ -301,7 +301,7 @@
       const r = RL.find((x) => x[0] === s.value); if (!r) return; s.disabled = true;
       try {
         if (r[2] !== s.dataset.lv) { const { error } = await sb.rpc("set_member", { target: s.dataset.u, new_level: r[2] }); if (error) { alertish(error.message); return; } s.dataset.lv = r[2]; }
-        if (r[2] === "interact" || r[2] === "admin") { if (window.nxRole) await window.nxRole.set(s.dataset.u, r[0]); else alertish("פותחים את האפליקציה פעם אחת ומנסים שוב"); }
+        if (r[2] === "interact" || r[2] === "admin") { if (window.nxRole) await window.nxRole.set(s.dataset.u, r[0], s.dataset.n || ""); else alertish("פותחים את האפליקציה פעם אחת ומנסים שוב"); }
         alertish("התפקיד עודכן: " + r[1]);
       } catch (e) { alertish(String((e && e.message) || e)); } finally { s.disabled = false; }
     }));
