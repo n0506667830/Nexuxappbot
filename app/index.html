@@ -1306,6 +1306,71 @@ body.p19-prop{padding-bottom:84px!important}body.p19-prop #nx-bar{position:stati
 .p22-a{color:#A9643A;text-decoration:underline;display:inline-block;padding:8px 0}.p22-ask{display:flex;flex-wrap:wrap;gap:10px;align-items:center;border:1px solid #D8D0C2;border-radius:6px;padding:10px 12px;margin:0 0 12px}
 .p22-ask .f{flex:1 1 200px;margin:0}
 .p23{display:grid;gap:8px;flex:1 1 100%}.p23 details{border-top:1px solid #D8D0C2;padding-top:6px}.p23 summary{cursor:pointer;padding:8px 0;color:#1E2724}.p23 label.btn{cursor:pointer;display:inline-flex;align-items:center}.p23-w{flex-direction:column;align-items:stretch}.p23-img img{width:auto;max-width:100%;max-height:900px;margin:0 auto}.zl-pop .p23{border-top:1px solid #D8D0C2;margin-top:8px;padding-top:8px}.zl-pop .p23 .btn{color:inherit}.zl-pop .p23 label.btn{color:#F2EEE6}
+/* ===== SX: simple view for the team (nadav 2027-01-02). Scoped to body.sx, so the full view is unchanged ===== */
+#sx-nav,#sx-sheet,#sx-chips,#sx-full{display:none}
+body.sx:not(.shop) #nav,body.sx:not(.shop) #subnav,body.sx:not(.shop) #tick,body.sx:not(.shop) #nx-bar{display:none!important}
+body.sx:not(.shop) #sx-nav{display:flex;justify-content:center;gap:4px;background:var(--pine,#1E2724);padding:4px 12px}
+#sx-nav button{flex:0 1 130px;min-height:52px;background:none;border:0;border-radius:8px;color:#D8D0C2;font:400 14px Mik,Arial,sans-serif;cursor:pointer;display:grid;justify-items:center;align-content:center;gap:2px;padding:4px}
+#sx-nav button[aria-current=true]{color:#fff;font-weight:700;background:rgba(242,238,230,.12)}
+#sx-nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#sx-nav .add svg{background:#A9643A;color:#fff;border-radius:50%;padding:5px;width:34px;height:34px;box-sizing:border-box}
+#sx-nav button:focus-visible,.sx-it:focus-visible,.sx-row:focus-visible{outline:3px solid #A9643A;outline-offset:-3px}
+@media(max-width:700px){
+ body.sx:not(.shop) #sx-nav{position:fixed;inset-inline:0;bottom:var(--p19b,0px);z-index:130;padding:4px 6px calc(4px + env(safe-area-inset-bottom,0px));gap:0}
+ body.sx:not(.shop){padding-bottom:calc(86px + var(--p19b,0px) + env(safe-area-inset-bottom,0px))!important}
+ body.sx:not(.shop) #sx-nav button{flex:1 1 0}
+ body.sx:not(.shop) .toast{bottom:calc(84px + var(--p19b,0px) + env(safe-area-inset-bottom,0px))}
+}
+body.sx:not(.shop) #sx-sheet.on{display:flex;position:fixed;inset:0;z-index:145;background:rgba(10,16,14,.6);align-items:flex-end;justify-content:center}
+#sx-sheet .in{background:var(--g);width:100%;max-width:560px;max-height:88vh;overflow:auto;border-radius:16px 16px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom,0px));box-sizing:border-box}
+@media(min-width:701px){body.sx:not(.shop) #sx-sheet.on{align-items:center}#sx-sheet .in{border-radius:12px}}
+#sx-sheet h2{margin:0;font-size:20px}#sx-sheet h3{margin:16px 0 4px;font-size:14px;font-weight:400;color:var(--mute)}
+#sx-sheet .g{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sx-it{min-height:52px;text-align:start;background:var(--g2);border:1px solid var(--line);border-radius:8px;color:inherit;font:400 16px/1.3 Mik,Arial,sans-serif;padding:10px 12px;cursor:pointer}
+.sx-it.big{min-height:64px;font-size:18px;font-weight:700;width:100%;margin-top:10px}
+.sx-it small{display:block;font-size:14px;font-weight:400;color:var(--mute)}
+/* lists */
+.sx-h{margin:0 0 14px;font-size:26px}.sx-sec{margin:22px 0 8px;font-size:18px}
+.sx-list{display:grid;gap:8px;max-width:760px}
+.sx-row{display:flex;gap:12px;align-items:center;width:100%;box-sizing:border-box;text-align:start;background:var(--g2);border:1px solid var(--line);border-radius:10px;color:inherit;font:400 16px/1.35 Mik,Arial,sans-serif;padding:12px;min-height:60px;cursor:pointer;text-decoration:none}
+.sx-row .t{flex:1;min-width:0}.sx-row b{display:block;font-size:17px;overflow-wrap:anywhere}.sx-row small{display:block;font-size:14px;color:var(--mute)}
+.sx-row small.late{color:var(--bad)}.sx-row .e{text-align:end;white-space:nowrap}.sx-row .e b{font-family:var(--num);font-weight:400;font-size:19px}
+.sx-row .th{width:64px;height:64px;border-radius:8px;background:var(--line) center/cover;flex:none}
+.sx-two{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:760px}.sx-two .btn{min-height:58px;font-size:17px}
+.sx-two .btn:only-child{grid-column:1/-1}
+.sx-none{color:var(--mute);margin:0;font-size:16px}
+/* home */
+body.sx:not(.shop) #v-home.sx-off,body.sx:not(.shop):not(.sx-me) #v-me{display:none}
+body.sx.sx-me:not(.shop) #v-home{display:none}
+/* deals */
+body.sx:not(.shop) #v-deals>.row:first-child{display:none}
+body.sx:not(.shop) #v-deals select{display:none}
+body.sx:not(.shop) #v-deals #q{max-width:760px!important;width:100%;min-height:48px}
+body.sx:not(.shop) #sx-chips{display:flex;gap:6px;overflow-x:auto;margin:0 0 12px;scrollbar-width:none}
+.sx-chip{flex:none;min-height:42px;padding:6px 14px;border-radius:21px;border:1px solid var(--line);background:none;color:inherit;font:400 15px Mik,Arial,sans-serif;cursor:pointer}
+.sx-chip[aria-pressed=true]{background:#1E2724;color:#F2EEE6;border-color:#1E2724;font-weight:700}
+/* deal page + client cards: one fold per subject */
+details.sx-f{background:var(--g2);border:1px solid var(--line);border-radius:10px;margin:0 0 8px}
+details.sx-f>summary{cursor:pointer;min-height:54px;display:flex;align-items:center;gap:8px;padding:8px 14px;font:700 17px Mik,Arial,sans-serif;list-style:none}
+details.sx-f>summary::-webkit-details-marker{display:none}
+details.sx-f>summary::after{content:"";width:9px;height:9px;border:solid currentColor;border-width:0 0 2px 2px;transform:rotate(-45deg);margin-inline-start:auto;flex:none}
+details.sx-f[open]>summary::after{transform:rotate(135deg)}
+details.sx-f>summary small{font-weight:400;font-size:14px;color:var(--mute)}
+details.sx-f>.b{padding:0 12px 12px}
+details.sx-f:has(>.b>#d-fin:empty){display:none}
+.sx-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.sx-nums span{font-size:14px;color:var(--mute)}.sx-nums b{display:block;font:400 21px/1.2 var(--num);color:var(--cream)}
+.sx-stop{border:1px solid var(--bad);border-radius:10px;padding:10px 12px;margin:0 0 10px;font-size:15px}
+.sx-act{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.sx-act>*{flex:1 1 140px;min-height:50px!important;font-size:16px!important}
+body.sx:not(.shop) #v-investors>.row:first-child,body.sx:not(.shop):not(.sx-mat) #inv-mat{display:none}
+body.sx:not(.shop) #inv-list>.cards{display:grid;grid-template-columns:minmax(0,1fr)!important;max-width:760px;gap:0}
+body.sx:not(.shop) #inv-list details.sx-f>.b>.card{border:0!important;background:none;box-shadow:none}
+body.sx:not(.shop) #inv-list details.sx-f>summary .t{min-width:0}
+body.sx:not(.shop) #v-quick .sub,body.sx:not(.shop) #v-opps .sub{display:none}
+body.sx:not(.shop) #opps-body .cards{grid-template-columns:minmax(0,1fr)!important;gap:0;max-width:760px}
+body.sx:not(.shop) details.sx-opp>.b>.card{border:0!important;background:none;box-shadow:none}
+body.sx:not(.shop) #opps-body [hidden]{display:none!important}
+body.sx:not(.shop){scroll-padding-bottom:170px}html:has(body.sx){scroll-padding-bottom:calc(90px + var(--p19b,0px))}
+/* SX-END */
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap">
 
@@ -3872,7 +3937,7 @@ function qNorm(t){return String(t||"").replace(/קרית/g,"קריית").replace
 function qParse(raw){const t=qNorm(raw),o={};
   const cities=[...new Set([...QCITIES,...zones.map(z=>z.city).filter(Boolean)])].sort((a,b)=>b.length-a.length);
   for(const c of cities){const i=t.indexOf(c);if(i>=0){o.city=c;break}}
-  const pm=t.match(/(\d+(?:[.,]\d+)?)\s*(?:מיליון|מליון|מ'\s|מיל')/);const pk=t.match(/(\d{3,4})\s*(?:אלף|א'\s)/);const pn=[...t.matchAll(/(?:₪\s*)?(\d{1,3}(?:,\d{3}){1,2}|\d{6,8})(?:\s*₪|\s*ש"ח|\s*שח)?/g)].map(m=>+m[1].replace(/,/g,"")).filter(x=>x>=150000&&x<=60000000);
+  const pm=t.match(/(\d+(?:[.,]\d+)?)\s*(?:מיליון|מליון|מ'\s|מיל')/);const pk=t.match(/(\d{3,4})\s*(?:אלף|א'\s)/);const pn=[...t.replace(/0(?:5\d|[2-9])[-\s]?\d{3}[-\s]?\d{4}/g," ").matchAll(/(?:₪\s*)?(\d{1,3}(?:,\d{3}){1,2}|\d{6,8})(?:\s*₪|\s*ש"ח|\s*שח)?/g)].map(m=>+m[1].replace(/,/g,"")).filter(x=>x>=150000&&x<=60000000);
   if(pm)o.price=Math.round(parseFloat(pm[1].replace(",","."))*1e6);else if(pn.length)o.price=Math.max(...pn);else if(pk)o.price=+pk[1]*1000;
   const rm=t.match(/(\d{1,2}(?:\.5)?)\s*(?:חדרים|חד'|חדר'|ח'|חד\b)/);if(rm)o.rooms=+rm[1];
   const sm=t.match(/(\d{2,4}(?:\.\d+)?)\s*(?:מ"ר|מטר|מ'ר|מר\b|מ"ר)/);if(sm&&+sm[1]>=15&&+sm[1]<=2000)o.sqm=+sm[1];
@@ -5022,6 +5087,127 @@ async function importComps(file){
   $("f-comps").value=out.map(c=>[c.addr,fd(c.d),c.sqm,c.rooms||"",c.price,c.floor?"קומה "+c.floor:""].join(" | ")).join("\n");renderPreview();
   return {n:out.length,skipped};
 }
+/* ---------- SX: simple view for the team (nadav 2027-01-02: "the app is too complicated, make it easy for the employees") ----------
+   A layer over the existing screens. It writes nothing to the database and changes no permission: every button here calls the code that was already there.
+   Default for everyone; each person can switch to the full view in "עוד" and back. Choice is kept on the device. */
+let sxOn=(()=>{try{return localStorage.getItem("nxSimple")!=="0"}catch(e){return true}})(),sxGoMe=false,sxF="act",sxInvF="",sxDOpen=new Set(),sxDId=null;const sxIOpen=new Set();
+const sxActive=()=>sxOn&&!shop&&!clientTok&&!viewOnly;
+const sxIco={home:'<path d="M3 11l9-8 9 8M5 9.5V21h14V9.5M10 21v-6h4v6"/>',deals:'<path d="M4 21V7l8-4 8 4v14M9 21v-4h6v4M9 9h.01M15 9h.01M9 13h.01M15 13h.01"/>',add:'<path d="M12 5v14M5 12h14"/>',inv:'<circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-7 7-7s7 3 7 7M16 4.5a4 4 0 010 7M18 14.5c2.500 1 4 3.500 4 6.500"/>',more:'<path d="M4 6h16M4 12h16M4 18h16"/>'};
+$("topwrap").insertAdjacentHTML("afterend",`<div id="sx-nav" role="navigation" aria-label="תפריט ראשי">${[["home","בית"],["deals","עסקאות"],["add","הוספה"],["inv","לקוחות"],["more","עוד"]].map(([k,l])=>`<button type="button" data-sx="${k}"${k==="add"?' class="add"':""}><svg viewBox="0 0 24 24" aria-hidden="true">${sxIco[k]}</svg>${l}</button>`).join("")}</div><div id="sx-sheet" role="dialog" aria-modal="true"></div>`);
+$("nav").insertAdjacentHTML("beforeend",'<button type="button" data-sxmode="1" id="sx-back">תצוגה פשוטה</button>');
+$("deal-list").insertAdjacentHTML("beforebegin",'<div id="sx-chips"></div>');
+function sxMode(on){sxOn=on;try{localStorage.setItem("nxSimple",on?"1":"0")}catch(e){}sxClose();sxGoMe=false;document.body.classList.remove("sx-me","sx-mat");sxBody();
+  const q=$("quick-body");if(q&&!["q-text","q-address"].some(i=>$(i)&&$(i).value))delete q.dataset.ready;
+  renderHome();renderDeals();renderInvestors();if(curDeal)openDeal(curDeal,true);else show(on?"me":(navCur&&navCur.v)||"me");toast(on?"עברת לתצוגה הפשוטה":"עברת לתצוגה המלאה")}
+function sxBody(){document.body.classList.toggle("sx",sxActive())}
+function sxClose(){const s=$("sx-sheet");s.className="";s.innerHTML=""}
+function sxSheet(h){const s=$("sx-sheet");s.innerHTML=`<div class="in">${h}<button type="button" class="btn ghost" data-sx="close" style="width:100%;margin-top:16px;min-height:48px">סגירה</button></div>`;s.className="on";const b=s.querySelector("button");if(b)b.focus()}
+const sxIt=(a,t,s,c)=>`<button type="button" class="sx-it${c?" "+c:""}" ${a}>${t}${s?`<small>${s}</small>`:""}</button>`;
+function sxAdd(){const d=canDeals(),i=canInv();sxSheet(`<h2>מה מוסיפים?</h2>${d?sxIt('data-sx="newdeal"',"עסקה חדשה","מדביקים הודעה או קישור, והפרטים מתמלאים לבד","big"):""}${i?sxIt('data-sx="newinv"',"לקוח חדש","שם, הון עצמי ומה מחפשים","big"):""}${d||i?"":'<p class="sx-none" style="margin-top:12px">עוד לא נקבע לך תפקיד. בקשו מנדב לקבוע אותו, ואז אפשר להוסיף.</p>'}`)}
+function sxMore(){const nt=x18Tasks.filter(t=>t.who===me&&t.status!=="done").length,has=i=>!!$(i);
+  sxSheet(`<h2>עוד</h2><h3>עבודה יומית</h3><div class="g">${sxIt('data-sxv="tasks"',"משימות"+(nt?` (${nt})`:""))}${sxIt('data-sxv="opps"',"מודעות מהשוק")}${sxIt('data-sxv="hot"',"עסקאות במתחמים")}${sxIt('data-sx="mat"',"חומרים ללקוח")}</div>
+  <h3>מחשבונים ומידע</h3><div class="g">${canDeals()?sxIt('data-sx="build"',"תוכנית עסקית"):""}${sxIt('data-sxv="mortgage"',"משכנתא")}${sxIt('data-sxv="nxcalc"',"מחשבון עסקה")}${sxIt('data-sxv="renewal"',"מחשבון התחדשות")}${sxIt('data-sxv="zones"',"מתחמי התחדשות")}${sxIt('data-sxv="urauth"',"ועדה ומינהלות")}${sxIt('data-sxv="news"',"חדשות")}${sxIt('data-sxv="yesodot"',"תיווך יסודות")}</div>
+  <h3>החשבון שלי</h3><div class="g">${sxIt('data-sx="me"',isOwner||cap("viewTeam")?"אישורים, צוות וכסף":"פרופיל ועמלות")}${has("nx-b-adm")?sxIt('data-sxp="nx-b-adm"',"משתמשים"):""}${has("nx-b-pw")?sxIt('data-sxp="nx-b-pw"',"החלפת סיסמה"):""}${has("nx-b-out")?sxIt('data-sxp="nx-b-out"',"יציאה"):""}${sxIt('data-sxmode="0"',"מעבר לתצוגה המלאה")}</div>`)}
+/* links that lead into a part of the personal area open that area and not the simple home */
+document.addEventListener("click",e=>{const c=s=>e.target.closest&&e.target.closest(s);if(!sxActive())return;
+  if(c('[data-x18goar],[data-pedit],[data-x18hl="apr"]'))sxGoMe=true;
+  const h=c("[data-hinv]");if(h){sxIOpen.add(h.dataset.hinv);sxInvF="all";renderInvestors()}},true);
+document.addEventListener("click",e=>{const c=s=>e.target.closest&&e.target.closest(s);
+  const m=c("[data-sxmode]");if(m){sxMode(m.dataset.sxmode==="1");return}
+  if(e.target.id==="sx-sheet"){sxClose();return}
+  const v=c("[data-sxv]");if(v){sxClose();show(v.dataset.sxv);return}
+  const p=c("[data-sxp]");if(p){sxClose();const b=$(p.dataset.sxp);if(b)b.click();return}
+  const f=c("[data-sxf]");if(f){sxF=f.dataset.sxf;renderDeals();return}
+  const g=c("[data-sxif]");if(g){sxInvF=g.dataset.sxif;renderInvestors();return}
+  const s=c("[data-sx]");if(!s)return;const k=s.dataset.sx;
+  if(k==="add"){sxAdd();return}if(k==="more"){sxMore();return}sxClose();if(k==="close")return;
+  if(k==="home"){sxGoMe=false;show("me")}else if(k==="me"){sxGoMe=true;show("me")}else if(k==="deals")show("deals");else if(k==="inv")show("investors");else if(k==="newdeal")show("quick");else if(k==="newinv"){show("investors");$("i-new").click();$("iform").scrollIntoView({block:"start"})}else if(k==="build"){startNew();show("build")}else if(k==="mat"){show("investors");document.body.classList.add("sx-mat")}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("sx-sheet").className)sxClose()});
+const sxTab={me:"home",home:"home",deals:"deals",deal:"deals",match:"deals",investors:"inv",quick:"add"};
+{const _show=show;show=function(v){const sx=sxActive(),mine=(v==="me"||v==="home")&&sxGoMe;sxGoMe=false;document.body.classList.remove("sx-mat");document.body.classList.toggle("sx-me",sx&&mine);sxBody();_show(v);if(sx){document.querySelectorAll("#sx-nav button").forEach(b=>b.setAttribute("aria-current",String(b.dataset.sx===(mine?"more":sxTab[v]||"more"))));if(!mine&&(v==="me"||v==="home"))renderHome()}}}
+
+/* home: what to do now, then who to call */
+function sxTodo(){const out=[],today=new Date().toISOString().slice(0,10),pl=x=>[x.address,x.city].filter(Boolean).join(", ")||"עסקה בלי כתובת";
+  const wait=[...dealsRaw.filter(x=>isWait(x)&&canApprove(x)).map(x=>["deal",x]),...invRaw.filter(x=>isWait(x)&&canApprove(x)).map(x=>["inv",x])];
+  if(x18Ceo()){const n=changes.filter(c=>c.status==="pending").length+x18Quotes.filter(q=>q.status==="pending").length;if(n)out.push(['data-x18hl="apr"',n===1?"שינוי אחד מחכה לאישור שלך":`${n} שינויים מחכים לאישור שלך`,"מחירים, תוכניות והצעות שיפוץ"])}
+  for(const t of x18Tasks.filter(t=>t.who===me&&t.status!=="done").sort((a,b)=>String(a.due||"9").localeCompare(String(b.due||"9")))){const late=t.due&&t.due<today;out.push(['data-sxv="tasks"',esc(t.what||"משימה"),(late?"באיחור · ":"")+esc((t.ref&&t.ref.title)||"")+(t.due?" · עד "+t.due.slice(8,10)+"."+t.due.slice(5,7):""),late])}
+  for(const t of x18Tasks.filter(t=>t.status==="review"&&t.who!==me&&x18CanClose(t)))out.push(['data-sxv="tasks"',"לאשר ביצוע: "+esc(t.what||"משימה"),esc(t.whoName||"")]);
+  for(const [c,x] of [...dealsRaw.map(x=>["deal",x]),...invRaw.map(x=>["inv",x])])if(x.ownerId===me&&x.review==="fix")out.push([c==="deal"?`data-deal="${esc(x.id)}"`:`data-hinv="${esc(x.id)}"`,"לתקן: "+esc(c==="deal"?pl(x):x.alias||"לקוח"),esc(x.reviewNote||"המנטור החזיר להשלמה"),true]);
+  for(const [c,x] of wait)out.push([c==="deal"?`data-deal="${esc(x.id)}"`:`data-hinv="${esc(x.id)}"`,"לבדוק: "+esc(c==="deal"?pl(x):x.alias||"לקוח"),"הוסיף: "+esc(agentOf(x))]);
+  const seen=new Set();for(const x of [...deals,...watchDeals])if(x.incomplete&&x.ownerId===me&&!seen.has(x.id)&&!CLOSEDF.includes(flowOf(x))){seen.add(x.id);out.push([`data-deal="${esc(x.id)}"`,"להשלים פרטים: "+esc(pl(x)),+x.price?ils(x.price):"חסר מחיר"])}
+  for(const i of investors)if(i.incomplete&&i.ownerId===me&&!isOff(i))out.push([`data-hinv="${esc(i.id)}"`,"להשלים פרטים: "+esc(i.alias||"לקוח"),"הון עצמי ומה מחפשים"]);
+  return out}
+function sxFits(i){return deals.filter(d=>!CLOSEDF.includes(flowOf(d))&&!isPend(d)).map(d=>({d,f:fits(d,i),fl:floorFit(d,i)})).filter(m=>m.f.ok).sort((a,b)=>(b.fl-a.fl)||(b.f.rank-a.f.rank))}
+let sxAll=false;document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("[data-sxall]")){sxAll=true;renderHome()}});
+function sxHome(){const box=$("v-home"),pr=profiles[me]||{};if(!box)return;
+  if(!db||!me){box.innerHTML='<h1 class="sx-h">NEXSUS</h1><p class="sx-none">טוען…</p>';return}
+  if(!pr.name){box.innerHTML=`<h1 class="sx-h">ברוכים הבאים</h1><div class="sx-list">${sxIt('data-sx="me"',"מתחילים כאן: ממלאים שם וטלפון","לוקח דקה","big")}</div>`;return}
+  const td=sxTodo(),n=sxAll?td.length:5,mt=investors.filter(i=>i.ownerId===me&&!isPend(i)&&!i.incomplete).map(i=>({i,m:sxFits(i)})).filter(z=>z.m.length).sort((a,b)=>invScore(b.i).total-invScore(a.i).total);
+  const html=`<h1 class="sx-h">שלום ${esc(String(pr.name).split(/\s*·\s*/)[0].split(" ")[0])}</h1>
+  <div class="sx-two">${canDeals()?'<button class="btn" type="button" data-sx="newdeal">עסקה חדשה</button>':""}${canInv()?'<button class="btn ghost" type="button" data-sx="newinv">לקוח חדש</button>':""}</div>
+  <h2 class="sx-sec">מה יש לי לעשות${td.length?` (${td.length})`:""}</h2><div class="sx-list">${td.slice(0,n).map(t=>`<button type="button" class="sx-row" ${t[0]}><span class="t"><b>${t[1]}</b><small${t[3]?' class="late"':""}>${t[2]}</small></span></button>`).join("")||'<p class="sx-none">הכול סגור. אין משימות פתוחות.</p>'}${td.length>n?`<button type="button" class="sx-it" data-sxall="1">עוד ${td.length-n}</button>`:""}</div>
+  ${mt.length?`<h2 class="sx-sec">עסקאות שמתאימות ללקוחות שלי</h2><div class="sx-list">${mt.slice(0,5).map(z=>`<button type="button" class="sx-row" data-deal="${esc(z.m[0].d.id)}"><span class="t"><b>${esc(z.i.alias||"לקוח")}</b><small>${esc(z.m[0].d.address)}, ${esc(z.m[0].d.city)}${z.m.length>1?` · ועוד ${z.m.length-1}`:""}</small></span><span class="e"><b>${ils(z.m[0].d.price)}</b></span></button>`).join("")}</div>`:""}`;
+  if(box.dataset.sxh!==html||!box.querySelector(".sx-h")){box.dataset.sxh=html;box.innerHTML=html}}
+{const _rh=renderHome;renderHome=function(){if(sxActive())sxHome();else{const b=$("v-home");if(b)delete b.dataset.sxh;_rh()}}}
+{const _t=x18HomeTiles,_b=x18HomeBtn;x18HomeTiles=function(){if(sxActive()){renderHome();return}_t()};x18HomeBtn=function(){if(!sxActive())_b()}}
+
+/* deals: search, five filters, one line per deal */
+function sxDealRow(x){const b=plan(x),kn=(KINDS.find(k=>k[0]===x.kind)||[,""])[1],ph=photoOrder(x)[0],f=(FLOW.find(z=>z[0]===flowOf(x))||[,""])[1];
+  return `<button type="button" class="sx-row" data-deal="${esc(x.id)}">${ph?`<span class="th" style="background-image:url('/_blob/${encodeURIComponent(ph)}')"></span>`:""}<span class="t"><b>${esc(x.address||"כתובת חסרה")}${x.city?", "+esc(x.city):""}</b><small>${esc([kn,x.incomplete?"חסרים פרטים":f].filter(Boolean).join(" · "))}</small><small>${esc(agentOf(x))}</small></span><span class="e"><b>${+x.price?ils(x.price):"חסר מחיר"}</b><small>${+x.price?"הון "+ils(b.equity):""}</small></span></button>`}
+{const _rd=renderDeals;renderDeals=function(){if(!sxActive()){_rd();return}
+  for(const i of ["fk","fs","fl","fa"])$(i).value="";_rd();
+  const q=$("q").value.trim(),uq=a=>a.filter((x,j)=>a.findIndex(y=>y.id===x.id)===j),cl=x=>CLOSEDF.includes(flowOf(x)),pub=deals.filter(x=>(x.visibility!=="external"||canEdit(x))&&x.status!=="market"),all=uq([...deals,...watchDeals]);
+  const S={act:["פעילות",pub.filter(x=>!cl(x))],mine:["שלי",all.filter(x=>x.ownerId===me&&!cl(x))],fix:["להשלמה",all.filter(x=>x.incomplete&&!cl(x))],track:["במעקב",watchDeals.filter(x=>!cl(x))],done:["נסגרו",pub.filter(cl)]};if(!S[sxF])sxF="act";
+  $("sx-chips").innerHTML=Object.entries(S).map(([k,[l,a]])=>`<button type="button" class="sx-chip" data-sxf="${k}" aria-pressed="${sxF===k}">${l} (${a.length})</button>`).join("");
+  const L=(q?uq([...pub,...all]):S[sxF][1]).filter(x=>!q||[x.address,x.city,agentOf(x)].join(" ").includes(q)).sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0));
+  $("deal-list").innerHTML=`<div class="sx-list">${L.map(sxDealRow).join("")||`<p class="sx-none">${q?"לא נמצאה עסקה כזו.":"אין כאן עסקאות."}</p>`}</div>`}}
+
+/* deal page: the numbers, the main buttons, and everything else folded by subject */
+function sxFold(k,t,nodes,sub){const d=document.createElement("details");d.className="sx-f";d.open=sxDOpen.has(k);d.innerHTML=`<summary>${t}${sub?` <small>${sub}</small>`:""}</summary><div class="b"></div>`;nodes.filter(Boolean).forEach(n=>d.lastChild.append(n));d.addEventListener("toggle",()=>{d.open?sxDOpen.add(k):sxDOpen.delete(k)});return d}
+function sxDeal(id){const v=$("v-deal"),x=deals.find(d=>d.id===id)||watchDeals.find(d=>d.id===id);if(!x||!$("d-act"))return;
+  const y=verOf(x),b=plan(y),best=b.sc.reduce((a,c)=>!a||c.roe>a.roe?c:a,null),hasX=+y.s1p>0||+y.s2p>0||+y.s3p>0,act=$("d-act"),side=[...v.querySelectorAll(".detail>.side>.panel")],doc=v.querySelector(".detail>div"),old=[act.parentElement,v.querySelector(".detail")];
+  const h=document.createElement("div"),stop=x18BuyerIssues(y).filter(i=>i.block),kn=(KINDS.find(k=>k[0]===x.kind)||[,""])[1],fl=(FLOW.find(z=>z[0]===flowOf(x))||[,""])[1],nm=(side[1]&&/\((\d+)\)/.exec((side[1].querySelector("h2")||{}).textContent||"")||[])[1]||"0";
+  h.innerHTML=`<h1 class="sx-h" style="margin:0">${esc(x.address||"כתובת חסרה")}${x.city?", "+esc(x.city):""}</h1><p class="sx-none">${esc([kn,fl,agentOf(x)].filter(Boolean).join(" · "))}</p><div class="sx-nums"><span>מחיר<b>${+y.price?ils(y.price):"חסר"}</b></span><span>הון עצמי<b>${+y.price?ils(b.equity):"–"}</b></span><span>תשואה על ההון<b>${best&&hasX?pct(best.roe):"–"}</b></span></div>${stop.length?`<div class="sx-stop"><b>אי אפשר לשלוח ללקוח עד שמתקנים:</b> ${stop.map(i=>esc(i.t)).join(" ")}</div>`:""}<div class="sx-act"></div>`;
+  const row=h.querySelector(".sx-act"),pick=re=>{const n=[...act.children].find(n=>re.test(n.textContent.trim())&&/^(BUTTON|A)$/.test(n.tagName));if(n)row.append(n)};
+  pick(/^✓ בדקתי/);pick(/פרסום עכשיו/);pick(/^🔗/);pick(/^📲/);pick(/^עריכה$/);
+  const keep=["d-ext","d-rev","d-quick"].map($);v.prepend(h);h.after(...keep.filter(Boolean));
+  const chk=sxFold("chk","מה חסר, בדיקות ושיפוץ",[$("d-top")]);if(stop.length)v.append(chk);
+  v.append(sxFold("plan","תוכנית עסקית, תמונות ומסמכים",[doc]),sxFold("inv","לקוחות שמתאימים",[side[1]],`(${nm})`),sxFold("flow","שלב העסקה ומסמכי הנכס",[$("d-flow")],esc(fl)),...(stop.length?[]:[chk]),sxFold("score","ציון NEXSUS",[side[0]]),sxFold("fin","רווח NEXSUS בעסקה",[$("d-fin")]),sxFold("act","עוד פעולות ושליחה",[act,side[2]]));
+  old.forEach(n=>n&&n.remove())}
+{const _od=openDeal;openDeal=function(id,keep){if(!sxActive()){_od(id,keep);return}
+  const ae=document.activeElement;if(keep&&ae&&$("v-deal").contains(ae)&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName))return;
+  if(!keep||sxDId!==id)sxDOpen=new Set();sxDId=id;const y=scrollY;_od(id,keep);if(curDeal===id){try{sxDeal(id)}catch(e){console.error(e)}if(keep)scrollTo(0,y)}}}
+
+/* clients: one line each, the full card inside */
+{const _ri=renderInvestors;renderInvestors=function(){_ri();if(!sxActive())return;const box=$("inv-list"),cs=box.querySelector(":scope>.cards");
+  const mine=investors.filter(i=>i.ownerId===me&&i.life!=="archive").length;const fl=sxInvF||(mine?"mine":"all");
+  box.insertAdjacentHTML("afterbegin",`<h1 class="sx-h">לקוחות</h1><div class="sx-two" style="margin-bottom:12px">${canInv()?'<button class="btn" type="button" data-sx="newinv">לקוח חדש</button>':""}</div><div style="display:flex;gap:6px;margin:0 0 12px">${[["mine","שלי"],["all","כולם"]].map(([k,l])=>`<button type="button" class="sx-chip" data-sxif="${k}" aria-pressed="${fl===k}">${l}</button>`).join("")}</div>`);
+  if(!cs)return;let shown=0;for(const c of [...cs.children]){const e=c.querySelector("[data-inv]"),i=e&&investors.find(z=>z.id===e.dataset.inv);if(!i)continue;
+    if(fl==="mine"&&i.ownerId!==me){c.remove();continue}shown++;
+    const miss=p19InvMiss(i),n=sxFits(i).length,d=document.createElement("details");d.className="sx-f";d.open=sxIOpen.has(i.id);d.dataset.sxinv=i.id;
+    d.innerHTML=`<summary><span class="t">${esc(i.alias||"לקוח")}<br><small>${+i.equity?"הון "+ils(i.equity):"חסר הון עצמי"} · ${n?(n===1?"עסקה אחת מתאימה":n+" עסקאות מתאימות"):"אין עדיין עסקה מתאימה"}${fl==="all"?" · "+esc(agentOf(i)):""}</small>${miss.length?`<br><small>חסר: ${esc(miss.slice(0,2).join(", "))}</small>`:""}</span></summary><div class="b"></div>`;
+    d.addEventListener("toggle",()=>{d.open?sxIOpen.add(i.id):sxIOpen.delete(i.id)});c.replaceWith(d);d.lastChild.append(c)}
+  if(!shown)cs.innerHTML='<p class="sx-none">עוד אין לך לקוחות. מתחילים בכפתור "לקוח חדש".</p>'}}
+
+/* new deal: paste + the six basics; the rest folded */
+{const _rq=renderQuick;renderQuick=function(){const box=$("quick-body"),was=box&&box.dataset.ready;_rq();if(!sxActive()||was||!$("q-text"))return;
+  const g=$("q-address").closest(".grid2"),d=document.createElement("details");d.className="sx-f";d.style.marginTop="12px";d.innerHTML='<summary>פרטים נוספים <small>לא חובה</small></summary><div class="b"><div class="grid2"></div></div>';const t=d.querySelector(".grid2");
+  for(const i of ["q-floor","q-kind","q-atype","q-link","q-lmsg","q-brkw","q-src"]){const e=$(i);if(e)t.append(e.closest("label")||e)}
+  const n=$("q-notes").closest("label");n.style.marginTop="";n.style.gridColumn="1/-1";t.append(n);g.after(d)}}
+/* client form: the basics and a phone; everything else in one fold. Saving and its checks are unchanged */
+{const _if=invForm;invForm=function(x){_if(x);if(!sxActive())return;const f=$("iform"),top=f.querySelector(".x18-imain"),sv=$("i-save");if(!top||!sv)return;
+  const ph=$("i-phone");if(ph)top.append(ph.closest("[data-only]")||ph.closest("label"));const h=f.querySelector("h2");if(h)h.textContent=x?"עריכת לקוח":"לקוח חדש";
+  const mv=[];for(let n=top.nextElementSibling;n;n=n.nextElementSibling)if(!n.contains(sv)&&!n.contains($("i-cancel"))&&!n.matches("p"))mv.push(n);
+  const d=sxFold("iform","פרטים נוספים, מימון ועמלה",mv,"לא חובה");d.open=false;top.after(d)}}
+/* market: status panels and settings folded, listings first */
+{const _ro=renderOpps;renderOpps=function(){_ro();if(!sxActive())return;const box=$("opps-body"),r=$("x18-route");if(!r)return;
+  const h=box.querySelector("h1");if(h)h.textContent="מודעות מהשוק";
+  const ot=$("x18-ov")&&$("x18-ov").nextElementSibling;if(ot&&ot.querySelector("[data-x18otf]")&&!x18OtF)ot.hidden=true;
+  for(const c of box.querySelectorAll(".x18-opp")){const a=c.querySelector("h3"),p=c.querySelector(".nums b"),z=[...c.querySelectorAll(".nums b")].slice(1).map(q=>q.textContent),st=c.querySelector(".row .tag"),k="o:"+c.dataset.oid,d=sxFold(k,`<span class="t">${esc(a?a.textContent:"")}<br><small>${esc([p&&p.textContent,z[0]&&z[0]!=="—"&&z[0]+" חדרים",z[1]&&z[1]!=="—"&&z[1],st&&st.textContent].filter(Boolean).join(" · "))}</small></span>`,[]);d.classList.add("sx-opp");c.replaceWith(d);d.lastChild.append(c)}
+  const mv=[];for(let n=r.previousElementSibling;n&&n!==h;n=n.previousElementSibling)if(!n.matches(".sub"))mv.unshift(n);
+  box.append(sxFold("opps","סינון, אזורים והדבקת מודעה",mv))}}
+sxBody();
+/* SX-END */
 /* start */
 buildForm();p20Form();fillForm({...BLANK,...P20_NEW});renderPreview();
 {const lab=$("f-comps").closest("label");lab.insertAdjacentHTML("afterend",`<div class="row" style="margin-top:6px;align-items:center"><label class="btn ghost" style="cursor:pointer">ייבוא קובץ מרשות המיסים (Excel / CSV)<input type="file" id="f-compsfile" accept=".xlsx,.xls,.csv" hidden></label><span class="hint" id="f-compsmsg" style="margin:0">באתר רשות המיסים: מחפשים את הרחוב או השכונה, מורידים את העסקאות לאקסל ומעלים כאן. המערכת לוקחת שנתיים אחורה ושטח דומה (עד 25% מהנכס).</span></div>`);
