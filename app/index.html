@@ -1370,6 +1370,8 @@ body.sx:not(.shop) #opps-body .cards{grid-template-columns:minmax(0,1fr)!importa
 body.sx:not(.shop) details.sx-opp>.b>.card{border:0!important;background:none;box-shadow:none}
 body.sx:not(.shop) #opps-body [hidden]{display:none!important}
 body.sx:not(.shop){scroll-padding-bottom:170px}html:has(body.sx){scroll-padding-bottom:calc(90px + var(--p19b,0px))}
+.sx-note{border:1px solid #A9643A;border-radius:10px;padding:10px 12px;margin:10px 0;font-size:16px}.sx-note[hidden]{display:none}
+.sx-plan{width:100%;min-height:52px;font-size:17px;margin:0 0 8px}
 /* SX-END */
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap">
@@ -5088,7 +5090,7 @@ async function importComps(file){
   return {n:out.length,skipped};
 }
 /* ---------- SX: simple view for the team (nadav 2027-01-02: "the app is too complicated, make it easy for the employees") ----------
-   A layer over the existing screens. It writes nothing to the database and changes no permission: every button here calls the code that was already there.
+   A layer over the existing screens. It changes no permission, and its buttons call the code that was already there. Its only write of its own is the automatic text in a client's private plan copy (sxPlanText).
    Default for everyone; each person can switch to the full view in "עוד" and back. Choice is kept on the device. */
 let sxOn=(()=>{try{return localStorage.getItem("nxSimple")!=="0"}catch(e){return true}})(),sxGoMe=false,sxF="act",sxInvF="",sxDOpen=new Set(),sxDId=null;const sxIOpen=new Set();
 const sxActive=()=>sxOn&&!shop&&!clientTok&&!viewOnly;
@@ -5103,7 +5105,7 @@ function sxBody(){document.body.classList.toggle("sx",sxActive())}
 function sxClose(){const s=$("sx-sheet");s.className="";s.innerHTML=""}
 function sxSheet(h){const s=$("sx-sheet");s.innerHTML=`<div class="in">${h}<button type="button" class="btn ghost" data-sx="close" style="width:100%;margin-top:16px;min-height:48px">סגירה</button></div>`;s.className="on";const b=s.querySelector("button");if(b)b.focus()}
 const sxIt=(a,t,s,c)=>`<button type="button" class="sx-it${c?" "+c:""}" ${a}>${t}${s?`<small>${s}</small>`:""}</button>`;
-function sxAdd(){const d=canDeals(),i=canInv();sxSheet(`<h2>מה מוסיפים?</h2>${d?sxIt('data-sx="newdeal"',"עסקה חדשה","מדביקים הודעה או קישור, והפרטים מתמלאים לבד","big"):""}${i?sxIt('data-sx="newinv"',"לקוח חדש","שם, הון עצמי ומה מחפשים","big"):""}${d||i?"":'<p class="sx-none" style="margin-top:12px">עוד לא נקבע לך תפקיד. בקשו מנדב לקבוע אותו, ואז אפשר להוסיף.</p>'}`)}
+function sxAdd(){const d=canDeals(),i=canInv();sxSheet(`<h2>מה מוסיפים?</h2>${d?sxIt('data-sx="newdeal"',"עסקה חדשה","מדביקים הודעה או קישור, והפרטים מתמלאים לבד","big"):""}${i?sxIt('data-sx="newinv"',"לקוח חדש","שם, הון עצמי ומה מחפשים","big"):""}${d?sxIt('data-sx="build"',"תוכנית עסקית חדשה","לדירה חדשה. לעסקה או ללקוח קיימים נכנסים מהכרטיס שלהם","big"):""}${d||i?"":'<p class="sx-none" style="margin-top:12px">עוד לא נקבע לך תפקיד. בקשו מנדב לקבוע אותו, ואז אפשר להוסיף.</p>'}`)}
 function sxMore(){const nt=x18Tasks.filter(t=>t.who===me&&t.status!=="done").length,has=i=>!!$(i);
   sxSheet(`<h2>עוד</h2><h3>עבודה יומית</h3><div class="g">${sxIt('data-sxv="tasks"',"משימות"+(nt?` (${nt})`:""))}${sxIt('data-sxv="opps"',"מודעות מהשוק")}${sxIt('data-sxv="hot"',"עסקאות במתחמים")}${sxIt('data-sx="mat"',"חומרים ללקוח")}</div>
   <h3>מחשבונים ומידע</h3><div class="g">${canDeals()?sxIt('data-sx="build"',"תוכנית עסקית"):""}${sxIt('data-sxv="mortgage"',"משכנתא")}${sxIt('data-sxv="nxcalc"',"מחשבון עסקה")}${sxIt('data-sxv="renewal"',"מחשבון התחדשות")}${sxIt('data-sxv="zones"',"מתחמי התחדשות")}${sxIt('data-sxv="urauth"',"ועדה ומינהלות")}${sxIt('data-sxv="news"',"חדשות")}${sxIt('data-sxv="yesodot"',"תיווך יסודות")}</div>
@@ -5168,15 +5170,49 @@ function sxDeal(id){const v=$("v-deal"),x=deals.find(d=>d.id===id)||watchDeals.f
   const y=verOf(x),b=plan(y),best=b.sc.reduce((a,c)=>!a||c.roe>a.roe?c:a,null),hasX=+y.s1p>0||+y.s2p>0||+y.s3p>0,act=$("d-act"),side=[...v.querySelectorAll(".detail>.side>.panel")],doc=v.querySelector(".detail>div"),old=[act.parentElement,v.querySelector(".detail")];
   const h=document.createElement("div"),stop=x18BuyerIssues(y).filter(i=>i.block),kn=(KINDS.find(k=>k[0]===x.kind)||[,""])[1],fl=(FLOW.find(z=>z[0]===flowOf(x))||[,""])[1],nm=(side[1]&&/\((\d+)\)/.exec((side[1].querySelector("h2")||{}).textContent||"")||[])[1]||"0";
   h.innerHTML=`<h1 class="sx-h" style="margin:0">${esc(x.address||"כתובת חסרה")}${x.city?", "+esc(x.city):""}</h1><p class="sx-none">${esc([kn,fl,agentOf(x)].filter(Boolean).join(" · "))}</p><div class="sx-nums"><span>מחיר<b>${+y.price?ils(y.price):"חסר"}</b></span><span>הון עצמי<b>${+y.price?ils(b.equity):"–"}</b></span><span>תשואה על ההון<b>${best&&hasX?pct(best.roe):"–"}</b></span></div>${stop.length?`<div class="sx-stop"><b>אי אפשר לשלוח ללקוח עד שמתקנים:</b> ${stop.map(i=>esc(i.t)).join(" ")}</div>`:""}<div class="sx-act"></div>`;
+  const vk=window.__x18vk[x.id],vr=vk&&myVers[vk],ps=canDeals()||investors.some(sxCanPlan);
+  if(vr)h.querySelector(".sx-nums").insertAdjacentHTML("beforebegin",`<div class="sx-note"><b>מוצגת התוכנית של ${esc((vr.forInv&&vr.forInv.alias)||"הלקוח")}</b><div class="row" style="gap:8px;margin-top:8px"><button type="button" class="btn ghost" data-sxpedit="${esc(x.id)}">עריכת התוכנית</button><button type="button" class="btn ghost" data-sxpo="${esc(x.id)}">חזרה לתוכנית הדירה</button></div></div>`);
   const row=h.querySelector(".sx-act"),pick=re=>{const n=[...act.children].find(n=>re.test(n.textContent.trim())&&/^(BUTTON|A)$/.test(n.tagName));if(n)row.append(n)};
+  if(ps)row.insertAdjacentHTML("beforeend",`<button type="button" class="btn" data-sxpdeal="${esc(x.id)}">תוכנית עסקית</button>`);
   pick(/^✓ בדקתי/);pick(/פרסום עכשיו/);pick(/^🔗/);pick(/^📲/);pick(/^עריכה$/);
   const keep=["d-ext","d-rev","d-quick"].map($);v.prepend(h);h.after(...keep.filter(Boolean));
   const chk=sxFold("chk","מה חסר, בדיקות ושיפוץ",[$("d-top")]);if(stop.length)v.append(chk);
   v.append(sxFold("plan","תוכנית עסקית, תמונות ומסמכים",[doc]),sxFold("inv","לקוחות שמתאימים",[side[1]],`(${nm})`),sxFold("flow","שלב העסקה ומסמכי הנכס",[$("d-flow")],esc(fl)),...(stop.length?[]:[chk]),sxFold("score","ציון NEXSUS",[side[0]]),sxFold("fin","רווח NEXSUS בעסקה",[$("d-fin")]),sxFold("act","עוד פעולות ושליחה",[act,side[2]]));
   old.forEach(n=>n&&n.remove())}
-{const _od=openDeal;openDeal=function(id,keep){if(!sxActive()){_od(id,keep);return}
+{const _od=openDeal;openDeal=function(id,keep){if(!keep)sxLastOpen=id;if(!sxActive()){_od(id,keep);return}
   const ae=document.activeElement;if(keep&&ae&&$("v-deal").contains(ae)&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName))return;
   if(!keep||sxDId!==id)sxDOpen=new Set();sxDId=id;const y=scrollY;_od(id,keep);if(curDeal===id){try{sxDeal(id)}catch(e){console.error(e)}if(keep)scrollTo(0,y)}}}
+
+/* business plan, from a deal or from a client (nadav 2027-01-02). A client's plan is the existing per-client version (x18ClientVer): a private copy, the deal itself never changes */
+let sxPlanFor=null,sxPInv=null,sxLastOpen=null;
+const sxCanPlan=i=>!!(db&&me&&i&&!isPend(i)&&(i.ownerId===me||isOwner||cap("viewAll")));
+const sxDealOf=id=>deals.find(d=>d.id===id)||watchDeals.find(d=>d.id===id);
+const sxDName=x=>esc([x.address,x.city].filter(Boolean).join(", ")||"עסקה בלי כתובת");
+const sxPlansOf=i=>Object.keys(myVers).filter(k=>k.endsWith("~"+i.id)).map(k=>sxDealOf(k.split("~")[0])).filter(Boolean);
+function sxPlanRows(i,q){const have=new Set(sxPlansOf(i).map(x=>x.id)),fit=sxFits(i).map(m=>m.d),ids=new Set(fit.map(d=>d.id)),hit=x=>!q||[x.address,x.city].join(" ").includes(q);
+  const rest=[...deals,...watchDeals].filter((x,j,a)=>a.findIndex(y=>y.id===x.id)===j&&!ids.has(x.id)&&x.address&&!CLOSEDF.includes(flowOf(x))).sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0));
+  const row=x=>sxIt(`data-sxpd="${esc(x.id)}"`,sxDName(x),+x.price?ils(x.price):"חסר מחיר"),sec=(t,a)=>{a=a.filter(x=>!have.has(x.id)&&hit(x));return a.length?`<h3>${t}</h3><div class="sx-list">${a.slice(0,30).map(row).join("")}</div>${a.length>30?'<p class="sx-none">יש עוד. מחפשים לפי כתובת.</p>':""}`:""};
+  return sec("עסקאות שמתאימות ללקוח",fit)+sec(fit.length?"שאר העסקאות":"עסקאות קיימות",rest)||`<p class="sx-none" style="margin-top:12px">${q?"לא נמצאה עסקה כזו.":"אין עוד עסקאות לבחירה."}</p>`}
+function sxPlanInv(id){const i=investors.find(z=>z.id===id);if(!sxCanPlan(i))return;sxPInv=id;const h=sxPlansOf(i);
+  sxSheet(`<h2>תוכנית עסקית ל${esc(i.alias||"לקוח")}</h2>${h.length?`<h3>תוכניות שכבר הכנת</h3><div class="sx-list">${h.map(x=>sxIt(`data-sxpd="${esc(x.id)}"`,sxDName(x),"פתיחה")).join("")}</div>`:""}${canDeals()?sxIt('data-sxpnew="1"',"תוכנית עסקית חדשה","לדירה שעוד לא נמצאת בעסקאות","big"):""}<label class="f" style="margin-top:14px">או בוחרים עסקה קיימת<input id="sx-pq" type="search" placeholder="חיפוש לפי כתובת או עיר"></label><div id="sx-pl">${sxPlanRows(i,"")}</div>`)}
+function sxPlanDeal(id){const x=sxDealOf(id);if(!x)return;const L=investors.filter(sxCanPlan),f=new Set(L.filter(i=>sxFits(i).some(m=>m.d.id===id)).map(i=>i.id)),row=i=>sxIt(`data-sxpi="${esc(i.id)}" data-sxpx="${esc(id)}"`,esc(i.alias||"לקוח"),[myVers[id+"~"+i.id]?"כבר יש תוכנית":"",f.has(i.id)?"העסקה מתאימה ללקוח":"",+i.equity?"הון "+ils(i.equity):"חסר הון עצמי"].filter(Boolean).join(" · "));
+  sxSheet(`<h2>תוכנית עסקית</h2><p class="sx-none">${sxDName(x)}</p>${sxIt(`data-sxpo="${esc(id)}"`,"התוכנית של הדירה","בלי שיוך ללקוח","big")}<h3>תוכנית מותאמת ללקוח, לפי ההון והמס שלו</h3><div class="sx-list">${L.sort((a,b)=>f.has(b.id)-f.has(a.id)).map(row).join("")||'<p class="sx-none">עוד אין לך לקוחות.</p>'}</div>`)}
+function sxPlanShow(id){sxDOpen.add("plan");openDeal(id,true);setTimeout(()=>{const d=$("d-doc"),f=d&&d.closest("details");if(f)f.scrollIntoView({block:"start"})},150)}
+/* the automatic lines of "הנחות" (mortgage, equity, purchase tax, gains tax) follow the client's numbers; lines that a person wrote stay as they are */
+async function sxPlanText(key,src){const ref=db.collection("private/"+me+"/versions").doc(key),g=await ref.get(),v=g&&g.exists?g.data():null;if(!v||!v.data||!v.data.assume)return;const L=d=>String(autoGen({...BLANK,...d}).assume||"").split("\n"),k=l=>(/^(משכנתא|ללא משכנתא|הון עצמי|ללא מס רכישה|מס רכישה|מס שבח)/.exec(l)||[""])[0].replace("ללא ",""),was=L(src),now=Object.fromEntries(L(v.data).map(l=>[k(l),l]));
+  const t=v.data.assume.split("\n").map(l=>was.includes(l)&&k(l)?now[k(l)]||l:l).join("\n");if(t!==v.data.assume)await ref.set(JSON.parse(JSON.stringify({...v,data:{...v.data,assume:t},updatedAt:Date.now()})))}
+async function sxPlanOpen(dealId,invId){const x=sxDealOf(dealId),key=dealId+"~"+invId;if(!x||!sxCanPlan(investors.find(z=>z.id===invId)))return;sxClose();
+  try{openDeal(dealId);if(myVers[key])x18VkSet(dealId,key);else{x18VkSet(dealId,"");/* copy from the deal, never from another client's version */const src={...verOf(x)};await x18ClientVer(x,invId);await sxPlanText(key,src)}sxPlanShow(dealId)}catch(e){console.error(e);toast("יצירת התוכנית נכשלה")}}
+function sxPlanNote(){let n=$("sx-pnote");if(!n){n=document.createElement("div");n.id="sx-pnote";n.className="sx-note";$("bform").closest(".build").before(n)}const i=sxPlanFor&&investors.find(z=>z.id===sxPlanFor);n.hidden=!i;n.innerHTML=i?`<b>תוכנית חדשה עבור ${esc(i.alias||"לקוח")}.</b> ממלאים את פרטי הדירה ושומרים. אחרי השמירה נפתחת תוכנית עם ההון והמס של הלקוח. הנתונים שלו לא נשמרים בעסקה עצמה.`:""}
+{const _sn=startNew,_ed=editDeal,_sd=saveDeal;startNew=function(){sxPlanFor=null;myVer=null;/* else a new plan is saved into the client version edited before it */$("b-watch").hidden=false;$("b-msg").textContent="";_sn();sxPlanNote()};editDeal=function(x){sxPlanFor=null;_ed(x);sxPlanNote()};
+  /* a new deal reaches the list a moment after it is saved: wait for it, then open it (and the client's plan, if it was started from a client) */
+  saveDeal=async function(w){const fresh=!editingId&&!myVer,inv=fresh?sxPlanFor:null;sxLastOpen=null;await _sd(w);const id=sxLastOpen;if(!fresh||!id||!sxActive())return;sxPlanFor=null;sxPlanNote();for(let n=0;n<40&&!sxDealOf(id);n++)await new Promise(r=>setTimeout(r,150));if(!sxDealOf(id)){toast("העסקה נשמרה. היא תופיע ברשימת העסקאות בעוד רגע");return}if(inv)await sxPlanOpen(id,inv);else if(curDeal!==id||$("v-deal").hidden)openDeal(id)}}
+document.addEventListener("input",e=>{if(e.target.id==="sx-pq"){const i=investors.find(z=>z.id===sxPInv);if(i)$("sx-pl").innerHTML=sxPlanRows(i,e.target.value.trim())}});
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-sxpinv],[data-sxpdeal],[data-sxpd],[data-sxpi],[data-sxpo],[data-sxpnew],[data-sxpedit]");if(!b)return;const d=b.dataset;
+  if(d.sxpinv)sxPlanInv(d.sxpinv);else if(d.sxpdeal)sxPlanDeal(d.sxpdeal);else if(d.sxpd)sxPlanOpen(d.sxpd,sxPInv);else if(d.sxpi)sxPlanOpen(d.sxpx,d.sxpi);
+  else if(d.sxpo){sxClose();x18VkSet(d.sxpo,"");sxPlanShow(d.sxpo)}
+  else if(d.sxpedit){const x=sxDealOf(d.sxpedit);if(x){editMine(x);show("build")}}
+  else if(d.sxpnew){const i=sxPInv;sxClose();startNew();sxPlanFor=i;sxPlanNote();show("build");scrollTo(0,0)}});
 
 /* clients: one line each, the full card inside */
 {const _ri=renderInvestors;renderInvestors=function(){_ri();if(!sxActive())return;const box=$("inv-list"),cs=box.querySelector(":scope>.cards");
@@ -5186,7 +5222,7 @@ function sxDeal(id){const v=$("v-deal"),x=deals.find(d=>d.id===id)||watchDeals.f
     if(fl==="mine"&&i.ownerId!==me){c.remove();continue}shown++;
     const miss=p19InvMiss(i),n=sxFits(i).length,d=document.createElement("details");d.className="sx-f";d.open=sxIOpen.has(i.id);d.dataset.sxinv=i.id;
     d.innerHTML=`<summary><span class="t">${esc(i.alias||"לקוח")}<br><small>${+i.equity?"הון "+ils(i.equity):"חסר הון עצמי"} · ${n?(n===1?"עסקה אחת מתאימה":n+" עסקאות מתאימות"):"אין עדיין עסקה מתאימה"}${fl==="all"?" · "+esc(agentOf(i)):""}</small>${miss.length?`<br><small>חסר: ${esc(miss.slice(0,2).join(", "))}</small>`:""}</span></summary><div class="b"></div>`;
-    d.addEventListener("toggle",()=>{d.open?sxIOpen.add(i.id):sxIOpen.delete(i.id)});c.replaceWith(d);d.lastChild.append(c)}
+    d.addEventListener("toggle",()=>{d.open?sxIOpen.add(i.id):sxIOpen.delete(i.id)});c.replaceWith(d);if(sxCanPlan(i))d.lastChild.insertAdjacentHTML("beforeend",`<button type="button" class="btn sx-plan" data-sxpinv="${esc(i.id)}">תוכנית עסקית ללקוח</button>`);d.lastChild.append(c)}
   if(!shown)cs.innerHTML='<p class="sx-none">עוד אין לך לקוחות. מתחילים בכפתור "לקוח חדש".</p>'}}
 
 /* new deal: paste + the six basics; the rest folded */
