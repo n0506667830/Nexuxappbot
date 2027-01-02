@@ -1108,6 +1108,7 @@ nav button{white-space:nowrap;flex:0 0 auto;padding:6px 12px;min-height:36px}
 @media(max-width:900px){.apr{grid-template-columns:repeat(2,minmax(0,1fr))}.apr-t{grid-column:1/-1}.apr-s{grid-column:1/-1}}
 .capx select{width:auto;flex:1 1 10em;max-width:18em}.rsg select{width:auto;max-width:12em}
 /* v103: in-app confirm + Tax Authority pull settings */
+.cns{white-space:nowrap;font-size:12px;padding:1px 7px}.cdel{font:inherit;font-size:14px;background:none;border:0;padding:6px 4px;color:inherit;text-decoration:underline;cursor:pointer;white-space:nowrap}.cdel:disabled{opacity:.5}.coff{margin:10px 0;font-size:14px}.coff>div{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}@media print{.cdel,.coff{display:none}}
 .acf{position:fixed;inset:0;z-index:9999;background:rgba(10,14,12,.62);display:flex;align-items:center;justify-content:center;padding:16px}
 .acf>div{background:var(--card,#1E2724);color:var(--cream,#F2EEE6);border:1px solid var(--line,#3a4540);border-radius:6px;max-width:420px;width:100%;padding:20px;box-shadow:0 10px 40px rgba(0,0,0,.4)}
 .acf p{margin:0 0 16px;font-size:18px;line-height:1.5}
@@ -2514,13 +2515,19 @@ function plan(d,o){
 function urFair(d){const p=SP[+d.stage]||.35,y=Math.max(0,d.yearsDel),disc=1.05**y,rentPV=y?d.rent*12*(1-1/disc)/.05:0;return rentPV+(p*d.newValue+(1-p)*d.asisValue)/disc}
 /* comparable sales (Tax Authority): last 24 months, the 6 cheapest per sqm, median per sqm -> value, adjusted for condition and split */
 function parseDate(t){let m=String(t).match(/(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{2,4})/);if(m){let y=+m[3];if(y<100)y+=2000;return new Date(y,+m[2]-1,+m[1])}m=String(t).match(/(\d{4})-(\d{1,2})-(\d{1,2})/);return m?new Date(+m[1],+m[2]-1,+m[3]):null}
+/* nadav 2027-01-02: deals the Tax Authority marks "מחיר לא סטנדרטי" count like the others, are marked in the report, and a team member can delete each one.
+   A deleted line moves from comps to compsOff, so every calculation drops it; it can be put back. compsCalc also skips a deleted deal that a later pull brings again. */
+const NS_RE=/מחיר לא סטנדרטי[\s,.;:·-]*/,compKey=c=>[c.date?c.date.toDateString():c.dateTxt,c.sqm,c.price,(String(c.addr).match(/\d+/)||[""])[0]].join("|");
+const compNote=c=>String(c.note||"").replace(NS_RE,"").trim(),compTag=c=>c.ns?` <span class="tag mid cns">מחיר לא סטנדרטי</span>`:"";
+function compsMove(d,raw,back){const from=back?"compsOff":"comps",to=back?"comps":"compsOff",L=String(d[from]||"").split("\n"),i=L.indexOf(raw);if(i<0)return null;L.splice(i,1);
+  const T=String(d[to]||"").split("\n").filter(l=>l.trim()&&l!==raw);return {[from]:L.join("\n"),[to]:[...T,raw].join("\n")}}
 function parseComps(text){const out=[];for(const line of String(text||"").split("\n")){const l=line.trim();if(!l||l[0]==="#")continue;let c;
   if(l.includes("|")){const p=l.split("|").map(x=>x.trim()),n=x=>+String(x||"").replace(/[^\d.]/g,"")||0;c={addr:p[0],date:parseDate(p[1]||""),dateTxt:p[1]||"",sqm:n(p[2]),rooms:n(p[3]),price:n(p[4]),note:p[5]||""}}
   else{const dm=l.match(/\d{1,2}[\/.]\d{1,2}[\/.]\d{2,4}|\d{4}-\d{1,2}-\d{1,2}/),rest0=dm?l.replace(dm[0]," "):l,cells=rest0.split(/\t| {2,}/).map(x=>x.trim()).filter(Boolean),ai=cells.length>2?cells.findIndex(x=>/[A-Za-z\u0590-\u05FF]/.test(x)):-1,rest=ai>=0?cells.filter((_,j)=>j!==ai).join(" "):rest0,nums=(rest.match(/\d[\d,]*(?:\.\d+)?/g)||[]).map(x=>+x.replace(/,/g,""));
     const price=Math.max(0,...nums.filter(x=>x>=100000)),sqm=nums.find(x=>x>=15&&x<=500&&x<100000)||0,rooms=nums.find(x=>x>=1&&x<=12&&x!==sqm&&(x*2)%1===0)||0;
     c={addr:ai>=0?cells[ai]:(rest.split(/\d/)[0]||"").replace(/[\t,₪]+/g," ").trim(),date:dm?parseDate(dm[0]):null,dateTxt:dm?dm[0]:"",sqm,rooms,price,note:""}}
-  if(c.price>0&&c.sqm>0)out.push({...c,pps:c.price/c.sqm})}return out}
-function compsCalc(d){const all=parseComps(d.comps),lim=new Date();lim.setMonth(lim.getMonth()-24);
+  if(c.price>0&&c.sqm>0)out.push({...c,pps:c.price/c.sqm,raw:line,ns:NS_RE.test(c.note)})}return out}
+function compsCalc(d){const off=d.compsOff?new Set(parseComps(d.compsOff).map(compKey)):null,all=parseComps(d.comps).filter(c=>!off||!off.has(compKey(c))),lim=new Date();lim.setMonth(lim.getMonth()-24);
   /* comps rules (nadav 2026-12-06): only comps within the deal's area ±10 m², valued by the median price per m²; until a נסח טאבו is uploaded, area and value are shown as a range */
   const SQR=10,tsqm=+d.propSqm||+d.sqm||0,tabu=!!(d.docs&&d.docs.tabu);
   const recent=all.filter(c=>!c.date||c.date>=lim),near=recent.filter(c=>!tsqm||Math.abs(c.sqm-tsqm)<=SQR),used=[...near].sort((a,b)=>a.pps-b.pps),far=recent.length-near.length;
@@ -2862,7 +2869,7 @@ function urBlock(d,short){
   if(short)return `<div class="dg"><div><h4>נתוני המתחם</h4>${tbl(["",""],(rows(d.planData).slice(0,3).map(r=>tr([esc(r[0]),esc(r[1]||"")])).join(""))+tr(["יחידות דיור",`${fmt(d.existing)} קיימות, ${fmt(d.newUnits)} חדשות`])+tr(["מכפיל",mult.toFixed(1)]))}</div><div><h4>איפה הפרויקט עומד</h4>${stagesHTML(d)}</div></div>`;
   return "";
 }
-function renderAnalysis(d){
+function renderAnalysis(d,ed){
   const b=plan(d),mult=d.existing>0?d.newUnits/d.existing:0,dev=d.newUnits-d.existing,ratio=d.existing>0?dev/d.existing:0;
   let h=`<article class="doc">${docHead(d.kind==="ur"?"מסמך תמורות ואנליזה":"מסמך אנליזה",d.kind==="ur"?`תמורת הבעלים והערכת הפרויקט – ${d.address}, ${d.city}`:`הערכת העסקה – ${d.address}, ${d.city}`)}`;
   if(d.aSummary)h+=`<div class="box"><b>בקצרה:</b> ${rich(d.aSummary)}</div>`;h+=roomNoteHTML(d);
@@ -2879,9 +2886,11 @@ function renderAnalysis(d){
   const dr=rows(d.drivers),rk=rows(d.risks);
   if(dr.length)h+=`<h4>אנליזה: מה מעלה את ערך הדירה</h4>${tbl(["גורם","הסבר"],dr.map(r=>tr([`<b>${esc(r[0])}</b>`,esc(r[1]||"")])).join(""))}`;
   if(rk.length)h+=`<h4>סיכונים</h4>${tbl(["גורם","הסבר"],rk.map(r=>tr([`<b>${esc(r[0])}</b>`,esc(r[1]||"")])).join(""))}`;
-  {const cc=compsCalc(d);if(cc.used.length||cc.manual||cc.add){
+  {const cc=compsCalc(d),off=ed?parseComps(d.compsOff):[],nsN=cc.used.filter(c=>c.ns).length;if(cc.used.length||cc.manual||cc.add||off.length){
     h+=`<h4>עסקאות השוואה (רשות המיסים, שנתיים אחרונות)</h4>`;
-    if(cc.used.length)h+=tbl(["כתובת","תאריך","#מ״ר","#חדרים","#מחיר","#מחיר למ״ר"],cc.used.map(c=>tr([esc(c.addr||"–")+(c.note?` <small>(${esc(c.note)})</small>`:""),esc(c.date?c.date.toLocaleDateString("he-IL"):c.dateTxt||"–"),`<span>${fmt(c.sqm)}</span>`,`<span>${c.rooms||"–"}</span>`,c.price,Math.round(c.pps)])).join(""));
+    if(cc.used.length)h+=tbl(["כתובת","תאריך","#מ״ר","#חדרים","#מחיר","#מחיר למ״ר"],cc.used.map(c=>tr([esc(c.addr||"–")+(compNote(c)?` <small>(${esc(compNote(c))})</small>`:"")+compTag(c)+(ed&&c.ns?` <button type="button" class="cdel" data-cdel="${esc(c.raw)}">מחיקה מהחישוב</button>`:""),esc(c.date?c.date.toLocaleDateString("he-IL"):c.dateTxt||"–"),`<span>${fmt(c.sqm)}</span>`,`<span>${c.rooms||"–"}</span>`,c.price,Math.round(c.pps)])).join(""));
+    if(nsN)h+=`<p class="note">${nsN===1?"עסקה אחת מסומנת":nsN+" עסקאות מסומנות"} ברשות המיסים "מחיר לא סטנדרטי" ו${nsN===1?"נכללת":"נכללות"} בחישוב.</p>`;
+    if(off.length)h+=`<div class="coff"><b>נמחקו מהחישוב (${off.length})</b>${off.map(c=>`<div><span>${esc(c.addr||"–")}, ${esc(c.dateTxt||"")}, ${ils(c.price)}</span><button type="button" class="cdel" data-cback="${esc(c.raw)}">החזרה לחישוב</button></div>`).join("")}</div>`;
     h+=`<div class="kpis">${cc.used.length?`<div class="kpi"><b>${ils(cc.med)}</b><span>מחיר חציוני למ״ר (${cc.used.length} עסקאות בשטח ${fmt(Math.max(0,cc.bsqm-10))}–${fmt(cc.bsqm+10)} מ״ר)</span></div><div class="kpi"><b>${cc.sqm?ils(cc.base):"–"}</b><span>שווי לפי חציון${cc.sqm?` × ${(+cc.sqm.toFixed(1)).toLocaleString("he-IL")} מ״ר${cc.eqB||cc.eqG?` (${fmt(cc.bsqm)} בנוי${cc.eqB?` + ${+cc.eqB.toFixed(1)} מרפסת`:""}${cc.eqG?` + ${+cc.eqG.toFixed(1)} גינה`:""})`:""}`:" (חסר שטח הנכס)"}</span></div>${cc.att?`<div class="kpi"><b>${ils(cc.att)}</b><span>הצמדות: ${esc(ATT.filter(([k])=>+d[k]).map(([,n])=>n).join(", "))}</span></div>`:""}<div class="kpi"><b>${cc.adj>0?`תוספת ${ils(cc.adj)}`:cc.adj<0?`הפחתה ${ils(-cc.adj)}`:"ללא"}</b><span>התאמות: ${[(ATYPES.find(t=>t[0]===d.assetType)||[,"דירה"])[1],d.cond==="renovated"?"משופצת":d.cond==="fix"?"לשיפוץ":"מצב סביר",d.split?"מחולקת"+(p25Lvl(d)?`, ${p25Lvl(d)[1]}`:""):"לא מחולקת"].join(" · ")}</span></div>`:""}<div class="kpi${cc.add?"":" dark"}"><b>${cc.rng&&!cc.manual?`${ils(cc.lo)} – ${ils(cc.hi)}`:cc.value?ils(cc.value):"–"}</b><span>שווי שוק במצבו היום${cc.manual?" (נקבע ידנית)":cc.rng?` · טווח, עד שיועלה נסח טאבו (שטח ${fmt(Math.max(0,cc.bsqm-10))}–${fmt(cc.bsqm+10)} מ״ר)`:""}</span></div>${cc.add?`<div class="kpi"><b>${ils(cc.add)}</b><span>תוספות${d.addText?": "+esc(d.addText):""}</span></div><div class="kpi dark"><b>${ils(cc.total)}</b><span>שווי העסקה כולל תוספות</span></div>`:""}</div>`;
     if(cc.att&&d.attNote)h+=`<p class="note">פירוט ההצמדות: ${esc(d.attNote)}</p>`;
     if(cc.total&&d.price)h+=`<p class="note">מחיר הרכישה ${ils(d.price)} ${d.price<=cc.total?"נמוך":"גבוה"} ב־${pct(Math.abs(cc.total-d.price)/cc.total)} מהשווי${cc.add?" כולל התוספות":""}. השווי לפי המחיר החציוני למ״ר של עסקאות בשטח ±10 מ״ר מהנכס.${cc.far?` ${cc.far} עסקאות בשטח שונה לא נכללו.`:""}${cc.old?` ${cc.old} עסקאות ישנות משנתיים לא נכללו.`:""}${cc.rng?" עד שיועלה נסח טאבו השטח לא סופי, ולכן השווי מוצג כטווח.":""}</p>`;
@@ -3638,6 +3647,12 @@ function fits(deal,inv){
 
 /* deal detail */
 let curDeal=null,curTab="plan";
+async function compClick(e,x){const b=e.target.closest("[data-cdel],[data-cback]");if(!b||!canEdit(x))return;const back=b.dataset.cback!=null,raw=back?b.dataset.cback:b.dataset.cdel;b.disabled=true;
+  try{const ref=db.collection("deals").doc(x.id),g=await ref.get(),upd=g&&g.exists?compsMove(g.data()||{},raw,back):null;
+    if(!upd){toast("רשימת העסקאות השתנתה בינתיים. פתחו את העסקה מחדש ונסו שוב");b.disabled=false;return}
+    upd.updatedAt=Date.now();await ref.update(upd);Object.assign(x,upd);try{await syncPublic(x.id,x)}catch(err){}
+    toast(back?"העסקה חזרה לחישוב":"העסקה נמחקה מהחישוב");if(curDeal===x.id)openDeal(x.id,true)}
+  catch(err){b.disabled=false;toast("השינוי לא נשמר"+(errTxt(err)?": "+errTxt(err):""))}}
 function openDeal(id,keep){
   {const ae=document.activeElement;if(keep&&ae&&$("v-deal").contains(ae)&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName))return}
   const x=deals.find(d=>d.id===id)||watchDeals.find(d=>d.id===id);if(!x){if(keep){curDeal=null;show("deals")}return}
@@ -3684,7 +3699,7 @@ function openDeal(id,keep){
     del.onclick=async()=>{if(del.dataset.sure){try{await db.collection("deals").doc(x.id).delete();await syncPublic(x.id,null);toast("העסקה נמחקה");show("deals")}catch(e){toast("המחיקה נכשלה")}}else{del.dataset.sure=1;del.textContent="בטוח? לחצו שוב למחיקה"}};
     act.append(ed,del);
   }
-  const draw=()=>{document.querySelectorAll("#d-tabs button").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.p===curTab)));$("d-doc").innerHTML=curTab==="plan"?p20Plan(x,"d:"+x.id):curTab==="analysis"?renderAnalysis(x):curTab==="docs"?renderDocs(x.docs,false):curTab==="videos"?renderVideos(x,canEdit(x)):renderPhotos(x.photos||[],false);if(curTab==="videos"&&canEdit(x))vidWire(x,draw)};
+  const draw=()=>{document.querySelectorAll("#d-tabs button").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.p===curTab)));$("d-doc").onclick=e=>compClick(e,x);$("d-doc").innerHTML=curTab==="plan"?p20Plan(x,"d:"+x.id):curTab==="analysis"?renderAnalysis(x,canEdit(x)):curTab==="docs"?renderDocs(x.docs,false):curTab==="videos"?renderVideos(x,canEdit(x)):renderPhotos(x.photos||[],false);if(curTab==="videos"&&canEdit(x))vidWire(x,draw)};
   p20Draw["d:"+x.id]=draw;$("d-tabs").onclick=e=>{const b=e.target.closest("button");if(b){curTab=b.dataset.p;draw()}};
   renderRev(x);renderQuickBanner(x);renderFlow(x);renderFin(x);try{x18Top(x)}catch(e){console.error(e)}
   if(canEdit(x))compsDealPanel(x,act);
@@ -4621,7 +4636,7 @@ const guideHTML=`<div class="panel" id="g-box" style="margin-top:12px;background
 /* ---------- public storefront: externals see only deals marked visible, through the sender's personal page ---------- */
 const newCode=()=>[...crypto.getRandomValues(new Uint8Array(8))].map(b=>"abcdefghijkmnpqrstuvwxyz23456789"[b%32]).join("");
 const shopUrl=(code,id)=>`${APP_URL}#s-${code}${id?"-"+id:""}`;
-function publicCopy(d){const c={...d};for(const k of ["agentName","agentPhone","agreeNote","ownerId","marketLink","approved","flowLog","soldPrice","buyerInv","coopName","coopPhone","coopFee","qText","qPhone","qFiles","compsReq","groupName"])delete c[k];delete c.planV;delete c.zoneV;{const v=p22Of(d);if(v)c.zoneV=v}if(d.compoundVerified&&!d.zoneOut){const z=zones.find(q=>q.id===(d.compoundVerified.zone||d.compoundId));if(z&&z.geo&&z.geo.st)c.planV={st:z.geo.st,pn:z.geo.pn||z.planNo||"",at:d.compoundVerified.at||0}}if(c.hotRec)c.hotRec={sig:c.hotRec.sig,title:c.hotRec.title,at:c.hotRec.at,by:c.hotRec.by||""};return c}
+function publicCopy(d){const c={...d};for(const k of ["agentName","agentPhone","agreeNote","ownerId","marketLink","approved","flowLog","soldPrice","buyerInv","coopName","coopPhone","coopFee","qText","qPhone","qFiles","compsReq","compsOff","groupName"])delete c[k];delete c.planV;delete c.zoneV;{const v=p22Of(d);if(v)c.zoneV=v}if(d.compoundVerified&&!d.zoneOut){const z=zones.find(q=>q.id===(d.compoundVerified.zone||d.compoundId));if(z&&z.geo&&z.geo.st)c.planV={st:z.geo.st,pn:z.geo.pn||z.planNo||"",at:d.compoundVerified.at||0}}if(c.hotRec)c.hotRec={sig:c.hotRec.sig,title:c.hotRec.title,at:c.hotRec.at,by:c.hotRec.by||""};return c}
 async function syncPublic(id,d){if(!db)return;try{if(d&&d.visibility&&d.visibility!=="brokers"&&!["pending","fix","draft","rejected"].includes(d.review)&&!d.watch)await db.doc("public/"+id).set(publicCopy(d));else await db.doc("public/"+id).delete()}catch(e){}}
 function shopMsg(x,my){const b=plan(x),best=b.sc.reduce((a,c)=>!a||c.roe>a.roe?c:a,null),kn=(KINDS.find(k=>k[0]===x.kind)||[,""])[1];
   return [`היי, כאן ${my.name} מ־NEXSUS.`,`שולח לך נכס שיכול לעניין אותך:`,``,`🏠 ${x.address}, ${x.city} · ${kn}`,`מחיר: ${ils(x.price)} · ${x18EqLine(b)}`,best?`תשואה צפויה על ההון: ${pct(best.roe)} כוללת, ${pct(best.annual)} לשנה (${best.n})`:"",nsTxt(score(x),x),``,`כל הפרטים, התוכנית העסקית, האנליזה, התמונות והמסמכים:`,shopUrl(my.code,x.id),``,`בקישור תוכל לראות גם עוד נכסים שלנו. לכל שאלה אני כאן: ${my.phone||""}`].filter((l,i,a)=>l!==""||a[i-1]!=="").join("\n")}
@@ -4661,7 +4676,7 @@ const p20Cur=(d,key)=>p20As(d,p20Get(key).k);
 /* ---- the first plan, in nadav's order: the deal, its type, value, costs, renovation, closed sales, rent, financing, three scenarios */
 function p20Simple(d){const b=plan(d),f=p19Facts(d),q=compsCalc(d),e=x18Eq(b),ur=d.kind==="ur",ex=d.taxKind==="extra"||d.aptKind==="second",no="לא צוין";
   const T=R=>tbl(["",""],R.filter(Boolean).map(r=>tr([r[0],r[1]===""||r[1]==null?no:`<b>${esc(String(r[1]))}</b>`])).join(""),"p21-t");
-  const S=[...b.sc].sort((x,y)=>x.L<y.L?-1:1),cmp=(L)=>tbl(["כתובת","תאריך","מ״ר","חדרים","מחיר"],L.slice(0,6).map(c=>tr([esc(c.addr||""),esc(c.dateTxt||""),String(c.sqm),c.rooms?String(c.rooms):"",ils(c.price)])).join(""));
+  const S=[...b.sc].sort((x,y)=>x.L<y.L?-1:1),cmp=(L)=>tbl(["כתובת","תאריך","מ״ר","חדרים","מחיר"],L.slice(0,6).map(c=>tr([esc(c.addr||"")+compTag(c),esc(c.dateTxt||""),String(c.sqm),c.rooms?String(c.rooms):"",ils(c.price)])).join(""));
   const news=ur?parseComps(d.compsNew):[],val=q.total?(q.rng&&!q.manual?`${ils(q.lo+q.add)} עד ${ils(q.hi+q.add)}`:ils(q.total)):"";
   return `<article class="doc p20-doc">${docHead("תוכנית עסקית",p19Name(d)||"הנכס")}
   <h4>פרטי העסקה</h4>${T([["כתובת",p19Name(d)],["סוג הנכס",(ATYPES.find(t=>t[0]===d.assetType)||[,""])[1]+(p25Lvl(d)?`${d.assetType==="splitApt"?"":", מחולקת"}, ${p25Lvl(d)[1]}`:"")],["חדרים",f[0][1]],["קומה",f[2][1]],["שטח",f[1][1]],+d.balconySqm?["מרפסת",`${d.balconySqm} מ״ר`]:0,["מצב",f[3][1]],["מחיר",+d.price?ils(d.price):""],["סוג העסקה לפי NEXSUS",p19Kind(d)],ur?["שווי דירת התמורה",+d.newValue?ils(d.newValue):""]:0,["שווי שוק היום",val],ur&&d.developer&&!p22Of(d)?["יזם",d.developer]:0])}
