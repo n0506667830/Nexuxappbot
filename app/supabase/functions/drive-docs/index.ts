@@ -1,5 +1,5 @@
 // Pulls documents from the deal's own Google Drive folder into the deal.
-// The browser never sees the Drive key: secrets DRIVE_SCRIPT_URL and DRIVE_SCRIPT_KEY live in Supabase.
+// The browser never sees the Drive key: it is made and kept in the database vault, and only the service role can read it (drive_cfg, ../../drive-key.sql).
 // The folder is named by the server from the deal itself ("address, city"), never by the caller.
 // deno-lint-ignore-file no-explicit-any
 const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type", "Access-Control-Allow-Methods": "POST, OPTIONS" };
@@ -9,7 +9,7 @@ const TYPES = /^(application\/pdf|image\/(jpeg|png|webp|heic|heif))$/;
 
 export async function handle(req: Request, env: (k: string) => string | undefined, fetcher: typeof fetch = fetch): Promise<Response> {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
-  const url = env("DRIVE_SCRIPT_URL"), key = env("DRIVE_SCRIPT_KEY"), sb = env("SUPABASE_URL"), anon = env("SUPABASE_ANON_KEY");
+  const sb = env("SUPABASE_URL"), anon = env("SUPABASE_ANON_KEY");
   const auth = req.headers.get("authorization") || "";
   if (!auth) return no("auth");
   let b: any; try { b = await req.json(); } catch { return no("bad"); }
@@ -26,7 +26,10 @@ export async function handle(req: Request, env: (k: string) => string | undefine
   if (!d) return no("auth");
   const folder = [d.address, d.city].map((s: any) => String(s || "").trim()).filter(Boolean).join(", ");
   if (!String(d.address || "").trim() || !String(d.city || "").trim()) return no("no_address");
-  if (!url || !key) return no("off");
+  const svc = env("SUPABASE_SERVICE_ROLE_KEY") || "";
+  const c = await fetcher(`${sb}/rest/v1/rpc/drive_cfg`, { method: "POST", headers: { apikey: svc, authorization: "Bearer " + svc, "content-type": "application/json" }, body: "{}" });
+  const { url, key } = c.ok ? (await c.json()) || {} : {} as any;
+  if (!key || !/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(url || "")) return no("off");
   const drive = async (a: any) => { try { const r = await fetcher(url, { method: "POST", body: JSON.stringify({ key, root: "deals", folder, ...a }), redirect: "follow" }); return await r.json(); } catch { return { ok: false, code: "drive" }; } };
   if (b.op === "list") {
     const r = await drive({ op: "list" });
