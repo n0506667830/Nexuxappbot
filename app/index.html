@@ -4822,9 +4822,19 @@ function p19Lead(ag){const o=document.createElement("div");o.className="p19-dlg"
 
 /* links: #s-<code>[-<deal>]. An older build made "#s--<deal>" for visitors without an agent link, and those never opened */
 function parseShop(){const m=location.hash.match(/^#s-([a-z0-9]*)(?:-(.+))?$/);if(m&&m[2]&&m[2].endsWith("~v")){m[2]=m[2].slice(0,-2);shopTab="videos"}return m?{code:m[1],deal:m[2]||null}:null}
+/* ROOM-AGENT: a visitor gets the agent of the link from the server function room_agent(code) (supabase/room-agent.sql).
+   Until it answers no property is drawn, so one the agent hid never shows, not even for a moment. st: load | ok | err */
+let shopAg=null;
+async function shopAgLoad(code){const q=shopAg={code,st:"load",ag:null};
+  for(let i=0;i<3;i++){try{const {data,error}=await window.__sb.rpc("room_agent",{code});if(error)throw error;q.ag=data||null;q.st="ok";break}catch(e){if(i===2){console.error("room_agent",e);q.st="err"}else await new Promise(r=>setTimeout(r,800*(i+1)))}}
+  if(shopAg===q)renderShop()}
 function renderShop(){
   const box=$("v-shop");if(!box||!shop)return;
-  const agentId=shop.code&&Object.keys(profiles).find(id=>profiles[id].code===shop.code),ag=agentId?profiles[agentId]:P19_AG,base="#s-"+p19Code();
+  const ask=!!(shop.code&&shop.code!=="nexsus"&&window.__sb&&!me);
+  if(ask){if(db&&(!shopAg||shopAg.code!==shop.code))shopAgLoad(shop.code);
+    if(!shopAg||shopAg.code!==shop.code||shopAg.st!=="ok"){const bad=shopAg&&shopAg.code===shop.code&&shopAg.st==="err",h=bad?`<div class="empty" role="alert">לא הצלחנו לפתוח את החדר. בודקים את החיבור ומנסים שוב.<br><button class="btn" type="button" id="s-retry" style="margin-top:12px">ניסיון נוסף</button></div>`:'<div class="empty">פותח את החדר…</div>';
+      if(box.__h!==h){box.innerHTML=h;box.__h=h;if(bad)$("s-retry").onclick=()=>{shopAg=null;renderShop()}}return}}
+  const agentId=ask?shopAg.ag&&"room":shop.code&&Object.keys(profiles).find(id=>profiles[id].code===shop.code),ag=agentId?(ask?shopAg.ag:profiles[agentId]):P19_AG,base="#s-"+p19Code();
   const asAgent=x=>({...x,agentName:ag.name,agentPhone:ag.phone,roomNote:((ag.roomNotes||{})[x.id]||"")}),hideS=new Set(ag.roomHide||[]);
   const cur=shop.deal&&!hideS.has(shop.deal)&&pubDeals.find(d=>d.id===shop.deal);
   const card=x0=>{const x=p19Norm(x0),b=plan(x),S=p19Two(b),u=esc(base+"-"+x.id);
