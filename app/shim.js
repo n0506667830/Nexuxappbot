@@ -163,6 +163,11 @@
     },
   };
 
+  /* ---------- Google Drive: the server function drive-docs reads the deal's folder; no key here ---------- */
+  const driveApi = {
+    async call(body) { const { data, error } = await sb.functions.invoke("drive-docs", { body }); return error ? { ok: false, code: "off" } : data; },
+  };
+
   /* ---------- service worker: adds the sign-in token to /_blob/ requests ---------- */
   function idbPut(k, v) { return new Promise((res) => { const o = indexedDB.open("nexsus", 1); o.onupgradeneeded = () => o.result.createObjectStore("kv"); o.onsuccess = () => { const t = o.result.transaction("kv", "readwrite"); t.objectStore("kv").put(v, k); t.oncomplete = () => res(); t.onerror = () => res(); }; o.onerror = () => res(); }); }
   async function pushToken() {
@@ -364,6 +369,6 @@
   })();
 
   window.claude = {
-    use: async (n) => { await ready; return n === "db" ? dbApi : n === "user" ? userApi : n === "assets" ? assetsApi : n === "downloads" ? dlApi : null; },
+    use: async (n) => { await ready; return n === "db" ? dbApi : n === "user" ? userApi : n === "assets" ? assetsApi : n === "downloads" ? dlApi : n === "drive" ? driveApi : null; },
   };
 })();

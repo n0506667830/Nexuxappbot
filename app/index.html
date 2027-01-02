@@ -1,4 +1,4 @@
-<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>NEXSUS</title><meta name="robots" content="noindex"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#1E2724"><meta name="apple-mobile-web-app-title" content="NEXSUS"><meta name="apple-mobile-web-app-capable" content="yes"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><script src="/config.js"></script><script src="/vendor/supabase-2.119.2.js"></script><script src="/shim.js?v=108"></script></head><body>
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>NEXSUS</title><meta name="robots" content="noindex"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#1E2724"><meta name="apple-mobile-web-app-title" content="NEXSUS"><meta name="apple-mobile-web-app-capable" content="yes"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><script src="/config.js"></script><script src="/vendor/supabase-2.119.2.js"></script><script src="/shim.js?v=120"></script></head><body>
 <meta name="claude:search" content="מערכת עבודה פנימית למשרד השקעות נדל״ן: חדר עסקאות, משקיעים וציון מוכנות, מתחמי התחדשות עירונית עם מפה ומחשבונים, אזור אישי ותיווך משותף עם משרד שותף. ממשק כהה בירוק כהה וגיר בעברית.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -1306,6 +1306,80 @@ body.p19-prop{padding-bottom:84px!important}body.p19-prop #nx-bar{position:stati
 .p22-a{color:#A9643A;text-decoration:underline;display:inline-block;padding:8px 0}.p22-ask{display:flex;flex-wrap:wrap;gap:10px;align-items:center;border:1px solid #D8D0C2;border-radius:6px;padding:10px 12px;margin:0 0 12px}
 .p22-ask .f{flex:1 1 200px;margin:0}
 .p23{display:grid;gap:8px;flex:1 1 100%}.p23 details{border-top:1px solid #D8D0C2;padding-top:6px}.p23 summary{cursor:pointer;padding:8px 0;color:#1E2724}.p23 label.btn{cursor:pointer;display:inline-flex;align-items:center}.p23-w{flex-direction:column;align-items:stretch}.p23-img img{width:auto;max-width:100%;max-height:900px;margin:0 auto}.zl-pop .p23{border-top:1px solid #D8D0C2;margin-top:8px;padding-top:8px}.zl-pop .p23 .btn{color:inherit}.zl-pop .p23 label.btn{color:#F2EEE6}
+/* ===== SX: simple view for the team (nadav 2027-01-02). Scoped to body.sx, so the full view is unchanged ===== */
+#sx-nav,#sx-sheet,#sx-chips,#sx-full{display:none}
+body.sx:not(.shop) #nav,body.sx:not(.shop) #subnav,body.sx:not(.shop) #tick,body.sx:not(.shop) #nx-bar{display:none!important}
+body.sx:not(.shop) #sx-nav{display:flex;justify-content:center;gap:4px;background:var(--pine,#1E2724);padding:4px 12px}
+#sx-nav button{flex:0 1 130px;min-height:52px;background:none;border:0;border-radius:8px;color:#D8D0C2;font:400 14px Mik,Arial,sans-serif;cursor:pointer;display:grid;justify-items:center;align-content:center;gap:2px;padding:4px}
+#sx-nav button[aria-current=true]{color:#fff;font-weight:700;background:rgba(242,238,230,.12)}
+#sx-nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#sx-nav .add svg{background:#A9643A;color:#fff;border-radius:50%;padding:5px;width:34px;height:34px;box-sizing:border-box}
+#sx-nav button:focus-visible,.sx-it:focus-visible,.sx-row:focus-visible{outline:3px solid #A9643A;outline-offset:-3px}
+@media(max-width:700px){
+ body.sx:not(.shop) #sx-nav{position:fixed;inset-inline:0;bottom:var(--p19b,0px);z-index:130;padding:4px 6px calc(4px + env(safe-area-inset-bottom,0px));gap:0}
+ body.sx:not(.shop){padding-bottom:calc(86px + var(--p19b,0px) + env(safe-area-inset-bottom,0px))!important}
+ body.sx:not(.shop) #sx-nav button{flex:1 1 0}
+ body.sx:not(.shop) .toast{bottom:calc(84px + var(--p19b,0px) + env(safe-area-inset-bottom,0px))}
+}
+body.sx:not(.shop) #sx-sheet.on{display:flex;position:fixed;inset:0;z-index:145;background:rgba(10,16,14,.6);align-items:flex-end;justify-content:center}
+#sx-sheet .in{background:var(--g);width:100%;max-width:560px;max-height:88vh;overflow:auto;border-radius:16px 16px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom,0px));box-sizing:border-box}
+@media(min-width:701px){body.sx:not(.shop) #sx-sheet.on{align-items:center}#sx-sheet .in{border-radius:12px}}
+#sx-sheet h2{margin:0;font-size:20px}#sx-sheet h3{margin:16px 0 4px;font-size:14px;font-weight:400;color:var(--mute)}
+#sx-sheet .g{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sx-it{min-height:52px;text-align:start;background:var(--g2);border:1px solid var(--line);border-radius:8px;color:inherit;font:400 16px/1.3 Mik,Arial,sans-serif;padding:10px 12px;cursor:pointer}
+.sx-it.big{min-height:64px;font-size:18px;font-weight:700;width:100%;margin-top:10px}
+.sx-it small{display:block;font-size:14px;font-weight:400;color:var(--mute)}
+/* lists */
+.sx-h{margin:0 0 14px;font-size:26px}.sx-sec{margin:22px 0 8px;font-size:18px}
+.sx-list{display:grid;gap:8px;max-width:760px}
+.sx-row{display:flex;gap:12px;align-items:center;width:100%;box-sizing:border-box;text-align:start;background:var(--g2);border:1px solid var(--line);border-radius:10px;color:inherit;font:400 16px/1.35 Mik,Arial,sans-serif;padding:12px;min-height:60px;cursor:pointer;text-decoration:none}
+.sx-row .t{flex:1;min-width:0}.sx-row b{display:block;font-size:17px;overflow-wrap:anywhere}.sx-row small{display:block;font-size:14px;color:var(--mute)}
+.sx-row small.late{color:var(--bad)}.sx-row .e{text-align:end;white-space:nowrap}.sx-row .e b{font-family:var(--num);font-weight:400;font-size:19px}
+.sx-row .th{width:64px;height:64px;border-radius:8px;background:var(--line) center/cover;flex:none}
+.sx-two{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:760px}.sx-two .btn{min-height:58px;font-size:17px}
+.sx-two .btn:only-child{grid-column:1/-1}
+.sx-none{color:var(--mute);margin:0;font-size:16px}
+/* home */
+body.sx:not(.shop) #v-home.sx-off,body.sx:not(.shop):not(.sx-me) #v-me{display:none}
+body.sx.sx-me:not(.shop) #v-home{display:none}
+/* deals */
+body.sx:not(.shop) #v-deals>.row:first-child{display:none}
+body.sx:not(.shop) #v-deals select{display:none}
+body.sx:not(.shop) #v-deals #q{max-width:760px!important;width:100%;min-height:48px}
+body.sx:not(.shop) #sx-chips{display:flex;gap:6px;overflow-x:auto;margin:0 0 12px;scrollbar-width:none}
+.sx-chip{flex:none;min-height:42px;padding:6px 14px;border-radius:21px;border:1px solid var(--line);background:none;color:inherit;font:400 15px Mik,Arial,sans-serif;cursor:pointer}
+.sx-chip[aria-pressed=true]{background:#1E2724;color:#F2EEE6;border-color:#1E2724;font-weight:700}
+/* deal page + client cards: one fold per subject */
+details.sx-f{background:var(--g2);border:1px solid var(--line);border-radius:10px;margin:0 0 8px}
+details.sx-f>summary{cursor:pointer;min-height:54px;display:flex;align-items:center;gap:8px;padding:8px 14px;font:700 17px Mik,Arial,sans-serif;list-style:none}
+details.sx-f>summary::-webkit-details-marker{display:none}
+details.sx-f>summary::after{content:"";width:9px;height:9px;border:solid currentColor;border-width:0 0 2px 2px;transform:rotate(-45deg);margin-inline-start:auto;flex:none}
+details.sx-f[open]>summary::after{transform:rotate(135deg)}
+details.sx-f>summary small{font-weight:400;font-size:14px;color:var(--mute)}
+details.sx-f>.b{padding:0 12px 12px}
+details.sx-f:has(>.b>#d-fin:empty){display:none}
+.sx-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.sx-nums span{font-size:14px;color:var(--mute)}.sx-nums b{display:block;font:400 21px/1.2 var(--num);color:var(--cream)}
+.sx-stop{border:1px solid var(--bad);border-radius:10px;padding:10px 12px;margin:0 0 10px;font-size:15px}
+.sx-act{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.sx-act>*{flex:1 1 140px;min-height:50px!important;font-size:16px!important}
+body.sx:not(.shop) #v-investors>.row:first-child,body.sx:not(.shop):not(.sx-mat) #inv-mat{display:none}
+body.sx:not(.shop) #inv-list>.cards{display:grid;grid-template-columns:minmax(0,1fr)!important;max-width:760px;gap:0}
+body.sx:not(.shop) #inv-list details.sx-f>.b>.card{border:0!important;background:none;box-shadow:none}
+body.sx:not(.shop) #inv-list details.sx-f>summary .t{min-width:0}
+body.sx:not(.shop) #v-quick .sub,body.sx:not(.shop) #v-opps .sub{display:none}
+body.sx:not(.shop) #opps-body .cards{grid-template-columns:minmax(0,1fr)!important;gap:0;max-width:760px}
+body.sx:not(.shop) details.sx-opp>.b>.card{border:0!important;background:none;box-shadow:none}
+body.sx:not(.shop) #opps-body [hidden]{display:none!important}
+body.sx:not(.shop){scroll-padding-bottom:170px}html:has(body.sx){scroll-padding-bottom:calc(90px + var(--p19b,0px))}
+.sx-note{border:1px solid #A9643A;border-radius:10px;padding:10px 12px;margin:10px 0;font-size:16px}.sx-note[hidden]{display:none}
+.sx-plan{width:100%;min-height:52px;font-size:17px;margin:0 0 8px}
+.sx-qp{border-top:2px solid #A9643A;margin-top:16px;padding-top:12px}.sx-qp h2{margin:0 0 8px;font-size:20px}.sx-qp details.sx-f{margin:12px 0 0}
+.sx-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}.sx-row.on{border:2px solid #A9643A}
+.sx-qp [hidden]{display:none!important}
+.sx-none.late{color:var(--bad)}.sx-note ul{margin:8px 0;padding-inline-start:20px}.sx-note li{margin:4px 0}#sxf-co[hidden]{display:none}
+/* SX-END */
+/* ===== DRV: documents from Google Drive ===== */
+.drv{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line)}.drv-l{list-style:none;margin:8px 0;padding:0;display:grid;gap:10px}.drv-f{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:8px;overflow-wrap:anywhere}.drv-f .row{gap:8px;flex-wrap:nowrap;width:100%}.drv-f select{flex:1;min-width:0;min-height:44px}.drv-f .btn{min-height:44px}.drv-f a{color:var(--ok);font-weight:700}
+/* DRV-END */
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap">
 
@@ -3872,7 +3946,7 @@ function qNorm(t){return String(t||"").replace(/קרית/g,"קריית").replace
 function qParse(raw){const t=qNorm(raw),o={};
   const cities=[...new Set([...QCITIES,...zones.map(z=>z.city).filter(Boolean)])].sort((a,b)=>b.length-a.length);
   for(const c of cities){const i=t.indexOf(c);if(i>=0){o.city=c;break}}
-  const pm=t.match(/(\d+(?:[.,]\d+)?)\s*(?:מיליון|מליון|מ'\s|מיל')/);const pk=t.match(/(\d{3,4})\s*(?:אלף|א'\s)/);const pn=[...t.matchAll(/(?:₪\s*)?(\d{1,3}(?:,\d{3}){1,2}|\d{6,8})(?:\s*₪|\s*ש"ח|\s*שח)?/g)].map(m=>+m[1].replace(/,/g,"")).filter(x=>x>=150000&&x<=60000000);
+  const pm=t.match(/(\d+(?:[.,]\d+)?)\s*(?:מיליון|מליון|מ'\s|מיל')/);const pk=t.match(/(\d{3,4})\s*(?:אלף|א'\s)/);const pn=[...t.replace(/0(?:5\d|[2-9])[-\s]?\d{3}[-\s]?\d{4}/g," ").matchAll(/(?:₪\s*)?(\d{1,3}(?:,\d{3}){1,2}|\d{6,8})(?:\s*₪|\s*ש"ח|\s*שח)?/g)].map(m=>+m[1].replace(/,/g,"")).filter(x=>x>=150000&&x<=60000000);
   if(pm)o.price=Math.round(parseFloat(pm[1].replace(",","."))*1e6);else if(pn.length)o.price=Math.max(...pn);else if(pk)o.price=+pk[1]*1000;
   const rm=t.match(/(\d{1,2}(?:\.5)?)\s*(?:חדרים|חד'|חדר'|ח'|חד\b)/);if(rm)o.rooms=+rm[1];
   const sm=t.match(/(\d{2,4}(?:\.\d+)?)\s*(?:מ"ר|מטר|מ'ר|מר\b|מ"ר)/);if(sm&&+sm[1]>=15&&+sm[1]<=2000)o.sqm=+sm[1];
@@ -5032,6 +5106,477 @@ async function importComps(file){
   $("f-comps").value=out.map(c=>[c.addr,fd(c.d),c.sqm,c.rooms||"",c.price,c.floor?"קומה "+c.floor:""].join(" | ")).join("\n");renderPreview();
   return {n:out.length,skipped};
 }
+/* ---------- SX: simple view for the team (nadav 2027-01-02: "the app is too complicated, make it easy for the employees") ----------
+   A layer over the existing screens. It changes no permission, and its buttons call the code that was already there. Its only write of its own is the automatic text in a client's private plan copy (sxFGo), and the other plans of a deal (sxPlans).
+   Default for everyone; each person can switch to the full view in "עוד" and back. Choice is kept on the device. */
+let sxOn=(()=>{try{return localStorage.getItem("nxSimple")!=="0"}catch(e){return true}})(),sxGoMe=false,sxF="act",sxInvF="",sxDOpen=new Set(),sxDId=null;const sxIOpen=new Set();
+const sxActive=()=>sxOn&&!shop&&!clientTok&&!viewOnly;
+const sxIco={home:'<path d="M3 11l9-8 9 8M5 9.5V21h14V9.5M10 21v-6h4v6"/>',deals:'<path d="M4 21V7l8-4 8 4v14M9 21v-4h6v4M9 9h.01M15 9h.01M9 13h.01M15 13h.01"/>',add:'<path d="M12 5v14M5 12h14"/>',inv:'<circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-7 7-7s7 3 7 7M16 4.5a4 4 0 010 7M18 14.5c2.500 1 4 3.500 4 6.500"/>',more:'<path d="M4 6h16M4 12h16M4 18h16"/>'};
+$("topwrap").insertAdjacentHTML("afterend",`<div id="sx-nav" role="navigation" aria-label="תפריט ראשי">${[["home","בית"],["deals","עסקאות"],["add","הוספה"],["inv","לקוחות"],["more","עוד"]].map(([k,l])=>`<button type="button" data-sx="${k}"${k==="add"?' class="add"':""}><svg viewBox="0 0 24 24" aria-hidden="true">${sxIco[k]}</svg>${l}</button>`).join("")}</div><div id="sx-sheet" role="dialog" aria-modal="true"></div>`);
+$("nav").insertAdjacentHTML("beforeend",'<button type="button" data-sxmode="1" id="sx-back">תצוגה פשוטה</button>');
+$("deal-list").insertAdjacentHTML("beforebegin",'<div id="sx-chips"></div>');
+function sxMode(on){sxOn=on;try{localStorage.setItem("nxSimple",on?"1":"0")}catch(e){}sxClose();sxGoMe=false;document.body.classList.remove("sx-me","sx-mat");sxBody();
+  const q=$("quick-body");if(q&&!["q-text","q-address"].some(i=>$(i)&&$(i).value))delete q.dataset.ready;
+  renderHome();renderDeals();renderInvestors();if(curDeal)openDeal(curDeal,true);else show(on?"me":(navCur&&navCur.v)||"me");toast(on?"עברת לתצוגה הפשוטה":"עברת לתצוגה המלאה")}
+function sxBody(){document.body.classList.toggle("sx",sxActive())}
+function sxClose(){const s=$("sx-sheet");s.className="";s.innerHTML=""}
+function sxSheet(h){const s=$("sx-sheet");s.innerHTML=`<div class="in">${h}<button type="button" class="btn ghost" data-sx="close" style="width:100%;margin-top:16px;min-height:48px">סגירה</button></div>`;s.className="on";const b=s.querySelector("button");if(b)b.focus()}
+const sxIt=(a,t,s,c)=>`<button type="button" class="sx-it${c?" "+c:""}" ${a}>${t}${s?`<small>${s}</small>`:""}</button>`;
+function sxAdd(){const d=canDeals(),i=canInv();sxSheet(`<h2>מה מוסיפים?</h2>${d?sxIt('data-sx="newdeal"',"עסקה חדשה","מדביקים הודעה או קישור, והפרטים מתמלאים לבד","big"):""}${i?sxIt('data-sx="newinv"',"לקוח חדש","שם, הון עצמי ומה מחפשים","big"):""}${d?sxIt('data-sx="build"',"תוכנית עסקית חדשה","לדירה חדשה. לעסקה או ללקוח קיימים נכנסים מהכרטיס שלהם","big"):""}${d||i?"":'<p class="sx-none" style="margin-top:12px">עוד לא נקבע לך תפקיד. בקשו מנדב לקבוע אותו, ואז אפשר להוסיף.</p>'}`)}
+function sxMore(){const nt=x18Tasks.filter(t=>t.who===me&&t.status!=="done").length,has=i=>!!$(i);
+  sxSheet(`<h2>עוד</h2><h3>עבודה יומית</h3><div class="g">${sxIt('data-sxv="tasks"',"משימות"+(nt?` (${nt})`:""))}${sxIt('data-sxv="opps"',"מודעות מהשוק")}${sxIt('data-sxv="hot"',"עסקאות במתחמים")}${sxIt('data-sx="mat"',"חומרים ללקוח")}</div>
+  <h3>מחשבונים ומידע</h3><div class="g">${canDeals()?sxIt('data-sx="build"',"תוכנית עסקית"):""}${sxIt('data-sxv="mortgage"',"משכנתא")}${sxIt('data-sxv="nxcalc"',"מחשבון עסקה")}${sxIt('data-sxv="renewal"',"מחשבון התחדשות")}${sxIt('data-sxv="zones"',"מתחמי התחדשות")}${sxIt('data-sxv="urauth"',"ועדה ומינהלות")}${sxIt('data-sxv="news"',"חדשות")}${sxIt('data-sxv="yesodot"',"תיווך יסודות")}</div>
+  <h3>החשבון שלי</h3><div class="g">${sxIt('data-sx="me"',isOwner||cap("viewTeam")?"אישורים, צוות וכסף":"פרופיל ועמלות")}${has("nx-b-adm")?sxIt('data-sxp="nx-b-adm"',"משתמשים"):""}${has("nx-b-pw")?sxIt('data-sxp="nx-b-pw"',"החלפת סיסמה"):""}${has("nx-b-out")?sxIt('data-sxp="nx-b-out"',"יציאה"):""}${sxIt('data-sxmode="0"',"מעבר לתצוגה המלאה")}</div>`)}
+/* links that lead into a part of the personal area open that area and not the simple home */
+document.addEventListener("click",e=>{const c=s=>e.target.closest&&e.target.closest(s);if(!sxActive())return;
+  if(c('[data-x18goar],[data-pedit],[data-x18hl="apr"]'))sxGoMe=true;
+  const h=c("[data-hinv]");if(h){sxIOpen.add(h.dataset.hinv);sxInvF="all";renderInvestors()}},true);
+document.addEventListener("click",e=>{const c=s=>e.target.closest&&e.target.closest(s);
+  const m=c("[data-sxmode]");if(m){sxMode(m.dataset.sxmode==="1");return}
+  if(e.target.id==="sx-sheet"){sxClose();return}
+  const v=c("[data-sxv]");if(v){sxClose();show(v.dataset.sxv);return}
+  const p=c("[data-sxp]");if(p){sxClose();const b=$(p.dataset.sxp);if(b)b.click();return}
+  const f=c("[data-sxf]");if(f){sxF=f.dataset.sxf;renderDeals();return}
+  const g=c("[data-sxif]");if(g){sxInvF=g.dataset.sxif;renderInvestors();return}
+  const s=c("[data-sx]");if(!s)return;const k=s.dataset.sx;
+  if(k==="add"){sxAdd();return}if(k==="more"){sxMore();return}sxClose();if(k==="close")return;
+  if(k==="home"){sxGoMe=false;show("me")}else if(k==="me"){sxGoMe=true;show("me")}else if(k==="deals")show("deals");else if(k==="inv")show("investors");else if(k==="newdeal")show("quick");else if(k==="newinv"){show("investors");$("i-new").click();$("iform").scrollIntoView({block:"start"})}else if(k==="build"){startNew();show("build")}else if(k==="mat"){show("investors");document.body.classList.add("sx-mat")}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("sx-sheet").className)sxClose()});
+const sxTab={me:"home",home:"home",deals:"deals",deal:"deals",match:"deals",investors:"inv",quick:"add"};
+{const _show=show;show=function(v){const sx=sxActive(),mine=(v==="me"||v==="home")&&sxGoMe;sxGoMe=false;document.body.classList.remove("sx-mat");document.body.classList.toggle("sx-me",sx&&mine);sxBody();_show(v);if(sx){document.querySelectorAll("#sx-nav button").forEach(b=>b.setAttribute("aria-current",String(b.dataset.sx===(mine?"more":sxTab[v]||"more"))));if(!mine&&(v==="me"||v==="home"))renderHome()}}}
+
+/* home: what to do now, then who to call */
+function sxTodo(){const out=[],today=new Date().toISOString().slice(0,10),pl=x=>[x.address,x.city].filter(Boolean).join(", ")||"עסקה בלי כתובת";
+  const wait=[...dealsRaw.filter(x=>isWait(x)&&canApprove(x)).map(x=>["deal",x]),...invRaw.filter(x=>isWait(x)&&canApprove(x)).map(x=>["inv",x])];
+  if(x18Ceo()){const n=changes.filter(c=>c.status==="pending").length+x18Quotes.filter(q=>q.status==="pending").length;if(n)out.push(['data-x18hl="apr"',n===1?"שינוי אחד מחכה לאישור שלך":`${n} שינויים מחכים לאישור שלך`,"מחירים, תוכניות והצעות שיפוץ"])}
+  for(const t of x18Tasks.filter(t=>t.who===me&&t.status!=="done").sort((a,b)=>String(a.due||"9").localeCompare(String(b.due||"9")))){const late=t.due&&t.due<today;out.push(['data-sxv="tasks"',esc(t.what||"משימה"),(late?"באיחור · ":"")+esc((t.ref&&t.ref.title)||"")+(t.due?" · עד "+t.due.slice(8,10)+"."+t.due.slice(5,7):""),late])}
+  for(const t of x18Tasks.filter(t=>t.status==="review"&&t.who!==me&&x18CanClose(t)))out.push(['data-sxv="tasks"',"לאשר ביצוע: "+esc(t.what||"משימה"),esc(t.whoName||"")]);
+  for(const [c,x] of [...dealsRaw.map(x=>["deal",x]),...invRaw.map(x=>["inv",x])])if(x.ownerId===me&&x.review==="fix")out.push([c==="deal"?`data-deal="${esc(x.id)}"`:`data-hinv="${esc(x.id)}"`,"לתקן: "+esc(c==="deal"?pl(x):x.alias||"לקוח"),esc(x.reviewNote||"המנטור החזיר להשלמה"),true]);
+  for(const [c,x] of wait)out.push([c==="deal"?`data-deal="${esc(x.id)}"`:`data-hinv="${esc(x.id)}"`,"לבדוק: "+esc(c==="deal"?pl(x):x.alias||"לקוח"),"הוסיף: "+esc(agentOf(x))]);
+  const seen=new Set();for(const x of [...deals,...watchDeals])if(x.incomplete&&x.ownerId===me&&!seen.has(x.id)&&!CLOSEDF.includes(flowOf(x))){seen.add(x.id);out.push([`data-deal="${esc(x.id)}"`,"להשלים פרטים: "+esc(pl(x)),+x.price?ils(x.price):"חסר מחיר"])}
+  for(const i of investors)if(i.incomplete&&i.ownerId===me&&!isOff(i))out.push([`data-hinv="${esc(i.id)}"`,"להשלים פרטים: "+esc(i.alias||"לקוח"),"הון עצמי ומה מחפשים"]);
+  return out}
+function sxFits(i){return deals.filter(d=>!CLOSEDF.includes(flowOf(d))&&!isPend(d)).map(d=>({d,f:fits(d,i),fl:floorFit(d,i)})).filter(m=>m.f.ok).sort((a,b)=>(b.fl-a.fl)||(b.f.rank-a.f.rank))}
+let sxAll=false;document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("[data-sxall]")){sxAll=true;renderHome()}});
+function sxHome(){const box=$("v-home"),pr=profiles[me]||{};if(!box)return;
+  if(!db||!me){box.innerHTML='<h1 class="sx-h">NEXSUS</h1><p class="sx-none">טוען…</p>';return}
+  if(!pr.name){box.innerHTML=`<h1 class="sx-h">ברוכים הבאים</h1><div class="sx-list">${sxIt('data-sx="me"',"מתחילים כאן: ממלאים שם וטלפון","לוקח דקה","big")}</div>`;return}
+  const td=sxTodo(),n=sxAll?td.length:5,mt=investors.filter(i=>i.ownerId===me&&!isPend(i)&&!i.incomplete).map(i=>({i,m:sxFits(i)})).filter(z=>z.m.length).sort((a,b)=>invScore(b.i).total-invScore(a.i).total);
+  const html=`<h1 class="sx-h">שלום ${esc(String(pr.name).split(/\s*·\s*/)[0].split(" ")[0])}</h1>
+  <div class="sx-two">${canDeals()?'<button class="btn" type="button" data-sx="newdeal">עסקה חדשה</button>':""}${canInv()?'<button class="btn ghost" type="button" data-sx="newinv">לקוח חדש</button>':""}</div>
+  <h2 class="sx-sec">מה יש לי לעשות${td.length?` (${td.length})`:""}</h2><div class="sx-list">${td.slice(0,n).map(t=>`<button type="button" class="sx-row" ${t[0]}><span class="t"><b>${t[1]}</b><small${t[3]?' class="late"':""}>${t[2]}</small></span></button>`).join("")||'<p class="sx-none">הכול סגור. אין משימות פתוחות.</p>'}${td.length>n?`<button type="button" class="sx-it" data-sxall="1">עוד ${td.length-n}</button>`:""}</div>
+  ${mt.length?`<h2 class="sx-sec">עסקאות שמתאימות ללקוחות שלי</h2><div class="sx-list">${mt.slice(0,5).map(z=>`<button type="button" class="sx-row" data-deal="${esc(z.m[0].d.id)}"><span class="t"><b>${esc(z.i.alias||"לקוח")}</b><small>${esc(z.m[0].d.address)}, ${esc(z.m[0].d.city)}${z.m.length>1?` · ועוד ${z.m.length-1}`:""}</small></span><span class="e"><b>${ils(z.m[0].d.price)}</b></span></button>`).join("")}</div>`:""}`;
+  if(box.dataset.sxh!==html||!box.querySelector(".sx-h")){box.dataset.sxh=html;box.innerHTML=html}}
+{const _rh=renderHome;renderHome=function(){if(sxActive())sxHome();else{const b=$("v-home");if(b)delete b.dataset.sxh;_rh()}}}
+{const _t=x18HomeTiles,_b=x18HomeBtn;x18HomeTiles=function(){if(sxActive()){renderHome();return}_t()};x18HomeBtn=function(){if(!sxActive())_b()}}
+
+/* deals: search, five filters, one line per deal */
+function sxDealRow(x){const b=plan(x),kn=(KINDS.find(k=>k[0]===x.kind)||[,""])[1],ph=photoOrder(x)[0],f=(FLOW.find(z=>z[0]===flowOf(x))||[,""])[1];
+  return `<button type="button" class="sx-row" data-deal="${esc(x.id)}">${ph?`<span class="th" style="background-image:url('/_blob/${encodeURIComponent(ph)}')"></span>`:""}<span class="t"><b>${esc(x.address||"כתובת חסרה")}${x.city?", "+esc(x.city):""}</b><small>${esc([kn,x.incomplete?"חסרים פרטים":f].filter(Boolean).join(" · "))}</small><small>${esc(agentOf(x))}</small></span><span class="e"><b>${+x.price?ils(x.price):"חסר מחיר"}</b><small>${+x.price?"הון "+ils(b.equity):""}</small></span></button>`}
+{const _rd=renderDeals;renderDeals=function(){if(!sxActive()){_rd();return}
+  for(const i of ["fk","fs","fl","fa"])$(i).value="";_rd();
+  const q=$("q").value.trim(),uq=a=>a.filter((x,j)=>a.findIndex(y=>y.id===x.id)===j),cl=x=>CLOSEDF.includes(flowOf(x)),pub=deals.filter(x=>(x.visibility!=="external"||canEdit(x))&&x.status!=="market"),all=uq([...deals,...watchDeals]);
+  const S={act:["פעילות",pub.filter(x=>!cl(x))],mine:["שלי",all.filter(x=>x.ownerId===me&&!cl(x))],fix:["להשלמה",all.filter(x=>x.incomplete&&!cl(x))],track:["במעקב",watchDeals.filter(x=>!cl(x))],done:["נסגרו",pub.filter(cl)]};if(!S[sxF])sxF="act";
+  $("sx-chips").innerHTML=Object.entries(S).map(([k,[l,a]])=>`<button type="button" class="sx-chip" data-sxf="${k}" aria-pressed="${sxF===k}">${l} (${a.length})</button>`).join("");
+  const L=(q?uq([...pub,...all]):S[sxF][1]).filter(x=>!q||[x.address,x.city,agentOf(x)].join(" ").includes(q)).sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0));
+  $("deal-list").innerHTML=`<div class="sx-list">${L.map(sxDealRow).join("")||`<p class="sx-none">${q?"לא נמצאה עסקה כזו.":"אין כאן עסקאות."}</p>`}</div>`}}
+
+/* deal page: the numbers, the main buttons, and everything else folded by subject */
+function sxFold(k,t,nodes,sub){const d=document.createElement("details");d.className="sx-f";d.open=sxDOpen.has(k);d.innerHTML=`<summary>${t}${sub?` <small>${sub}</small>`:""}</summary><div class="b"></div>`;nodes.filter(Boolean).forEach(n=>d.lastChild.append(n));d.addEventListener("toggle",()=>{d.open?sxDOpen.add(k):sxDOpen.delete(k)});return d}
+function sxDeal(id){const v=$("v-deal"),x=deals.find(d=>d.id===id)||watchDeals.find(d=>d.id===id);if(!x||!$("d-act"))return;
+  const y=verOf(x),b=plan(y),best=b.sc.reduce((a,c)=>!a||c.roe>a.roe?c:a,null),hasX=+y.s1p>0||+y.s2p>0||+y.s3p>0,act=$("d-act"),side=[...v.querySelectorAll(".detail>.side>.panel")],doc=v.querySelector(".detail>div"),old=[act.parentElement,v.querySelector(".detail")];
+  const h=document.createElement("div"),stop=x18BuyerIssues(y).filter(i=>i.block),kn=(KINDS.find(k=>k[0]===x.kind)||[,""])[1],fl=(FLOW.find(z=>z[0]===flowOf(x))||[,""])[1],nm=(side[1]&&/\((\d+)\)/.exec((side[1].querySelector("h2")||{}).textContent||"")||[])[1]||"0";
+  h.innerHTML=`<h1 class="sx-h" style="margin:0">${esc(x.address||"כתובת חסרה")}${x.city?", "+esc(x.city):""}</h1><p class="sx-none">${esc([kn,fl,agentOf(x)].filter(Boolean).join(" · "))}</p><div class="sx-nums"><span>מחיר<b>${+y.price?ils(y.price):"חסר"}</b></span><span>הון עצמי<b>${+y.price?ils(b.equity):"–"}</b></span><span>תשואה על ההון<b>${best&&hasX?pct(best.roe):"–"}</b></span></div>${stop.length?`<div class="sx-stop"><b>אי אפשר לשלוח ללקוח עד שמתקנים:</b> ${stop.map(i=>esc(i.t)).join(" ")}</div>`:""}<div class="sx-act"></div>`;
+  const vk=window.__x18vk[x.id],vr=vk&&myVers[vk],ps=canDeals()||investors.some(sxCanPlan);
+  if(vr)h.querySelector(".sx-nums").insertAdjacentHTML("beforebegin",`<div class="sx-note"><b>מוצגת התוכנית של ${esc((vr.forInv&&vr.forInv.alias)||"הלקוח")}</b><br>${SXT[sxTOf(y)][0]} · החזר חודשי ${ils(b.P+b.P2)}${b.sup?` (בנק ${ils(b.P)}, הלוואה משלימה ${ils(b.P2)})`:""}<div class="row" style="gap:8px;margin-top:8px">${vk.includes("~")?`<button type="button" class="btn ghost" data-sxfin="${esc(vk)}">מימון וסוג הדירה</button>`:""}<button type="button" class="btn ghost" data-sxpedit="${esc(x.id)}">עריכת התוכנית</button><button type="button" class="btn ghost" data-sxpo="${esc(x.id)}">חזרה לתוכנית הדירה</button></div></div>`);
+  const ap=sxCheckPlan(x);
+  if(ap&&!vr)h.querySelector(".sx-nums").insertAdjacentHTML("beforebegin",`<div class="sx-note"><b>התוכנית העסקית נבנתה לבד.</b> ${x.autoSc?`מחיר המכירה לפי ${compsCalc(x).used.length} עסקאות מרשות המיסים.`:hasX?"":x.compsReq?"מחיר המכירה והתשואה יתמלאו לבד כשיגיעו נתוני רשות המיסים, בדרך כלל בתוך כשעה.":"לא נמצאו מספיק עסקאות דומות, וצריך להזין מחיר מכירה."}${canEdit(x)?`<div class="row" style="margin-top:8px"><button type="button" class="btn ghost" data-qdone="${esc(x.id)}">מעבר על התוכנית ואישור</button></div>`:""}</div>`);
+  const row=h.querySelector(".sx-act"),pick=re=>{const n=[...act.children].find(n=>re.test(n.textContent.trim())&&/^(BUTTON|A)$/.test(n.tagName));if(n)row.append(n)};
+  if(ps)row.insertAdjacentHTML("beforeend",`<button type="button" class="btn" data-sxpdeal="${esc(x.id)}">תוכנית עסקית</button>`);
+  pick(/^✓ בדקתי/);pick(/פרסום עכשיו/);pick(/^🔗/);pick(/^📲/);pick(/^עריכה$/);
+  const keep=["d-ext","d-rev",...(ap?[]:["d-quick"])].map($);v.prepend(h);h.after(...keep.filter(Boolean));
+  {const t=document.createElement("div"),ai=x.aiReview,N=ai&&Array.isArray(ai.notes)?ai.notes.filter(Boolean).slice(0,8):[];t.innerHTML=sxPBox(x,y)+(N.length?`<div class="sx-note" id="sx-ai"><b>הערות השמאי (AI)</b>${+ai.at?` <small>${new Date(+ai.at).toLocaleDateString("he-IL")}</small>`:""}<ul>${N.map(n=>`<li>${esc(String(n).slice(0,400))}</li>`).join("")}</ul><small>הערות בלבד. המספרים בתוכנית לא השתנו.</small></div>`:"");if(t.innerHTML)h.after(t)}const chk=sxFold("chk","מה חסר, בדיקות ושיפוץ",[$("d-top")]);if(stop.length)v.append(chk);
+  v.append(sxFold("plan","תוכנית עסקית, תמונות ומסמכים",[doc]),sxFold("inv","לקוחות שמתאימים",[side[1]],`(${nm})`),sxFold("flow","שלב העסקה ומסמכי הנכס",[$("d-flow")],esc(fl)),...(stop.length?[]:[chk]),sxFold("score","ציון NEXSUS",[side[0]]),sxFold("fin","רווח NEXSUS בעסקה",[$("d-fin")]),sxFold("act","עוד פעולות ושליחה",[ap?$("d-quick"):null,act,side[2]]));
+  old.forEach(n=>n&&n.remove())}
+{const _od=openDeal;openDeal=function(id,keep){if(!keep)sxLastOpen=id;if(!sxActive()){_od(id,keep);return}
+  const ae=document.activeElement;if(keep&&ae&&$("v-deal").contains(ae)&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName))return;
+  if(!keep||sxDId!==id)sxDOpen=new Set(sxQFresh?["plan"]:[]);sxQFresh=false;sxDId=id;const y=scrollY;_od(id,keep);if(curDeal===id){try{sxDeal(id)}catch(e){console.error(e)}if(keep)scrollTo(0,y)}}}
+
+/* business plan, from a deal or from a client (nadav 2027-01-02). A client's plan is the existing per-client version (x18ClientVer): a private copy, the deal itself never changes */
+let sxPlanFor=null,sxPInv=null,sxLastOpen=null;
+const sxCanPlan=i=>!!(db&&me&&i&&!isPend(i)&&(i.ownerId===me||isOwner||cap("viewAll")));
+const sxDealOf=id=>deals.find(d=>d.id===id)||watchDeals.find(d=>d.id===id);
+const sxDName=x=>esc([x.address,x.city].filter(Boolean).join(", ")||"עסקה בלי כתובת");
+const sxPlansOf=i=>Object.keys(myVers).filter(k=>k.endsWith("~"+i.id)).map(k=>sxDealOf(k.split("~")[0])).filter(Boolean);
+function sxPlanRows(i,q){const have=new Set(sxPlansOf(i).map(x=>x.id)),fit=sxFits(i).map(m=>m.d),ids=new Set(fit.map(d=>d.id)),hit=x=>!q||[x.address,x.city].join(" ").includes(q);
+  const rest=[...deals,...watchDeals].filter((x,j,a)=>a.findIndex(y=>y.id===x.id)===j&&!ids.has(x.id)&&x.address&&!CLOSEDF.includes(flowOf(x))).sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0));
+  const row=x=>sxIt(`data-sxpd="${esc(x.id)}"`,sxDName(x),+x.price?ils(x.price):"חסר מחיר"),sec=(t,a)=>{a=a.filter(x=>!have.has(x.id)&&hit(x));return a.length?`<h3>${t}</h3><div class="sx-list">${a.slice(0,30).map(row).join("")}</div>${a.length>30?'<p class="sx-none">יש עוד. מחפשים לפי כתובת.</p>':""}`:""};
+  return sec("עסקאות שמתאימות ללקוח",fit)+sec(fit.length?"שאר העסקאות":"עסקאות קיימות",rest)||`<p class="sx-none" style="margin-top:12px">${q?"לא נמצאה עסקה כזו.":"אין עוד עסקאות לבחירה."}</p>`}
+function sxPlanInv(id){const i=investors.find(z=>z.id===id);if(!sxCanPlan(i))return;sxPInv=id;const h=sxPlansOf(i);
+  sxSheet(`<h2>תוכנית עסקית ל${esc(i.alias||"לקוח")}</h2>${h.length?`<h3>תוכניות שכבר הכנת</h3><div class="sx-list">${h.map(x=>sxIt(`data-sxpd="${esc(x.id)}"`,sxDName(x),"פתיחה")).join("")}</div>`:""}${canDeals()?sxIt('data-sxpnew="1"',"תוכנית עסקית חדשה","לדירה שעוד לא נמצאת בעסקאות","big"):""}<label class="f" style="margin-top:14px">או בוחרים עסקה קיימת<input id="sx-pq" type="search" placeholder="חיפוש לפי כתובת או עיר"></label><div id="sx-pl">${sxPlanRows(i,"")}</div>`)}
+function sxPlanDeal(id){const x=sxDealOf(id);if(!x)return;const L=investors.filter(sxCanPlan),f=new Set(L.filter(i=>sxFits(i).some(m=>m.d.id===id)).map(i=>i.id)),row=i=>sxIt(`data-sxpi="${esc(i.id)}" data-sxpx="${esc(id)}"`,esc(i.alias||"לקוח"),[myVers[id+"~"+i.id]?"כבר יש תוכנית":"",f.has(i.id)?"העסקה מתאימה ללקוח":"",+i.equity?"הון "+ils(i.equity):"חסר הון עצמי"].filter(Boolean).join(" · "));
+  sxSheet(`<h2>תוכנית עסקית</h2><p class="sx-none">${sxDName(x)}</p>${sxIt(`data-sxpo="${esc(id)}"`,"התוכנית של הדירה","בלי שיוך ללקוח","big")}${canEdit(x)?sxIt(`data-sxpnewv="${esc(id)}"`,"תוכנית נוספת לדירה","למשל עם שיפוץ, בלי שיפוץ או בשכירות אחרת","big"):""}<h3>תוכנית מותאמת ללקוח, לפי ההון והמס שלו</h3><div class="sx-list">${L.sort((a,b)=>f.has(b.id)-f.has(a.id)).map(row).join("")||'<p class="sx-none">עוד אין לך לקוחות.</p>'}</div>`)}
+function sxPlanShow(id){sxDOpen.add("plan");openDeal(id,true);setTimeout(()=>{const d=$("d-doc"),f=d&&d.closest("details");if(f)f.scrollIntoView({block:"start"})},150)}
+async function sxPlanOpen(dealId,invId){const x=sxDealOf(dealId),key=dealId+"~"+invId;if(!x||!sxCanPlan(investors.find(z=>z.id===invId)))return;
+  if(!myVers[key]){sxFin(dealId,invId);return}sxClose();openDeal(dealId);x18VkSet(dealId,key);sxPlanShow(dealId)}
+/* fitting a plan to a client (nadav 2027-01-02): the agent is asked what flat this is for the client, how much comes from the bank and how much from a completing loan.
+   The bank's rate is the one the bank gave; the completing lender and its rate are typed by the agent. Bank caps: 75% only flat, 70% replacement flat, 50% another flat */
+const SXT={single:["דירה ראשונה (יחידה)",75,{taxKind:"single",aptKind:"single"}],extra:["דירה שנייה ומעלה",50,{taxKind:"extra",aptKind:"second"}],replace:["דירה חליפית (מוכר את הדירה הקודמת)",70,{taxKind:"single",aptKind:"replace"}]};
+const sxTOf=d=>d.taxKind==="extra"||d.aptKind==="second"?"extra":d.aptKind==="replace"?"replace":"single",sxTInv=i=>i.taxKind==="upgrade"?"replace":i.taxKind==="extra"||["one","more"].includes(i.hasApt)?"extra":i.hasApt==="none"?"single":"";
+const sxCo=d=>+d.sLoan>0?`הלוואה משלימה (משכנתא בדרגה שנייה) ${fmt(d.sLoan)} ₪${d.sCo?" מ־"+d.sCo:""}, ריבית ${+d.sRate||0}%, ל־${+d.sTerm||10} שנים${+d.sFee?`, דמי פתיחת תיק ${fmt(d.sFee)} ₪ כולל מע״מ`:""}.`:"";
+/* completing loan from WeCheck. Nadav (2027-01-02): at least 100,000, 7% to 10% by client, second-degree mortgage.
+   From wecheck.co.il, read 2027-01-02: up to 1,500,000, up to 85% in total, up to 30 years, from 8.5% (CPI linked, changes every 3 years) or prime + 4.9%; opening fee 1.8% + VAT, at least 3,000 + VAT. The terms change: update them here */
+const SXW={co:"WeCheck",min:1e5,max:15e5,ltv:85,years:30,lo:7,hi:10,fee:.018,feeMin:3000,vat:1.18,at:"2.1.2027"},sxIsW=c=>/^\s*(we\s*check|ווי\s*צ.?ק)\s*$/i.test(c||""),SXFEE="פתיחת תיק להלוואה המשלימה";
+/* the fee sits in the plan's one free cost line, next to whatever the deal already has there */
+function sxFee(x,fee){const old=+x.sFee||0,base=Math.max(0,(+x.other||0)-old),nm=String(x.otherName||"").split(" + ").filter(n=>n&&n!==SXFEE).join(" + ");return {sFee:fee,other:base+fee,otherName:[base?nm||"סעיף נוסף":nm,fee?SXFEE:""].filter(Boolean).join(" + ")}}
+let sxFx=null;
+function sxFin(dealId,invId){const x=sxDealOf(dealId),i=investors.find(z=>z.id===invId),key=dealId+"~"+invId;if(!x||!i)return;const ed=!!myVers[key],y=ed?{...x,...myVers[key].data,...(x18PendOk(myVers[key])?myVers[key].pend:{})}:null;sxFx={dealId,invId,key,ed,x:ed?y:verOfBase(x)};
+  const t=ed?sxTOf(y):sxTInv(i),cap=t?SXT[t][1]:"",bank=ed?+y.ltv||0:cap,co=ed&&+y.price?sxR(+y.sLoan/y.price*100,.1):0,n=(id,l,v,h)=>`<label class="f">${l}<input id="${id}" type="number" inputmode="decimal" step="any" value="${v===""||v==null?"":esc(String(v))}">${h?`<span class="hint">${h}</span>`:""}</label>`;
+  sxSheet(`<h2>התאמה ל${esc(i.alias||"לקוח")}</h2><p class="sx-none">${sxDName(x)}${+x.price?" · "+ils(x.price):""}</p>
+  <label class="f" style="margin-top:12px">מה הדירה הזו בשביל הלקוח?<select id="sxf-t"><option value="">בוחרים…</option>${Object.entries(SXT).map(([k,z])=>`<option value="${k}"${k===t?" selected":""}>${z[0]}</option>`).join("")}</select>${!ed&&t?'<span class="hint">לפי כרטיס הלקוח. בודקים שזה נכון</span>':""}</label>
+  <div class="grid2" style="margin-top:10px">${n("sxf-eq","הון עצמי של הלקוח (₪)",ed?+y.equity||"":+i.equity||"")}${n("sxf-tot","כמה אחוזי מימון בסך הכול?",bank===""?"":sxR(bank+co,.1),"למשל 85")}${n("sxf-bank","מתוכם, כמה אחוזים מהבנק?",bank)}${n("sxf-rate","ריבית הבנק (%)",ed?y.rate:"","לפי האישור או ההצעה של הבנק")}${n("sxf-term","שנים בבנק",ed?y.term:30)}</div>
+  <div id="sxf-co" hidden><h3>הלוואה משלימה: <span id="sxf-sum"></span></h3><div class="grid2"><label class="f">החברה שנותנת אותה<input id="sxf-cn" type="text" maxlength="60" value="${esc(ed&&+y.sLoan?y.sCo||"":SXW.co)}"></label>${n("sxf-cr","הריבית שלה (%)",ed&&+y.sLoan?y.sRate:"",`ב־WeCheck ${SXW.lo}% עד ${SXW.hi}%, תלוי בלקוח`)}${n("sxf-ct","לכמה שנים?",ed&&+y.sLoan?y.sTerm:"","עד 30")}${n("sxf-cf","דמי פתיחת תיק, כולל מע״מ (₪)",ed&&+y.sLoan?+y.sFee||0:"")}</div><p class="hint">משכנתא בדרגה שנייה. באתר WeCheck (נבדק ב־${SXW.at}): מ־8.5% צמוד מדד או פריים + 4.9%, פתיחת תיק 1.8% + מע״מ. התנאים משתנים, אז מוודאים מולם לפני שמציגים ללקוח.</p></div>
+  <div id="sxf-out" aria-live="polite" style="margin-top:12px"></div>${ed&&!x18Ceo()?'<label class="f">למה משנים?<input id="sxf-why" type="text" maxlength="200"><span class="hint">השינוי נשלח לאישור נדב</span></label>':""}<p class="hint" id="sxf-msg" role="alert"></p><button type="button" class="btn sx-plan" data-sxfgo="1">${ed?"שמירה":"הכנת התוכנית"}</button>`);sxFCalc()}
+const verOfBase=x=>{const v=myVers[x.id];return v&&v.data?{...x,...v.data}:x};
+function sxFRead(){const v=i=>$(i).value.trim(),N=i=>+v(i)||0,x=sxFx.x,t=v("sxf-t"),bank=N("sxf-bank"),co=Math.max(0,sxR(N("sxf-tot")-bank,.01)),L=Math.round((+x.price||0)*co/100),W=co>0&&sxIsW(v("sxf-cn"));
+  const miss=!t?["sxf-t","בוחרים מה הדירה בשביל הלקוח."]:!(N("sxf-eq")>0)?["sxf-eq","כמה הון עצמי יש ללקוח?"]:v("sxf-tot")===""?["sxf-tot","כמה אחוזי מימון?"]:v("sxf-bank")===""?["sxf-bank","כמה אחוזים מהבנק?"]:bank>N("sxf-tot")?["sxf-tot","המימון הכולל קטן מהחלק של הבנק."]:N("sxf-tot")>=100?["sxf-tot","המימון הכולל צריך להיות פחות מ־100%."]:bank>SXT[t][1]?["sxf-bank",`הבנק מממן עד ${SXT[t][1]}% ל${SXT[t][0]}. את השאר ממלאים כהלוואה משלימה.`]:bank>0&&!(N("sxf-rate")>0)?["sxf-rate","איזו ריבית נתן הבנק?"]:bank>0&&!(N("sxf-term")>0)?["sxf-term","לכמה שנים ההלוואה בבנק?"]:co>0&&v("sxf-cr")===""?["sxf-cr","מה הריבית של ההלוואה המשלימה?"]:co>0&&!(N("sxf-ct")>0)?["sxf-ct","לכמה שנים ההלוואה המשלימה?"]:W&&L<SXW.min?["sxf-tot",`WeCheck נותנת לפחות ${ils(SXW.min)}, וכאן יוצא ${ils(L)}.`+(x.price?` בדירה הזו ההשלמה צריכה להיות ${sxR(Math.ceil(SXW.min/x.price*1000)/10,.1)}% לפחות.`:"")]:W&&L>SXW.max?["sxf-tot",`WeCheck נותנת עד ${ils(SXW.max)}, וכאן יוצא ${ils(L)}.`]:W&&N("sxf-tot")>SXW.ltv?["sxf-tot",`עם WeCheck המימון הכולל הוא עד ${SXW.ltv}%.`]:W&&(N("sxf-cr")<SXW.lo||N("sxf-cr")>SXW.hi)?["sxf-cr",`הריבית של WeCheck היא בין ${SXW.lo}% ל־${SXW.hi}%.`]:W&&N("sxf-ct")>SXW.years?["sxf-ct",`WeCheck נותנת עד ${SXW.years} שנים.`]:null,fee=co>0?N("sxf-cf"):0;
+  return {t,co,L,miss,data:{...(t?SXT[t][2]:{}),equity:N("sxf-eq"),ltv:bank,rate:N("sxf-rate")||+x.rate||0,term:N("sxf-term")||30,sLoan:L,sRate:co?N("sxf-cr"):0,sTerm:co?N("sxf-ct"):0,sCo:co?v("sxf-cn"):"",...sxFee(x,fee)}}}
+function sxFCalc(){const o=$("sxf-out");if(!o||!sxFx)return;{const c=$("sxf-cf"),q=sxFRead();if(!c.dataset.touched&&!(sxFx.ed&&+sxFx.x.sLoan===q.L))c.value=q.co>0&&sxIsW($("sxf-cn").value)?Math.round(Math.max(SXW.feeMin,q.L*SXW.fee)*SXW.vat):""}const f=sxFRead();$("sxf-co").hidden=!(f.co>0);$("sxf-sum").textContent=f.co>0?`${ils(f.L)} (${f.co}%)`:"";
+  if(f.miss){sxPut(o,`<p class="sx-none">${esc(f.miss[1])}</p>`);return}const d={...sxFx.x,...f.data},b=plan(d),e=x18Eq(b),q=b.sc.reduce((a,c)=>!a||c.roe>a.roe?c:a,null),all=b.P+b.P2,net=all-(+d.rent||0),i=investors.find(z=>z.id===sxFx.invId)||{},can=+i.cfCap||+i.monthlySave||0;
+  sxPut(o,`<div class="sx-nums"><span>החזר חודשי כולל<b>${ils(all)}</b></span><span>הון נדרש<b>${ils(e.min)}</b></span><span>תשואה על ההון<b>${q?pct(q.roe):"בבדיקה"}</b></span></div><p class="sx-none">${b.sup?`לבנק ${ils(b.P)}, להלוואה המשלימה ${ils(b.P2)}. `:""}${+d.rent?(net>0?`אחרי השכירות הלקוח משלים ${ils(net)} בחודש`+(can?`, והוא יכול ${ils(can)}`:"")+".":"השכירות מכסה את ההחזר."):""}</p>${e.short?`<p class="sx-none late">חסרים ללקוח ${ils(e.short)} הון עצמי.</p>`:""}${+d.rent&&can&&net>can?'<p class="sx-none late">ההשלמה החודשית גבוהה ממה שהלקוח יכול.</p>':""}`)}
+document.addEventListener("input",e=>{const k=e.target.id||"";if(!k.startsWith("sxf-"))return;e.target.dataset.touched=1;if(k==="sxf-t"){const c=(SXT[e.target.value]||[])[1];if(c!=null){const tot=$("sxf-tot"),bk=$("sxf-bank"),ex=tot.value!==""&&+tot.value>+bk.value;if(!bk.dataset.touched||+bk.value>c)bk.value=c;if(!ex&&!tot.dataset.touched||+tot.value<+bk.value)tot.value=bk.value}}sxFCalc()});
+async function sxFGo(b){const f=sxFRead(),m=$("sxf-msg"),{x,dealId,invId,key,ed}=sxFx,why=$("sxf-why")?$("sxf-why").value.trim():"";if(f.miss){m.textContent=f.miss[1];const e=$(f.miss[0]);e.focus();return}if($("sxf-why")&&!why){m.textContent="כותבים בכמה מילים למה משנים.";$("sxf-why").focus();return}
+  b.disabled=true;try{const text=sxFText(String(x.assume||""),x,{...x,...f.data});
+    if(ed){const r=await x18VerSave(key,dealId,{...f.data,...(text!==String(x.assume||"")?{assume:text}:{})},{why,forInv:(myVers[key]||{}).forInv||null});sxClose();toast(r==="pending"?"השינוי נשלח לאישור נדב. עד אז הנתונים הקודמים נשארים":"התוכנית של הלקוח עודכנה");sxPlanShow(dealId);return}
+    const d=sxDealOf(dealId);sxClose();openDeal(dealId);x18VkSet(dealId,"");/* copy from the deal, never from another client's version */await x18ClientVer(d,invId);
+    const ref=db.collection("private/"+me+"/versions").doc(key),g=await ref.get(),v=g.data(),data={...v.data,...f.data,assume:text};for(const k of ["autoPlan","incomplete","autoSc","sxPlans","sxMainN","aiReview"])delete data[k];
+    await ref.set(JSON.parse(JSON.stringify({...v,data,updatedAt:Date.now()})));sxPlanShow(dealId)}
+  catch(e){console.error(e);b.disabled=false;if(m.isConnected)m.textContent="השמירה נכשלה.";else toast("יצירת התוכנית נכשלה")}}
+/* the automatic lines of "הנחות" (mortgage, equity, purchase tax, gains tax, completing loan) follow the client's numbers; lines that a person wrote stay as they are */
+function sxFText(t,was0,now0){const L=d=>String(autoGen({...BLANK,...d}).assume||"").split("\n"),k=l=>(/^(משכנתא|ללא משכנתא|הון עצמי|ללא מס רכישה|מס רכישה|מס שבח)/.exec(l)||[""])[0].replace("ללא ",""),was=L(was0),now=Object.fromEntries(L(now0).map(l=>[k(l),l])),co=sxCo(was0);
+  const out=t.split("\n").filter(l=>!co||l!==co).map(l=>was.includes(l)&&k(l)?now[k(l)]||l:l);if(sxCo(now0))out.splice(1,0,sxCo(now0));return out.filter(Boolean).join("\n")}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-sxfgo],[data-sxfin]");if(!b)return;if(b.dataset.sxfgo)sxFGo(b);else{const q=b.dataset.sxfin.split("~");sxFin(q[0],q[1])}});
+function sxPlanNote(){let n=$("sx-pnote");if(!n){n=document.createElement("div");n.id="sx-pnote";n.className="sx-note";$("bform").closest(".build").before(n)}const i=sxPlanFor&&investors.find(z=>z.id===sxPlanFor);n.hidden=!i;n.innerHTML=i?`<b>תוכנית חדשה עבור ${esc(i.alias||"לקוח")}.</b> ממלאים את פרטי הדירה ושומרים. אחרי השמירה נפתחת תוכנית עם ההון והמס של הלקוח. הנתונים שלו לא נשמרים בעסקה עצמה.`:""}
+{const _sn=startNew,_ed=editDeal,_sd=saveDeal;startNew=function(){sxPlanFor=null;myVer=null;/* else a new plan is saved into the client version edited before it */$("b-watch").hidden=false;$("b-msg").textContent="";_sn();sxPlanNote()};editDeal=function(x){sxPlanFor=null;_ed(x);sxPlanNote()};
+  /* a new deal reaches the list a moment after it is saved: wait for it, then open it (and the client's plan, if it was started from a client) */
+  saveDeal=async function(w){const fresh=!editingId&&!myVer,inv=fresh?sxPlanFor:null;sxLastOpen=null;await _sd(w);const id=sxLastOpen;if(!fresh||!id||!sxActive())return;sxPlanFor=null;sxPlanNote();for(let n=0;n<40&&!sxDealOf(id);n++)await new Promise(r=>setTimeout(r,150));if(!sxDealOf(id)){toast("העסקה נשמרה. היא תופיע ברשימת העסקאות בעוד רגע");return}if(inv)await sxPlanOpen(id,inv);else if(curDeal!==id||$("v-deal").hidden)openDeal(id)}}
+document.addEventListener("input",e=>{if(e.target.id==="sx-pq"){const i=investors.find(z=>z.id===sxPInv);if(i)$("sx-pl").innerHTML=sxPlanRows(i,e.target.value.trim())}});
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-sxpinv],[data-sxpdeal],[data-sxpd],[data-sxpi],[data-sxpo],[data-sxpnew],[data-sxpedit]");if(!b)return;const d=b.dataset;
+  if(d.sxpinv)sxPlanInv(d.sxpinv);else if(d.sxpdeal)sxPlanDeal(d.sxpdeal);else if(d.sxpd)sxPlanOpen(d.sxpd,sxPInv);else if(d.sxpi)sxPlanOpen(d.sxpx,d.sxpi);
+  else if(d.sxpo){sxClose();x18VkSet(d.sxpo,"");sxPlanShow(d.sxpo)}
+  else if(d.sxpedit){const x=sxDealOf(d.sxpedit);if(x){editMine(x);show("build")}}
+  else if(d.sxpnew){const i=sxPInv;sxClose();startNew();sxPlanFor=i;sxPlanNote();show("build");scrollTo(0,0)}});
+
+/* clients: one line each, the full card inside */
+{const _ri=renderInvestors;renderInvestors=function(){_ri();if(!sxActive())return;const box=$("inv-list"),cs=box.querySelector(":scope>.cards");
+  const mine=investors.filter(i=>i.ownerId===me&&i.life!=="archive").length;const fl=sxInvF||(mine?"mine":"all");
+  box.insertAdjacentHTML("afterbegin",`<h1 class="sx-h">לקוחות</h1><div class="sx-two" style="margin-bottom:12px">${canInv()?'<button class="btn" type="button" data-sx="newinv">לקוח חדש</button>':""}</div><div style="display:flex;gap:6px;margin:0 0 12px">${[["mine","שלי"],["all","כולם"]].map(([k,l])=>`<button type="button" class="sx-chip" data-sxif="${k}" aria-pressed="${fl===k}">${l}</button>`).join("")}</div>`);
+  if(!cs)return;let shown=0;for(const c of [...cs.children]){const e=c.querySelector("[data-inv]"),i=e&&investors.find(z=>z.id===e.dataset.inv);if(!i)continue;
+    if(fl==="mine"&&i.ownerId!==me){c.remove();continue}shown++;
+    const miss=p19InvMiss(i),n=sxFits(i).length,d=document.createElement("details");d.className="sx-f";d.open=sxIOpen.has(i.id);d.dataset.sxinv=i.id;
+    d.innerHTML=`<summary><span class="t">${esc(i.alias||"לקוח")}<br><small>${+i.equity?"הון "+ils(i.equity):"חסר הון עצמי"} · ${n?(n===1?"עסקה אחת מתאימה":n+" עסקאות מתאימות"):"אין עדיין עסקה מתאימה"}${fl==="all"?" · "+esc(agentOf(i)):""}</small>${miss.length?`<br><small>חסר: ${esc(miss.slice(0,2).join(", "))}</small>`:""}</span></summary><div class="b"></div>`;
+    d.addEventListener("toggle",()=>{d.open?sxIOpen.add(i.id):sxIOpen.delete(i.id)});c.replaceWith(d);if(sxCanPlan(i))d.lastChild.insertAdjacentHTML("beforeend",`<button type="button" class="btn sx-plan" data-sxpinv="${esc(i.id)}">תוכנית עסקית ללקוח</button>`);d.lastChild.append(c)}
+  if(!shown)cs.innerHTML='<p class="sx-none">עוד אין לך לקוחות. מתחילים בכפתור "לקוח חדש".</p>'}}
+
+/* a new deal builds its own business plan (nadav 2027-01-02: "a new deal must have a business plan", "built automatically").
+   Brokerage and lawyer are filled, rent and renovation are asked; the sale price comes from the Tax Authority pull (compsReq) that the comps bot answers about once an hour.
+   Estimates are marked, can be changed by hand, and nothing goes to a client until a person went over the plan and saved it */
+let sxQFresh=false;
+const sxR=(v,n)=>Math.round(v/n)*n,sxHasSc=x=>+x.s1p>0||+x.s2p>0||+x.s3p>0,sxCheckPlan=x=>!!(x&&x.autoPlan&&x.incomplete);
+/* low case: 5% under the market value (nadav 2027-01-02) */
+function sxAutoSc(x){if(!x||!x.autoPlan||sxHasSc(x)||!(+x.price>0))return x;/* the form's own condition adjustments; a new deal stores them as 0, which would make every renovation look like a loss */const c=compsCalc({...x,cond:+x.reno>0?"renovated":x.cond||"standard",renAmt:+x.renAmt||DEFAULTS.renAmt,fixAmt:+x.fixAmt||DEFAULTS.fixAmt});if(c.used.length<3||!(c.total>0))return x;
+  const v=sxR(c.total,1000),t=`לפי ${c.used.length} עסקאות מרשות המיסים${c.adj?`, ${sgn(c.adj)} בגלל מצב הדירה${+x.reno>0?" אחרי השיפוץ":""}`:""}${x.kind==="ur"?", שווי היום בלי דירת התמורה":""}. הערכה אוטומטית`;
+  return {...x,s1n:P21_SC[0],s1p:sxR(v*.95,1000),s1m:24,s1r:"5% מתחת לשווי השוק ושנה יותר. "+t,s2n:P21_SC[1],s2p:v,s2m:12,s2r:"מכירה בשווי השוק. "+t,autoSc:true}}
+/* rent and renovation are questions to the person who adds the deal, never filled in: only a hint is shown */
+function sxHints(d){const o={};if(+d.propSqm>0){const k=x18PkDefault(d,"reno"),q=k.id&&x18PL().reno.pk.find(z=>z.id===k.id);if(q)o.reno=`במחירון השיפוצים: ${ils(q.base)} ל${q.name}`}
+  if(+d.propSqm>0&&d.city){const a=[...deals,...watchDeals].filter((x,j,l)=>l.findIndex(y=>y.id===x.id)===j&&+x.rent>0&&+x.propSqm>0&&zNorm(x.city||"")===zNorm(d.city)).map(x=>x.rent/x.propSqm).sort((m,n)=>m-n);
+    if(a.length>1){const h=a.length>>1,md=a.length%2?a[h]:(a[h-1]+a[h])/2;o.rent=`לפי ${a.length} דירות בעיר בחדר העסקאות: כ־${ils(sxR(md*d.propSqm,50))}`}}
+  return o}
+/* several plans for one deal: the deal's own fields are the main plan, the others wait in sxPlans [{n,rent,reno,s,ok}] (s = its sale scenarios, or null for the automatic price) */
+const SXS=[1,2,3].flatMap(i=>["n","m","p","b","r"].map(k=>"s"+i+k)),sxS0=()=>({...Object.fromEntries(SXS.map(k=>[k,BLANK[k]])),s1n:P20_NEW.s1n,s2n:P20_NEW.s2n,s3n:P20_NEW.s3n});
+const sxPName=p=>p.n||(+p.reno>0?"עם שיפוץ":"בלי שיפוץ"),sxSale=(v,m)=>v>0?{...sxS0(),s2p:v,s2m:m||12,s2r:"הוזן ידנית"}:null;
+const sxVar=(x,p)=>sxAutoSc({...x,...sxS0(),...(p.s||{}),rent:+p.rent||0,reno:+p.reno||0,autoPlan:x.autoPlan||{at:0},autoSc:false});
+const sxSame=(x,p)=>(+p.rent||0)===(+x.rent||0)&&(+p.reno||0)===(+x.reno||0)&&(!p.s||(+p.s.s2p||0)===(+x.s2p||0)&&(+p.s.s1p||0)===(+x.s1p||0));
+const sxOthers=x=>(Array.isArray(x.sxPlans)?x.sxPlans:[]).map((p,i)=>({...p,i})).filter(p=>!sxSame(x,p)),sxMainN=x=>{const q=(x.sxPlans||[]).find(p=>sxSame(x,p));return q?sxPName(q):sxPName({n:x.sxMainN,reno:x.reno})};
+const sxLine=x=>{const b=plan(x),q=b.sc.reduce((a,c)=>!a||c.roe>a.roe?c:a,null);return {e:x18Eq(b).min,roe:q?pct(q.roe):"בבדיקה",pr:q?ils(Math.round(q.profit)):"בבדיקה"}};
+const sxPRow=(attr,name,x,on)=>{const l=sxLine(x);return `<button type="button" class="sx-row${on?" on":""}" ${attr}${on?' aria-current="true"':""}><span class="t"><b>${esc(name)}</b><small>שכירות ${ils(x.rent||0)} · שיפוץ ${ils(x.reno||0)}</small><small>הון עצמי ${ils(l.e)}</small></span><span class="e"><b>${l.roe}</b><small>תשואה על ההון</small></span></button>`};
+
+/* draws only what changed: a redraw between press and release would lose the tap */
+const sxPut=(e,h)=>{if(e.__h!==h){e.__h=h;e.innerHTML=h}};
+const sxQN=id=>+(($(id)||{}).value||0)||0;let sxQP=[],sxQI=0;const sxQK=[["n","q-pname"],["rent","q-prent"],["reno","q-preno"],["sale","q-psale"],["m","q-pmonths"]];
+function sxQD(){const o=x18QRead(),sp=o.atype==="splitApt";return {...BLANK,...P20_NEW,address:o.address,city:o.city,price:o.price,kind:o.kind,assetType:o.atype,split:sp,...(sp?P25_DEF:{}),cond:$("q-kind").dataset.cond||"standard",propSqm:o.sqm,rooms:o.rooms,qRooms:o.rooms,floor:o.floor||""}}
+const sxQOf=p=>({n:String(p.n||"").trim().slice(0,40),rent:+p.rent||0,reno:+p.reno||0,s:sxSale(+p.sale,+p.m)});
+function sxQFields(p){const one=$("q-ptax").value==="single",z=sxQOf(p);return {broker:sxQN("q-pbroker"),brokerVat:true,lawyer:sxQN("q-plawyer"),rent:z.rent,reno:z.reno,taxKind:one?"single":"extra",aptKind:one?"single":"second",ltv:one?75:50,...(z.s||{})}}
+function sxQShow(){for(const [k,id] of sxQK)$(id).value=sxQP[sxQI][k]??"";sxQPlan()}
+function sxQPlan(){const box=$("sx-qpr");if(!box)return;const d0=sxQD();for(const [k,id] of sxQK)sxQP[sxQI][k]=$(id).value;
+  const h=sxHints(d0);$("q-prent-h").textContent=h.rent||"";$("q-preno-h").textContent=h.reno||"אם אין שיפוץ, כותבים 0";
+  for(const [id,v] of [["q-pbroker",d0.price>0?Math.max(20000,Math.round(d0.price*.02)):""],["q-plawyer",d0.price>0?5000:""]])if(!$(id).dataset.touched)$(id).value=v;
+  sxPut($("sx-qpt"),sxQP.map((p,i)=>`<button type="button" class="sx-chip" data-sxqt="${i}" aria-pressed="${i===sxQI}">${esc(p.n.trim()||"תוכנית "+(i+1))}</button>`).join("")+(sxQP.length<5?'<button type="button" class="sx-chip" data-sxqadd="1">+ תוכנית נוספת</button>':""));$("sx-qdel").hidden=sxQP.length<2;
+  if(!(d0.price>0)){sxPut(box,'<p class="sx-none">ממלאים מחיר, והתוכנית מחושבת לבד.</p>');$("sx-qpf").innerHTML="";return}
+  const mk=p=>({...d0,...sxQFields(p)}),p=sxQP[sxQI],d=mk(p),b=plan(d),e=x18Eq(b),q=b.sc[0],ask=sxQAsk(p);
+  sxPut(box,`${ask?`<p class="sx-none"><b>${ask}</b></p>`:""}<div class="sx-nums"><span>הון עצמי נדרש<b>${ils(e.min)}</b></span><span>משכנתא<b>${ils(b.loan)}</b></span><span>החזר חודשי<b>${ils(b.P+b.P2)}</b></span><span>מס רכישה<b>${ils(b.tax)}</b></span><span>רווח לפני מס<b>${q?ils(Math.round(q.profit)):"בבדיקה"}</b></span><span>תשואה על ההון<b>${q?pct(q.roe):"בבדיקה"}</b></span></div>
+  ${q?"":'<p class="sx-none"><b>מחיר המכירה נבדק לבד.</b> אחרי השמירה המערכת מושכת עסקאות מרשות המיסים, בדרך כלל בתוך כשעה, ומשלימה את הרווח והתשואה.</p>'}
+  ${sxQP.length>1?`<h3 class="sx-sec">השוואה</h3><div class="sx-list">${sxQP.map((z,i)=>sxPRow(`data-sxqt="${i}"`,z.n.trim()||"תוכנית "+(i+1),mk(z),i===sxQI)).join("")}</div>`:""}`);
+  const f=$("sx-qpf");f.innerHTML=f.closest("details").open?p20Simple(d):""}
+const sxQAsk=p=>{const a=[p.rent===""&&"כמה שכירות",p.reno===""&&"כמה שיפוץ"].filter(Boolean);return a.length?a.join(" ו")+"? אם אין, כותבים 0.":""};
+function sxQBox(after){const n=(id,l,h)=>`<label class="f">${l}<input id="${id}" type="number" inputmode="decimal" step="any">${h?`<span class="hint" id="${id}-h"></span>`:""}</label>`,s=document.createElement("section");s.className="sx-qp";s.id="sx-qp";sxQP=[{n:"",rent:"",reno:"",sale:"",m:""}];sxQI=0;
+  s.innerHTML=`<h2>תוכנית עסקית</h2><div id="sx-qpt" class="sx-tabs"></div><div class="grid2">${n("q-prent","כמה שכירות לחודש? (₪)",1)}${n("q-preno","כמה עולה השיפוץ? (₪)",1)}</div><div id="sx-qpr" aria-live="polite" style="margin-top:12px"></div><details class="sx-f"><summary>עוד נתונים לתוכנית <small>לא חובה</small></summary><div class="b"><div class="grid2"><label class="f">שם התוכנית<input id="q-pname" type="text" maxlength="40" placeholder="למשל: שיפוץ קל"></label>${n("q-psale","מחיר מכירה צפוי (₪)")}${n("q-pmonths","מכירה בעוד כמה חודשים")}</div><p class="hint">בלי מחיר מכירה, המערכת קובעת אותו לפי רשות המיסים.</p><h3 class="sx-sec">לכל התוכניות</h3><div class="grid2">${n("q-pbroker","תיווך לפני מע״מ (₪)")}${n("q-plawyer","עורך דין (₪)")}<label class="f">הדירה תהיה לרוכש<select id="q-ptax"><option value="extra">דירה נוספת</option><option value="single">דירה יחידה</option></select></label></div><button type="button" class="btn ghost" id="sx-qdel" data-sxqdel="1" style="margin-top:12px">מחיקת התוכנית הזו</button></div></details><details class="sx-f" id="sx-qpd"><summary>התוכנית המלאה</summary><div class="b" id="sx-qpf"></div></details>`;
+  after.after(s);$("sx-qpd").addEventListener("toggle",sxQPlan);sxQPlan()}
+document.addEventListener("input",e=>{if(e.target.id&&e.target.id.startsWith("q-"))sxQPlan()});document.addEventListener("change",e=>{if(e.target.id&&e.target.id.startsWith("q-"))sxQPlan()});
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-sxqt],[data-sxqadd],[data-sxqdel]");if(!b||!$("sx-qp"))return;const v=$("q-verify");if(v)v.hidden=true;
+  if(b.dataset.sxqadd){sxQP.push({n:"",rent:sxQP[sxQI].rent,reno:"",sale:"",m:""});sxQI=sxQP.length-1;sxQShow();$("q-prent").focus()}else if(b.dataset.sxqdel){sxQP.splice(sxQI,1);sxQI=0;sxQShow()}else{sxQI=+b.dataset.sxqt;sxQShow()}});
+/* no saving before the two questions are answered, in every plan */
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#q-check,#q-confirm");if(!b||!$("sx-qp")||!(sxQN("q-price")>0))return;const i=sxQP.findIndex(sxQAsk);if(i<0)return;e.preventDefault();e.stopPropagation();sxQI=i;sxQShow();$("q-msg").textContent=(sxQP.length>1?`תוכנית ${i+1}: `:"")+sxQAsk(sxQP[i]);const f=$(sxQP[i].rent===""?"q-prent":"q-preno");f.focus({preventScroll:true});f.scrollIntoView({block:"center"})},true);
+
+/* the other plans of a saved deal: compare, add, choose which one is the main */
+async function sxPSet(x,upd){await db.collection("deals").doc(x.id).update({...upd,updatedAt:Date.now()})}
+const sxCur=x=>({n:sxMainN(x),rent:+x.rent||0,reno:+x.reno||0,s:x.autoSc||!sxHasSc(x)?null:Object.fromEntries(SXS.map(k=>[k,x[k]??BLANK[k]])),ok:!sxCheckPlan(x)});
+function sxPAdd(id){const x=sxDealOf(id);if(!x||!canEdit(x))return;const h=sxHints(x),n=(i,l,t)=>`<label class="f" style="margin-top:10px">${l}<input id="${i}" type="number" inputmode="decimal" step="any">${t?`<span class="hint">${t}</span>`:""}</label>`;
+  sxSheet(`<h2>תוכנית נוספת</h2><p class="sx-none">${sxDName(x)}</p>${n("sxa-rent","כמה שכירות לחודש? (₪)",h.rent)}${n("sxa-reno","כמה עולה השיפוץ? (₪)",h.reno||"אם אין שיפוץ, כותבים 0")}<label class="f" style="margin-top:10px">שם התוכנית (לא חובה)<input id="sxa-n" type="text" maxlength="40" placeholder="למשל: שיפוץ קל"></label>${n("sxa-sale","מחיר מכירה צפוי (₪, לא חובה)","בלי מחיר מכירה, המערכת קובעת אותו לפי רשות המיסים")}${n("sxa-m","מכירה בעוד כמה חודשים (לא חובה)")}<p class="hint" id="sxa-msg" role="alert"></p><button type="button" class="btn sx-plan" data-sxpadd="${esc(id)}">הוספת התוכנית</button>`)}
+function sxPView(id,i){const x=sxDealOf(id),p=x&&(x.sxPlans||[])[i];if(!p)return;const v=sxVar(x,p),l=sxLine(v);
+  sxSheet(`<h2>${esc(sxPName(p))}</h2><p class="sx-none">${sxDName(x)}</p><div class="sx-nums"><span>הון עצמי נדרש<b>${ils(l.e)}</b></span><span>רווח לפני מס<b>${l.pr}</b></span><span>תשואה על ההון<b>${l.roe}</b></span></div>${canEdit(x)?sxIt(`data-sxpuse="${esc(id)}|${i}"`,"לעבוד לפי התוכנית הזו","היא תהיה התוכנית הראשית של העסקה. הנוכחית נשמרת","big")+sxIt(`data-sxprm="${esc(id)}|${i}"`,"מחיקת התוכנית"):""}<div style="margin-top:12px">${p20Simple(v)}</div>`)}
+/* a draft changes at once; a deal that was already approved goes through the plan form, so saving keeps the usual approval */
+async function sxPUse(id,i){const x=sxDealOf(id),L=x&&x.sxPlans||[],p=L[i];if(!p||!canEdit(x))return;const rest=L.filter((q,j)=>j!==i&&!sxSame(x,q)),cur=sxCur(x);sxClose();
+  if(x.review==="draft"&&verOf(x)===x){await sxPSet(x,{...sxS0(),...(p.s||{}),rent:+p.rent||0,reno:+p.reno||0,sxMainN:p.n||"",sxPlans:[cur,...rest],autoPlan:x.autoPlan||{at:Date.now()},incomplete:!p.ok});toast("זו עכשיו התוכנית הראשית");openDeal(id,true);return}
+  await sxPSet(x,{sxPlans:[cur,p,...rest]});const v=sxVar(verOf(x),p);if(verOf(x)!==x){editMine(x);const f={...verOf(x),...v};fillForm(f);renderPreview()}else editDeal({...v,autoSc:false});show("build");toast("התוכנית נטענה לטופס. שומרים כדי להחליף")}
+const sxPBox=(x,y)=>{const o=sxOthers({...y,sxPlans:x.sxPlans});return o.length?`<h2 class="sx-sec">תוכניות לעסקה הזו (${o.length+1})</h2><div class="sx-list" id="sx-plans">${sxPRow(`data-sxpo="${esc(x.id)}"`,sxMainN({...y,sxPlans:x.sxPlans})+" · ראשית",y,true)}${o.map(p=>sxPRow(`data-sxpv="${esc(x.id)}|${p.i}"`,sxPName(p),sxVar(y,p))).join("")}${canEdit(x)?sxIt(`data-sxpnewv="${esc(x.id)}"`,"+ תוכנית נוספת"):""}</div>`:""};
+document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.closest("[data-sxpnewv],[data-sxpadd],[data-sxpv],[data-sxpuse],[data-sxprm]");if(!b)return;const d=b.dataset,sp=s=>{const k=s.lastIndexOf("|");return [s.slice(0,k),+s.slice(k+1)]};
+  if(d.sxpnewv){sxPAdd(d.sxpnewv);return}if(d.sxpv){sxPView(...sp(d.sxpv));return}
+  b.disabled=true;try{if(d.sxpuse)await sxPUse(...sp(d.sxpuse));
+    else if(d.sxprm){if(!d.sure){d.sure=1;b.disabled=false;b.textContent="בטוח? לחיצה נוספת מוחקת";return}const [id,i]=sp(d.sxprm),x=sxDealOf(id);await sxPSet(x,{sxPlans:x.sxPlans.filter((q,j)=>j!==i)});sxClose();toast("התוכנית נמחקה");openDeal(id,true)}
+    else{const g=i=>$(i).value.trim(),a=sxQAsk({rent:g("sxa-rent"),reno:g("sxa-reno")}),x=sxDealOf(d.sxpadd);if(a){$("sxa-msg").textContent=a;b.disabled=false;return}
+      const p=sxQOf({n:g("sxa-n"),rent:g("sxa-rent"),reno:g("sxa-reno"),sale:g("sxa-sale"),m:g("sxa-m")});if(sxSame(x,p)){$("sxa-msg").textContent="זו אותה תוכנית שכבר קיימת. משנים שכירות, שיפוץ או מחיר מכירה.";b.disabled=false;return}
+      await sxPSet(x,{sxPlans:[...(x.sxPlans||[]),{...p,ok:false}]});sxClose();toast("התוכנית נוספה");openDeal(x.id,true)}}
+  catch(err){console.error(err);b.disabled=false;toast("השמירה נכשלה")}});
+{const _qa=qApply,_xf=x18QFill,_xe=x18QExtra,_nm=x18Norm,_bi=x18BuyerIssues;qApply=function(){_qa();sxQPlan()};x18QFill=function(o){_xf(o);sxQPlan()};
+  x18QExtra=function(){const b=_xe();if(!$("sx-qp"))return b;const o=x18QRead(),f=sxQFields(sxQP[0]),d={...sxQD(),...f},now=Date.now(),by=(profiles[me]&&profiles[me].name)||"",g=autoGen(d),T={},L=sxQP.map(sxQOf);for(const k of AUTOK)if(g[k]&&!["notes","summary"].includes(k))T[k]=g[k];
+    sxQFresh=true;return {...b,...T,...f,...(o.price?{autoPlan:{at:now},sxMainN:L[0].n,...(L.length>1?{sxPlans:L.slice(1).map(p=>({...p,ok:false}))}:{})}:{}),...(o.address&&o.city?{compsReq:{at:now,by,auto:true}}:{})}};
+  x18Norm=function(x){return sxAutoSc(_nm(x))};
+  {const _pc=publicCopy;publicCopy=function(d){const c=_pc(d);for(const k of ["sxPlans","sxMainN","autoPlan","aiReview"])delete c[k];return c}}
+  /* an unchecked automatic plan never publishes itself when it reaches the target price */
+  {const _pw=publishWatch;publishWatch=async function(d,auto){if(auto&&sxCheckPlan(d))return;return _pw(d,auto)}}
+  x18BuyerIssues=function(d){const a=_bi(d);return sxCheckPlan(d)?[{block:true,t:"התוכנית נבנתה אוטומטית. עוברים עליה ושומרים לפני שליחה ללקוח."},...a]:a}}
+
+/* new deal: paste + the six basics; the rest folded */
+{const _rq=renderQuick;renderQuick=function(){const box=$("quick-body"),was=box&&box.dataset.ready;_rq();if(!sxActive()||was||!$("q-text"))return;
+  const g=$("q-address").closest(".grid2"),d=document.createElement("details");d.className="sx-f";d.style.marginTop="12px";d.innerHTML='<summary>פרטים נוספים <small>לא חובה</small></summary><div class="b"><div class="grid2"></div></div>';const t=d.querySelector(".grid2");
+  for(const i of ["q-floor","q-kind","q-atype","q-link","q-lmsg","q-brkw","q-src"]){const e=$(i);if(e)t.append(e.closest("label")||e)}
+  const n=$("q-notes").closest("label");n.style.marginTop="";n.style.gridColumn="1/-1";t.append(n);g.after(d);sxQBox(d)}}
+/* client form: the basics and a phone; everything else in one fold. Saving and its checks are unchanged */
+{const _if=invForm;invForm=function(x){_if(x);if(!sxActive())return;const f=$("iform"),top=f.querySelector(".x18-imain"),sv=$("i-save");if(!top||!sv)return;
+  const ph=$("i-phone");if(ph)top.append(ph.closest("[data-only]")||ph.closest("label"));const h=f.querySelector("h2");if(h)h.textContent=x?"עריכת לקוח":"לקוח חדש";
+  const mv=[];for(let n=top.nextElementSibling;n;n=n.nextElementSibling)if(!n.contains(sv)&&!n.contains($("i-cancel"))&&!n.matches("p"))mv.push(n);
+  const d=sxFold("iform","פרטים נוספים, מימון ועמלה",mv,"לא חובה");d.open=false;top.after(d)}}
+/* market: status panels and settings folded, listings first */
+{const _ro=renderOpps;renderOpps=function(){_ro();if(!sxActive())return;const box=$("opps-body"),r=$("x18-route");if(!r)return;
+  const h=box.querySelector("h1");if(h)h.textContent="מודעות מהשוק";
+  const ot=$("x18-ov")&&$("x18-ov").nextElementSibling;if(ot&&ot.querySelector("[data-x18otf]")&&!x18OtF)ot.hidden=true;
+  for(const c of box.querySelectorAll(".x18-opp")){const a=c.querySelector("h3"),p=c.querySelector(".nums b"),z=[...c.querySelectorAll(".nums b")].slice(1).map(q=>q.textContent),st=c.querySelector(".row .tag"),k="o:"+c.dataset.oid,d=sxFold(k,`<span class="t">${esc(a?a.textContent:"")}<br><small>${esc([p&&p.textContent,z[0]&&z[0]!=="—"&&z[0]+" חדרים",z[1]&&z[1]!=="—"&&z[1],st&&st.textContent].filter(Boolean).join(" · "))}</small></span>`,[]);d.classList.add("sx-opp");c.replaceWith(d);d.lastChild.append(c)}
+  const mv=[];for(let n=r.previousElementSibling;n&&n!==h;n=n.previousElementSibling)if(!n.matches(".sub"))mv.unshift(n);
+  box.append(sxFold("opps","סינון, אזורים והדבקת מודעה",mv))}}
+sxBody();
+/* SX-END */
+/* ===== DRV: documents from Google Drive (nadav 2027-01-02) =====
+   Lists the deal's folder ("address, city"), and copies the chosen files into the deal. The six property documents go to their usual slots;
+   the rest (renovation rendering, quotes, other) are kept in drvDocs, for the team only */
+const DRV_K=[...DOCS,["render","הדמיה לשיפוץ"],["quote","הצעת מחיר"],["other","מסמך אחר"]],drvSlot=k=>DOCS.some(d=>d[0]===k);
+const DRV_E={off:"החיבור ל־Google Drive עוד לא הופעל.",no_address:"כדי למצוא את התיקייה צריך כתובת ועיר בעסקה.",auth:"רק מי שיכול לערוך את העסקה יכול למשוך מסמכים.",too_big:"הקובץ גדול מדי (עד 20MB).",type:"אפשר לצרף רק PDF ותמונות.",save:"השמירה נכשלה. מנסים שוב.",drive:"לא הצלחנו להגיע ל־Drive. מנסים שוב עוד רגע."};
+const drvGuess=n=>{n=String(n||"");return /נסח|טאבו|tabu/i.test(n)?"tabu":/תשריט/.test(n)?"condo":/שכירות/.test(n)?"lease":/ארנונה/.test(n)?"arnona":/גרמושקה|היתר/.test(n)?"permit":/מסוכן/.test(n)?"danger":/הדמי|render/i.test(n)?"render":/הצעת|הצעות|quote/i.test(n)?"quote":"other"};
+const drvOk=f=>/^(application\/(pdf|vnd\.google-apps\.(document|spreadsheet|presentation))|image\/(jpeg|png|webp|heic|heif))$/.test(f.mime||"");
+let drvSt={};
+async function drvCall(b){let a=null;try{a=await C.use("drive")}catch(e){}if(!a)return {ok:false,code:"off"};try{return await a.call(b)||{ok:false,code:"drive"}}catch(e){return {ok:false,code:"drive"}}}
+function drvDraw(x){const box=$("d-drv");if(!box)return;const s=drvSt.id===x.id?drvSt:{},L=x.drvDocs||[],kn=k=>(DRV_K.find(z=>z[0]===k)||[,"מסמך"])[1],src=x.drvSrc||{},has=f=>L.some(d=>src[d.id]===f.id)||DOCS.some(([k])=>x.docs&&x.docs[k]&&src[x.docs[k]]===f.id);
+  const files=(s.files||[]).map(f=>`<li class="drv-f"><b>${esc(f.name)}</b>${has(f)?'<span class="tag ok">✓ כבר בעסקה</span>':!drvOk(f)?'<span class="hint">רק PDF ותמונות</span>':`<div class="row"><select data-drvk="${esc(f.id)}" aria-label="סוג המסמך ${esc(f.name)}">${DRV_K.map(([k,n])=>`<option value="${k}"${k===drvGuess(f.name)?" selected":""}>${n}</option>`).join("")}</select><button type="button" class="btn" data-drvget="${esc(f.id)}"${s.busy?" disabled":""}>${s.busy===f.id?"מצרף…":"צירוף"}</button></div>`}</li>`).join("");
+  box.innerHTML=`${L.length?`<ul class="drv-l">${L.map(d=>`<li class="drv-f"><span>${kn(d.k)} · <a href="/_blob/${encodeURIComponent(d.id)}" target="_blank" rel="noopener">✓ ${esc(d.n)}</a></span><button type="button" class="btn ghost" data-drvrm="${esc(d.id)}" aria-label="הסרת ${esc(d.n)}">הסרה</button></li>`).join("")}</ul>`:""}<button type="button" class="btn ghost" data-drvls="1"${s.load?" disabled":""}>${s.load?"מחפש בתיקייה…":s.files?"רענון מ־Drive":"משיכת מסמכים מ־Google Drive"}</button>
+  <div role="status">${s.err?`<p class="hint">${s.err==="no_folder"?`אין עדיין תיקייה לעסקה. ב־Drive, בתוך "עסקאות", פותחים תיקייה בשם <b>${esc(s.folder||"")}</b> ושמים בה את המסמכים.`:s.err==="dup_folder"?`יש ב־Drive שתי תיקיות בשם <b>${esc(s.folder||"")}</b>. משאירים אחת ומנסים שוב.`:esc(DRV_E[s.err]||DRV_E.drive)}</p>`:""}${s.files?(files?`<p class="hint">מהתיקייה "${esc(s.folder)}". בודקים את סוג המסמך ולוחצים צירוף.</p><ul class="drv-l">${files}</ul>`:`<p class="hint">התיקייה "${esc(s.folder)}" ריקה.</p>`):""}</div>`}
+async function drvAct(b,x){const d=b.dataset;
+  if(d.drvls){drvSt={id:x.id,load:1};drvDraw(x);const r=await drvCall({op:"list",deal:x.id});if(drvSt.id!==x.id)return;drvSt={id:x.id,folder:r.folder||"",...(r.ok?{files:r.files||[]}:{err:r.code||"drive"})};drvDraw(x);return}
+  if(d.drvrm){if(!await askConfirmDrv("להסיר את המסמך מהעסקה? הקובץ ב־Drive נשאר."))return;await drvSave(x,{drvDocs:(x.drvDocs||[]).filter(z=>z.id!==d.drvrm)});return}
+  const f=(drvSt.files||[]).find(z=>z.id===d.drvget),k=($("d-drv").querySelector(`[data-drvk="${CSS.escape(d.drvget)}"]`)||{}).value||"other";if(!f)return;
+  if(drvSlot(k)&&(x.docs||{})[k]&&!await askConfirmDrv(`כבר יש בעסקה ${DRV_K.find(z=>z[0]===k)[1]}. להחליף אותו?`))return;
+  drvSt={...drvSt,busy:f.id,err:""};drvDraw(x);const r=await drvCall({op:"get",deal:x.id,id:f.id});drvSt={...drvSt,busy:"",err:r.ok?"":r.code||"drive"};if(!r.ok){drvDraw(x);return}
+  const now=deals.find(z=>z.id===x.id)||x,n=String(r.name||f.name).slice(0,80),src={...(now.drvSrc||{}),[r.id]:f.id};
+  if(drvSlot(k)){const nd={...(now.docs||{}),[k]:r.id,[k+"_name"]:n};delete nd[k+"_na"];await drvSave(x,{docs:nd,drvSrc:src})}else await drvSave(x,{drvDocs:[...(now.drvDocs||[]),{id:r.id,n,k,at:Date.now()}].slice(-40),drvSrc:src})}
+const askConfirmDrv=t=>appConfirm(t,"כן","ביטול");
+async function drvSave(x,p){try{await db.collection("deals").doc(x.id).update(p);Object.assign(x,p);toast("מסמכי העסקה עודכנו")}catch(e){console.error(e);toast("העדכון נכשל")}renderPDocs(x)}
+{const _rp=renderPDocs;renderPDocs=function(x){_rp(x);const p=$("d-pdocs"),det=p&&p.querySelector("details");if(!det||!canEdit(x)||!db)return;const b=document.createElement("div");b.id="d-drv";b.className="drv";det.querySelector("h3").before(b);if(drvSt.id===x.id)det.open=true;drvDraw(x);b.onclick=e=>{const t=e.target.closest("[data-drvls],[data-drvget],[data-drvrm]");if(t)drvAct(t,x)}};
+  const _pc=publicCopy;publicCopy=function(d){const c=_pc(d);delete c.drvDocs;delete c.drvSrc;return c}}
+/* DRV-END */
+/* ===== TRN: academy practice for the team. Generated by mk_trn.py from the academy simulator.
+   The course texts are not here (public repo): they load after sign-in from docs "train/content". ===== */
+const trnCss=String.raw`:host{--pine:#1E2724;--p2:#252F2B;--p3:#2D3834;--lime:#F2EEE6;--stone:#D8D0C2;--mist:#A3ABA6;--mute:#5d6762;--cu:#A9643A;--cu2:#D49A76;--cut:#8f5029;--line:#3a4641;display:block}*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+#app{display:block;min-height:70vh;border-radius:10px;overflow:clip;background:var(--lime);color:var(--pine);color-scheme:light;font:300 17px/1.55 Mik,Heebo,Arial,sans-serif;overflow-x:clip}
+#app.dk{background:var(--pine);color:var(--lime);color-scheme:dark}
+b,h1,h2,h3{font-weight:700}h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.12;text-wrap:balance}
+.n{font-family:Fog,Mik,serif;font-weight:400;direction:ltr;unicode-bidi:isolate}
+button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer;text-align:start;background:none;border:0;padding:0}
+:focus-visible{outline:2px solid var(--cu);outline-offset:3px}.dkb :focus-visible,#app.dk :focus-visible{outline-color:var(--cu2)}
+nav{margin-inline-start:auto;display:flex;gap:2px}
+nav a{min-height:44px;display:flex;align-items:center;padding:0 12px;color:var(--stone);text-decoration:none;border-bottom:2px solid transparent}
+nav a[aria-current]{color:var(--lime);border-color:var(--cu)}
+.w{max-width:1180px;margin:auto;padding-inline:18px}
+.dkb{background:var(--pine);color:var(--lime)}
+/* home */
+.hero .w{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:30px;align-items:center;padding-block:clamp(24px,5vh,56px)}
+.hero h1{font-size:clamp(36px,5.4vw,58px)}
+.hero p{margin-top:16px;max-width:46ch;color:var(--stone);font-size:19px}
+.hero svg{width:100%;max-height:400px;display:block}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.btn{min-height:50px;padding:0 24px;border-radius:5px;background:var(--lime);color:var(--pine);font-weight:700;display:inline-flex;align-items:center;text-decoration:none;justify-content:center}
+.btn.c{background:var(--cu);color:#fff}.btn.o{background:none;border:1px solid currentColor;color:inherit;font-weight:300}
+.btn.p{background:var(--pine);color:var(--lime)}
+.btn[disabled]{opacity:.45;cursor:default}
+.sec{padding-block:clamp(30px,6vh,60px)}.sec h2{font-size:clamp(27px,3.4vw,38px)}.sec h2+p{margin-top:8px;max-width:62ch;color:var(--mute)}
+.list{margin-top:20px;border-top:1px solid var(--stone)}
+.list a{display:grid;grid-template-columns:8.5em minmax(0,1fr) auto;gap:18px;align-items:baseline;padding:18px 2px;border-bottom:1px solid var(--stone);color:inherit;text-decoration:none}
+.list a:hover b{color:var(--cut)}.list b{display:block;font-size:21px;line-height:1.25}.list small{font-size:16px;color:var(--mute)}
+.list .k{color:var(--cut);font-size:16px}.list .s{font-size:16px;color:var(--mute);white-space:nowrap}.list .s .n{font-size:28px;color:var(--pine)}
+.st{background:var(--stone)}.st h2+p{color:#414b46}
+.dr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 34px;margin-top:22px}
+.dr a{color:inherit;text-decoration:none;border-top:2px solid var(--pine);padding:14px 0 20px}.dr a:hover{border-color:var(--cu)}.dr b{font-size:20px;display:block}
+/* sim */
+.sim{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:36px;padding-block:20px 40px;align-items:start}
+.sh h1{font-size:clamp(25px,3.3vw,36px)}.sh p{color:var(--mist);margin-top:4px}
+.stn{display:flex;gap:4px;margin-top:16px}.stn i{flex:1;height:6px;border-radius:3px;background:var(--p3)}.stn i.d2{background:var(--lime)}.stn i.d1{background:var(--mist)}.stn i.d0{background:var(--cu)}.stn i.on{background:var(--p3);box-shadow:0 0 0 1.5px var(--stone)}
+.stl{font-size:15px;color:var(--mist);margin-top:8px}
+.log{margin-top:16px;display:grid;gap:12px}
+.b{max-width:88%;padding:11px 16px;border-radius:6px;width:fit-content;white-space:pre-line;overflow-wrap:anywhere}
+.b.c{background:var(--p3);justify-self:end;font-size:19px;line-height:1.45}.b.a{background:var(--lime);color:var(--pine);justify-self:start}
+.b small{display:block;font-size:14px;color:var(--mist)}.b.a small{color:var(--mute)}
+.fb{border-inline-start:2px solid var(--cu);padding:2px 14px;color:var(--stone);max-width:66ch}.fb b{color:var(--lime);display:block}
+.fb q{display:block;margin-top:8px;color:var(--lime);quotes:none}
+.op{display:grid;gap:10px;margin-top:22px}.op h2{font-size:18px;color:var(--stone)}
+.op button{border:1px solid var(--line);background:var(--p2);border-radius:6px;padding:14px 16px;min-height:52px;line-height:1.45}
+.op button:hover{border-color:var(--cu2)}
+.nx{margin-top:20px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+aside{position:sticky;top:130px;border-top:1px solid var(--line);padding-top:14px;display:grid;gap:16px}
+summary{font-weight:700;font-size:17px;cursor:pointer;min-height:32px}aside ul{margin:6px 0 0;padding:0 18px 0 0;color:var(--stone);font-size:16px}aside li{margin-bottom:5px}aside li::marker{color:var(--cu)}
+.meet{display:grid;gap:4px}.meet{margin-top:10px;grid-template-columns:200px minmax(0,1fr);gap:16px;align-items:center}.meet svg{width:100%;height:44px;display:block;overflow:visible}.meet p{font-size:15px;color:var(--mist)}
+.meet g{transition:transform .6s}
+.fs{border:0;padding:0;margin:22px 0 0}.fs legend{font-weight:700;padding:0;margin-bottom:8px}
+.ch{display:flex;flex-wrap:wrap;gap:8px}.ch button{min-height:46px;padding:8px 16px;border:1px solid #b9b0a0;border-radius:5px}.ch button[aria-pressed=true]{background:var(--pine);color:var(--lime);border-color:var(--pine)}
+.cl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.cl button{border:1px solid #b9b0a0;border-radius:5px;padding:12px 16px;min-height:84px}.cl b{display:block;font-size:19px}.cl button[aria-pressed=true]{background:var(--pine);color:var(--lime);border-color:var(--pine)}
+/* result */
+.res{max-width:860px}.res .tot{display:flex;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-top:18px}.res .tot>.n{font-size:clamp(90px,17vw,150px);line-height:.85}.res .tot b{font-size:26px;display:block}
+.rw{display:grid;grid-template-columns:minmax(0,1fr) 76px;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}.rw small{display:block;color:var(--mist);font-size:15px}
+.pp{display:flex;gap:4px}.pp i{flex:1;height:10px;border-radius:2px;background:var(--p3)}.pp i.f{background:var(--lime)}.pp.w1 i.f{background:var(--cu)}
+.say{background:var(--p2);border-radius:6px;padding:16px 18px;margin-top:20px}.say h3{font-size:18px;margin-bottom:6px}.say p+h3{margin-top:14px}
+pre{white-space:pre-wrap;font:300 16px/1.5 Mik,Arial;background:var(--p2);padding:14px;border-radius:6px;user-select:all}
+/* drill */
+.dq{max-width:760px;padding-block:26px 50px}.dq .big{font-size:clamp(28px,4.6vw,44px);font-weight:700;line-height:1.2;margin-top:18px}
+.dq .who{color:var(--mist);margin-top:8px}.dq .ch button{border-color:var(--line);background:var(--p2)}.dq .ch button.ok{background:var(--lime);color:var(--pine);opacity:1}.dq .ch button.no{border-color:var(--cu);color:var(--cu2)}
+.stp{border-top:1px solid var(--line);padding:12px 0}.stp b{color:var(--cu2);font-weight:300}
+.dq h2{font-size:18px;margin:22px 0 10px}
+/* me */
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:20px}.sum .n{font-size:60px;line-height:1;display:block}
+.hi{margin-top:22px;border-top:1px solid var(--stone)}.hi div{display:grid;grid-template-columns:5em minmax(0,1fr) auto;gap:12px;padding:11px 0;border-bottom:1px solid var(--stone)}
+.weak .rw{border-color:var(--stone)}.weak .pp i{background:var(--stone)}.weak .pp i.f{background:var(--pine)}.weak .pp.w1 i.f{background:var(--cu)}
+footer{color:var(--mute);font-size:15px;padding-block:22px 34px}.dk footer{display:none}
+@media(max-width:860px){.sim{grid-template-columns:minmax(0,1fr);gap:18px}aside{position:static;grid-row:1}aside details[open]{padding-bottom:4px}.cl{grid-template-columns:repeat(2,minmax(0,1fr))}.hero .w{grid-template-columns:minmax(0,1fr)}.hero svg{max-height:230px}aside{padding-top:0;border:0}.sim{padding-top:12px}}
+@media(max-width:600px){.meet{grid-template-columns:150px minmax(0,1fr)}.top{padding-inline:12px;gap:6px}.logo{font-size:13px;letter-spacing:.16em}nav a{padding:0 8px;font-size:16px}.list a{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}.list .k{grid-column:1/-1}.dr,.cl{grid-template-columns:minmax(0,1fr)}.cl button{min-height:0}.sum .n{font-size:42px}.sum{gap:10px;font-size:15px}.b{max-width:94%}.hi div{grid-template-columns:3.4em minmax(0,1fr) auto}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.nx{scroll-margin-bottom:96px}nav{margin:0 0 10px}nav a{color:var(--mute);background:none}nav a[aria-current]{color:var(--pine);font-weight:700}`;
+let trnOn=null;
+VIEWS.push("train");VGROUP.train="me";
+$("v-me").insertAdjacentHTML("beforebegin",'<section class="band" id="v-train" hidden><div id="trn-msg"></div><div id="trn-host"></div></section>');
+const trnCan=()=>!!(db&&me&&(canDeals()||canInv()||isOwner));
+function trnStart(D,runs){const {RUB,SC,OBJ,FL,FSV,FQ,WHO,HQ}=D,H=document.getElementById("trn-host"),R0=H.shadowRoot||H.attachShadow({mode:"open"});
+R0.innerHTML=`<style>${trnCss}</style><div id="root"><nav aria-label="תרגול"><a href="#home">סימולציות ותרגול</a><a href="#me">ההתקדמות שלי</a></nav><div id="app"></div></div>`;
+const $=i=>R0.getElementById(i),A=$("app"),KEY="nxTrn_"+me;let drill=null,cur="home",S={G:null,obj:{}};
+try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
+if(S.G&&!SC.some(s=>s.id===S.G.id))S.G=null;
+const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const save=r=>{runs.unshift(r);db.doc("private/"+me+"/train/"+r.id).set(r).catch(e=>{console.error(e);toast("התוצאה לא נשמרה. בדקו את החיבור.")})};
+const N=x=>`<span class="n">${x}</span>`;
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const rid=()=>'r'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+/* ציון. טלפון: 1 עד 3 בשורה, כמו בטופס השיחות. השאר: 0 עד 2, כמו בטופס הפגישה */
+const maxOf=(k,n)=>n*(RUB[k].base+2);
+const band=(k,t,m)=>{const ready=k==='phone'?21/24:13/16,mid=k==='phone'?15/24:9/16;return t/m>=ready?'מוכנים לשטח':t/m>=mid?'עוד סבב אחד':'חוזרים לתחנות'};
+const total=r=>r.rows.reduce((a,b)=>a+b,0);
+
+function meet(t){const d=(100-Math.max(0,Math.min(100,t)))*.9;return `<div class="meet" role="img" aria-label="האמון: ${Math.round(t)} מתוך 100"><svg viewBox="0 0 280 58"><path d="M10 29H270" stroke="#3a4641" stroke-width="1.2"/><path d="M134 23l12 12M146 23l-12 12" stroke="#8C958F" stroke-width="1.2"/><g style="transform:translateX(${d}px)"><path d="M148 29H170" stroke="#A9643A" stroke-width="2"/><circle cx="156" cy="29" r="8" fill="#A9643A"/></g><g style="transform:translateX(${-d}px)"><path d="M110 29H132" stroke="#F2EEE6" stroke-width="2"/><circle cx="124" cy="29" r="8" fill="#F2EEE6"/></g></svg><p>${t>=75?'נקודת המפגש קרובה. יש אמון.':t>=45?'מתקרבים.':t>=25?'עדיין זהירות.':'האמון נשבר. חוזרים להקשיב.'}</p></div>`}
+const know=(a,first)=>`<details ${first||innerWidth>860?'open':''}><summary>מה ידוע לפני שמתחילים</summary><ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>`;
+const best=id=>{const r=runs.filter(x=>x.sid===id&&x.mode==='g');return r.length?Math.max(...r.map(total)):null};
+
+/* ---------- בית ---------- */
+function home(){
+ const g=S.G&&!S.G.done?SC.find(s=>s.id===S.G.id):null,nextS=SC.find(s=>best(s.id)===null)||SC.slice().sort((a,b)=>best(a.id)/maxOf(a.kind,a.steps.length)-best(b.id)/maxOf(b.kind,b.steps.length))[0];
+ const go=g||nextS;
+ A.innerHTML=`<div class="dkb hero"><div class="w"><div><h1>הלקוח יושב מולכם. מה אתם אומרים?</h1><p>אימון למלווי משקיעים לפי שיטת נקסוס. לקוח אומר משפט, אתם עונים, ומיד רואים אם האמון עלה או ירד ולמה.</p><div class="cta"><a class="btn c" href="#sim-${go.id}">${g?'ממשיכים עם '+esc(g.who):'מתחילים עם '+esc(go.who)}</a><a class="btn o" href="#me">ההתקדמות שלי</a></div></div></div></div>
+<div class="sec"><div class="w"><h2>חמש סימולציות, מהשיחה הראשונה ועד ה״לא״</h2><p>בכל צעד שלוש תשובות אפשריות. אחת מהן היא מה שלמדנו בקורס.</p><div class="list">${SC.map(s=>{const b=best(s.id);return `<a href="#sim-${s.id}"><span class="k">${RUB[s.kind].name}</span><span><b>${esc(s.title)}</b><small>${esc(s.sub)}</small></span><span class="s">${b===null?s.steps.length+' צעדים':N(b)+' מתוך '+N(maxOf(s.kind,s.steps.length))}</span></a>`}).join('')}</div></div></div>
+<div class="sec st"><div class="w"><h2>תרגול קצר</h2><p>כמה דקות לפני פגישה, או בדרך אליה.</p><div class="dr"><a href="#objections"><b>12 התנגדויות</b>עונים בקול, ואז משווים לתשובה מהקורס. מה שלא ישב חוזר קודם.</a><a href="#floors"><b>באיזו קומה הלקוח?</b>משפט אחד של לקוח. מזהים קומה, ורואים על אילו 3 שירותים להתעכב.</a><a href="#handoff"><b>למי השאלה שייכת?</b>שישה מצבים מהשטח. מי איש המקצוע, ומה שואלים אותו.</a></div></div></div>
+<footer class="w">הלקוחות והמספרים להמחשה בלבד. התנאים לפי שיעור 4, ויש לאמת אותם מול ההצעה וההסכם העדכניים לפני פגישה אמיתית.</footer>`}
+
+/* ---------- סימולציה מודרכת ---------- */
+function newG(s){S.G={id:s.id,i:0,pick:null,order:s.steps.map(()=>shuf([0,1,2])),ans:[],trust:35,done:false};keep()}
+function sim(id,fresh){const s=SC.find(x=>x.id===id);if(!s)return home();
+ if(fresh||!S.G||S.G.id!==id||S.G.done)newG(s);
+ drawG(s)}
+function drawG(s,focus){const g=S.G,st=s.steps[g.i],picked=g.ans[g.i]!==undefined,prev=g.i?s.steps[g.i-1].o[g.ans[g.i-1]]:null;
+ const o=picked?st.o[g.ans[g.i]]:null,top=st.o.find(x=>x[0]===2);
+ A.innerHTML=`<div class="w sim"><div><div class="sh"><h1>${esc(s.title)}</h1><p>${RUB[s.kind].name}</p></div>
+<div class="stn" aria-hidden="true">${s.steps.map((x,i)=>`<i class="${g.ans[i]!==undefined?'d'+x.o[g.ans[i]][0]:i===g.i?'on':''}"></i>`).join('')}</div><p class="stl">צעד ${N(g.i+1)} מתוך ${N(s.steps.length)} · ${esc(st.st)}</p>${meet(g.trust)}
+<div class="log" aria-live="polite">${prev&&!picked?`<div class="b c" style="opacity:.6;font-size:16px">${esc(prev[2])}</div>`:''}<div class="b c"><small>${esc(s.who)}</small>${esc(st.c)}</div>${o?`<div class="b a"><small>אתם</small>${esc(o[1])}</div><div class="b c"><small>${esc(s.who)}</small>${esc(o[2])}</div><div class="fb" id="fb" tabindex="-1"><b>${o[0]===2?'בדיוק כך.':o[0]===1?'כמעט.':'כאן האמון ירד.'}</b>${esc(o[3])}${o[0]<2?`<q>עדיף: "${esc(top[1])}"</q>`:''}</div>`:''}</div>
+${picked?`<div class="nx"><button class="btn c" id="nx">${g.i+1<s.steps.length?'ממשיכים':'לציון'}</button></div>`:`<div class="op"><h2>מה אתם אומרים?</h2>${g.order[g.i].map(k=>`<button data-k="${k}">${esc(st.o[k][1])}</button>`).join('')}</div>`}</div>
+<aside>${know(s.know,!g.i&&!picked)}</aside></div>`;
+ A.querySelector('.op')?.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=+b.dataset.k;g.ans[g.i]=k;const from=g.trust;g.trust=Math.max(5,Math.min(100,g.trust+[-14,3,9][st.o[k][0]]));keep();drawG(s,1);anim(from,g.trust)});
+ $('nx')?.addEventListener('click',()=>{if(g.i+1<s.steps.length){g.i++;keep();drawG(s);scrollTo({top:0})}else{g.done=true;const r={id:rid(),at:Date.now(),mode:'g',sid:s.id,kind:s.kind,name:s.who,title:s.title,rows:s.steps.map((x,i)=>x.o[g.ans[i]][0]+RUB[s.kind].base)};save(r);keep();showG(s,r)}});
+ if(focus){$('fb')?.focus({preventScroll:true});$('nx').scrollIntoView({block:'end',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}}
+function anim(a,b){const gs=A.querySelectorAll('.meet g');if(gs.length!==2)return;const p=t=>(100-t)*.9;gs[0].style.transform=`translateX(${p(a)}px)`;gs[1].style.transform=`translateX(${-p(a)}px)`;requestAnimationFrame(()=>requestAnimationFrame(()=>{gs[0].style.transform=`translateX(${p(b)}px)`;gs[1].style.transform=`translateX(${-p(b)}px)`}))}
+
+/* ---------- ציון ---------- */
+const pips=(v,base)=>{const m=base+2;return `<span class="pp ${v<m?'w1':''}" role="img" aria-label="${v} מתוך ${m}">${Array.from({length:m},(_,i)=>`<i class="${i<v?'f':''}"></i>`).join('')}</span>`};
+function shareTxt(r){const m=maxOf(r.kind,r.rows.length),R=RUB[r.kind];return `אימון נקסוס: ${R.name}, ${r.name}\nציון: ${total(r)} מתוך ${m} (${band(r.kind,total(r),m)})${r.mode==='f'?'\nשיחה חופשית':''}\nלחיזוק: ${r.rows.map((v,i)=>[v,R.rows[i]]).filter(x=>x[0]<R.base+2).map(x=>x[1]).join('; ')||'אין, הכול מלא'}`}
+function result(r,extra,again){const m=maxOf(r.kind,r.rows.length),R=RUB[r.kind],t=total(r);
+ A.innerHTML=`<div class="w sec res"><h1>${esc(r.title)}</h1><div class="tot">${N(t)}<div><b>${band(r.kind,t,m)}</b>מתוך ${N(m)}, לפי ${r.kind==='phone'||r.kind==='meeting'?'טופס הציון של '+(r.kind==='phone'?'השיחות':'הפגישה'):'העקרונות של השיעור'}</div></div>${extra||''}<div style="margin-top:26px">${r.rows.map((v,i)=>`<div class="rw"><span>${esc(R.rows[i])}${r.why?.[i]?`<small>${esc(r.why[i])}</small>`:''}</span>${pips(v,R.base)}</div>`).join('')}</div>
+<div class="nx"><button class="btn c" id="ag">עוד סבב</button><button class="btn o" id="cp">העתקת התוצאה לוואטסאפ</button><a class="btn o" href="#home">לכל הסימולציות</a></div><p class="msg" id="cm" aria-live="polite"></p></div>`;
+ $('ag').onclick=again;$('cp').onclick=async()=>{const x=shareTxt(r);try{await navigator.clipboard.writeText(x);$('cm').textContent='הועתק. אפשר להדביק בוואטסאפ.'}catch(e){$('cm').textContent='ההעתקה נחסמה. אפשר לסמן ולהעתיק:';const p=document.createElement('pre');p.textContent=x;$('cm').after(p)}};
+ scrollTo({top:0})}
+function showG(s,r){const bad=s.steps.map((x,i)=>[x,r.rows[i]-RUB[s.kind].base,i]).filter(x=>x[1]<2).sort((a,b)=>a[1]-b[1]).slice(0,2);
+ result(r,`<div class="say">${bad.length?`<h3>${bad.length>1?'שני משפטים':'משפט'} לקחת לסבב הבא</h3>${bad.map(b=>`<p style="margin-top:8px">${esc(b[0].st)}: "${esc(b[0].o.find(o=>o[0]===2)[1])}"</p>`).join('')}`:'<h3>כל הצעדים לפי השיטה.</h3><p>אפשר לעבור לסימולציה הבאה.</p>'}</div>`,()=>sim(s.id,true))}
+
+/* ---------- תרגול קצר ---------- */
+function startDrill(k){if(k==='objections'){const w=i=>S.obj[i]===undefined?1:S.obj[i];drill={k,q:shuf(OBJ.map((_,i)=>i)).sort((a,b)=>w(a)-w(b)),i:0,show:false,ok:0}}
+ else drill={k,q:shuf((k==='floors'?FQ:HQ).map((_,i)=>i)),i:0,pick:null,ok:0};drawDr()}
+function drawDr(){const d=drill,end=d.i>=d.q.length;
+ if(end){A.innerHTML=`<div class="w dq"><p class="big">${d.k==='objections'?`${N(d.ok)} מתוך ${N(d.q.length)} ישבו טוב.`:`${N(d.ok)} מתוך ${N(d.q.length)} נכונות.`}</p><p class="who">${d.k==='objections'?'בפעם הבאה מתחילים ממה שלא ישב.':d.ok===d.q.length?'הכול נכון. אפשר לעבור לשיחה.':'עוד סבב אחד, בסדר אחר.'}</p><div class="nx"><button class="btn c" id="ag">עוד סבב</button><a class="btn o" href="#home">לכל הסימולציות</a></div></div>`;$('ag').onclick=()=>startDrill(d.k);return}
+ const q=d.q[d.i],pos=`<p class="stl">${N(d.i+1)} מתוך ${N(d.q.length)}</p>`;let h;
+ if(d.k==='objections'){const o=OBJ[q];h=`${pos}<p class="big">"${esc(o[0])}"</p>${d.show?`<p class="who">מה הלקוח באמת מרגיש: ${esc(o[1])}</p><div style="margin-top:18px"><div class="stp"><b>מבררים</b><br>"${esc(o[2])}"</div><div class="stp"><b>עונים</b><br>${esc(o[3])}</div><div class="stp"><b>בודקים</b><br>"${esc(o[4])}"</div><div class="stp"><b>לזכור</b><br>${esc(o[5])}</div></div><h2>איך יצא לכם?</h2><div class="ch"><button data-r="2">ישב טוב</button><button data-r="1">חלקי</button><button data-r="0">לא ישב</button></div>`:`<p class="who">ענו בקול, לפי הסדר: מקשיבים, מבררים, עונים בעובדה אחת, בודקים.</p><div class="nx"><button class="btn c" id="sh">עניתי, להשוות לקורס</button></div>`}`}
+ else{const F=d.k==='floors',x=(F?FQ:HQ)[q],ans=F?x[2]:x[1],names=F?FL:WHO,p=d.pick;
+  h=`${pos}<p class="big">${F?'"'+esc(x[1])+'"':esc(x[0])}</p>${F?`<p class="who">${esc(x[0])}</p>`:''}<h2>${F?'באיזו קומה הלקוח?':'למי מתקשרים קודם?'}</h2><div class="ch">${names.map((n,i)=>`<button data-p="${i}" ${p!==null?'disabled':''} class="${p!==null&&i===ans?'ok':p===i?'no':''}">${F?N(i+1)+' ':''}${n}</button>`).join('')}</div>${p!==null?`<div class="fb" style="margin-top:20px"><b>${p===ans?'נכון.':'התשובה: '+names[ans]+'.'}</b>${F?'מתעכבים על: '+esc(FSV[ans])+'.':'השאלה: "'+esc(x[2])+'"'}</div><div class="nx"><button class="btn c" id="nq">הבא</button></div>`:''}`}
+ A.innerHTML=`<div class="w dq">${h}</div>`;
+ if($('sh'))$('sh').onclick=()=>{d.show=true;drawDr()};
+ if($('nq'))$('nq').onclick=()=>{d.i++;d.pick=null;drawDr()};
+ A.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{S.obj[q]=+b.dataset.r;if(b.dataset.r==='2')d.ok++;keep();d.i++;d.show=false;drawDr();scrollTo(0,0)});
+ A.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{d.pick=+b.dataset.p;const x=(d.k==='floors'?FQ:HQ)[q];if(d.pick===(d.k==='floors'?x[2]:x[1]))d.ok++;drawDr();$('nq').focus({preventScroll:true})})}
+
+/* ---------- ההתקדמות שלי ---------- */
+function me_(){const rs=runs.slice().sort((a,b)=>b.at-a.at);
+ if(!rs.length){A.innerHTML=`<div class="w sec"><h2>עוד אין תוצאות</h2><p>אחרי הסימולציה הראשונה יופיעו כאן הציונים והשורה שכדאי לחזק.</p><div class="nx"><a class="btn p" href="#sim-ronit">לסימולציה הראשונה</a></div></div>`;return}
+ const pct=r=>Math.round(total(r)/maxOf(r.kind,r.rows.length)*100),av=a=>Math.round(a.reduce((x,y)=>x+y,0)/a.length);
+ const weak=[];for(const k in RUB){const q=rs.filter(r=>r.kind===k).slice(0,5);if(!q.length)continue;RUB[k].rows.forEach((n,i)=>{const v=av(q.map(r=>(r.rows[i]-RUB[k].base)*100))/100;if(v<1.75)weak.push([v,n,k])})}
+ weak.sort((a,b)=>a[0]-b[0]);
+ A.innerHTML=`<div class="w sec"><h2>${weak.length?'לחזק עכשיו: '+esc(weak[0][1]):'כל השורות חזקות'}</h2><div class="sum"><div>${N(rs.length)}אימונים</div><div>${N(av(rs.slice(0,5).map(pct))+'%')}ממוצע, עד 5 אחרונים</div><div>${N(SC.filter(s=>best(s.id)!==null).length+'/'+SC.length)}סימולציות שנוסו</div></div>
+${weak.length?`<h2 style="margin-top:36px;font-size:24px">השורות לחיזוק</h2><div class="weak" style="margin-top:12px">${weak.slice(0,5).map(w=>`<div class="rw"><span>${esc(w[1])}<small style="color:var(--mute)">${RUB[w[2]].name}</small></span>${pips(Math.round(w[0]),0)}</div>`).join('')}</div>`:''}
+<h2 style="margin-top:36px;font-size:24px">האימונים האחרונים</h2><div class="hi">${rs.slice(0,40).map(r=>{const d=new Date(r.at);return `<div><span>${d.getDate()}.${d.getMonth()+1}</span><span>${esc(r.title)}</span><span>${N(total(r))} מתוך ${N(maxOf(r.kind,r.rows.length))}</span></div>`}).join('')}</div></div><footer class="w">התוצאות נשמרות בחשבון שלכם באפליקציה.</footer>`}
+
+function route(h){cur=h;A.classList.toggle("dk",/^(sim-|objections|floors|handoff)/.test(h));
+ R0.querySelectorAll("nav a").forEach(a=>{if((a.hash==="#me")===(h==="me"))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+ if(h.startsWith("sim-"))sim(h.slice(4));else if(["objections","floors","handoff"].includes(h)){if(!drill||drill.k!==h||drill.i>=drill.q.length)startDrill(h);else drawDr()}else if(h==="me")me_();else home();
+ scrollTo(0,0)}
+$("root").onclick=e=>{const a=e.target.closest("a[href^='#']");if(!a)return;e.preventDefault();route(a.hash.slice(1))};
+return {who:me,home:()=>route("home")}}
+async function trnOpen(){const m=$("trn-msg"),h=$("trn-host");if(!trnCan()){h.hidden=true;m.innerHTML='<p class="sx-none">התרגול פתוח לחברי הצוות, אחרי שנקבע תפקיד.</p>';return}
+ if(trnOn&&trnOn.who===me){h.hidden=false;m.textContent="";trnOn.home();return}
+ h.hidden=true;m.innerHTML='<p class="sx-none">טוען את התרגול…</p>';
+ try{const who=me,[c,r]=await Promise.all([db.doc("train/content").get(),db.collection("private/"+me+"/train").get()]),d=c.exists?c.data():null;if(who!==me)return;
+  if(!d||!Array.isArray(d.SC)){m.innerHTML='<p class="sx-none">תוכן התרגול עוד לא הועלה.</p>';return}
+  const runs=r.docs.map(x=>x.data()).filter(x=>x&&Array.isArray(x.rows)&&d.RUB[x.kind]&&x.rows.length===d.RUB[x.kind].rows.length).sort((a,b)=>b.at-a.at);
+  trnOn=trnStart(d,runs);h.hidden=false;m.textContent="";trnOn.home()}catch(e){console.error(e);m.innerHTML='<p class="sx-none">התרגול לא נטען. בדקו את החיבור ונסו שוב.</p>'}}
+{const _s=show;show=function(v){_s(v);if(v==="train"){if(location.hash!=="#train")history.replaceState(null,"","#train");trnOpen()}}}
+{const _m=sxMore;sxMore=function(){_m();const g=document.querySelector("#sx-sheet .g");if(g&&trnCan())g.insertAdjacentHTML("beforeend",sxIt('data-sxv="train"',"תרגול"))}}
+/* TRN-END */
 /* start */
 buildForm();p20Form();fillForm({...BLANK,...P20_NEW});renderPreview();
 {const lab=$("f-comps").closest("label");lab.insertAdjacentHTML("afterend",`<div class="row" style="margin-top:6px;align-items:center"><label class="btn ghost" style="cursor:pointer">ייבוא קובץ מרשות המיסים (Excel / CSV)<input type="file" id="f-compsfile" accept=".xlsx,.xls,.csv" hidden></label><span class="hint" id="f-compsmsg" style="margin:0">באתר רשות המיסים: מחפשים את הרחוב או השכונה, מורידים את העסקאות לאקסל ומעלים כאן. המערכת לוקחת שנתיים אחורה ושטח דומה (עד 25% מהנכס).</span></div>`);
