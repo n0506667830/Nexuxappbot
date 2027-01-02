@@ -15,7 +15,7 @@ begin
   if d is null then return null; end if;
   if jsonb_typeof(s->'ver')='object' then d := d || ((s->'ver') - array['ownerId','photos','docs','videos','id']); end if;
   d := d - array['agentName','agentPhone','agreeNote','ownerId','marketLink','approved','flowLog','soldPrice','buyerInv','coopName','coopPhone','coopFee',
-                 'qText','qPhone','qFiles','compsReq','groupName','reviewBy','reviewNote','visibility',
+                 'qText','qPhone','qFiles','compsReq','compsOff','groupName','reviewBy','reviewNote','visibility',
                  'sxPlans','sxMainN','autoPlan','aiReview','drvDocs','drvSrc'];
   if jsonb_typeof(d->'hotRec')='object' then d := jsonb_set(d,'{hotRec}',(d->'hotRec') - 'by'); end if;
   return jsonb_build_object('deal', d || jsonb_build_object('id', s->>'dealId'), 'agent', coalesce(s->'agent','{}'::jsonb), 'at', s->'at');
