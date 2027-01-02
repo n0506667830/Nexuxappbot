@@ -25,6 +25,9 @@ In the client copy, its one write of its own is refreshing the automatic tax and
 ## Comparable deals marked "מחיר לא סטנדרטי"
 The comps pull keeps deals that the Tax Authority marks as a non-standard price, with that text at the start of the row's note. They count in the value, carry a mark in the analysis and the business plan, and whoever may edit the deal can delete each one in the analysis tab (and put it back). A deleted row moves from `comps` to `compsOff` (`compsMove`), and `compsCalc` also ignores it if a later pull brings it again. `compsOff` stays off the client page (`supabase/share-get-plans.sql`, already on the live database). These edits to `index.html` must also go into the artifact source before the next build.
 
+## Nexsus appraisal in both views
+The button and report (`sxAppr`) are drawn by `sxDeal` in the simple view and by `sxFullAppr` in the full view. These edits are already in the artifact source.
+
 ## Documents from Google Drive
 The deal page lists the deal's Drive folder (named "address, city") and copies chosen files into the deal: property documents into their slots, renderings and quotes into `drvDocs` (team only). The page (`DRV` block) calls the edge function `supabase/functions/drive-docs`, which checks that the caller may edit the deal, names the folder from the deal itself and talks to an Apps Script in the owner's account. Its key is generated inside the database vault and never leaves the server (`supabase/drive-key.sql`); the script holds only the key's SHA-256. Until the script's address is set the button says the connection is off.
 
