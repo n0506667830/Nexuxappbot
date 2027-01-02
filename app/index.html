@@ -1372,6 +1372,7 @@ body.sx:not(.shop) #opps-body [hidden]{display:none!important}
 body.sx:not(.shop){scroll-padding-bottom:170px}html:has(body.sx){scroll-padding-bottom:calc(90px + var(--p19b,0px))}
 .sx-note{border:1px solid #A9643A;border-radius:10px;padding:10px 12px;margin:10px 0;font-size:16px}.sx-note[hidden]{display:none}
 .sx-plan{width:100%;min-height:52px;font-size:17px;margin:0 0 8px}
+.sx-qp{border-top:2px solid #A9643A;margin-top:16px;padding-top:12px}.sx-qp h2{margin:0 0 8px;font-size:20px}.sx-qp details.sx-f{margin:12px 0 0}
 /* SX-END */
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap">
@@ -5182,16 +5183,18 @@ function sxDeal(id){const v=$("v-deal"),x=deals.find(d=>d.id===id)||watchDeals.f
   h.innerHTML=`<h1 class="sx-h" style="margin:0">${esc(x.address||"כתובת חסרה")}${x.city?", "+esc(x.city):""}</h1><p class="sx-none">${esc([kn,fl,agentOf(x)].filter(Boolean).join(" · "))}</p><div class="sx-nums"><span>מחיר<b>${+y.price?ils(y.price):"חסר"}</b></span><span>הון עצמי<b>${+y.price?ils(b.equity):"–"}</b></span><span>תשואה על ההון<b>${best&&hasX?pct(best.roe):"–"}</b></span></div>${stop.length?`<div class="sx-stop"><b>אי אפשר לשלוח ללקוח עד שמתקנים:</b> ${stop.map(i=>esc(i.t)).join(" ")}</div>`:""}<div class="sx-act"></div>`;
   const vk=window.__x18vk[x.id],vr=vk&&myVers[vk],ps=canDeals()||investors.some(sxCanPlan);
   if(vr)h.querySelector(".sx-nums").insertAdjacentHTML("beforebegin",`<div class="sx-note"><b>מוצגת התוכנית של ${esc((vr.forInv&&vr.forInv.alias)||"הלקוח")}</b><div class="row" style="gap:8px;margin-top:8px"><button type="button" class="btn ghost" data-sxpedit="${esc(x.id)}">עריכת התוכנית</button><button type="button" class="btn ghost" data-sxpo="${esc(x.id)}">חזרה לתוכנית הדירה</button></div></div>`);
+  const ap=sxCheckPlan(x);
+  if(ap&&!vr)h.querySelector(".sx-nums").insertAdjacentHTML("beforebegin",`<div class="sx-note"><b>התוכנית העסקית נבנתה לבד.</b> ${x.autoSc?`מחיר המכירה לפי ${compsCalc(x).used.length} עסקאות מרשות המיסים.`:hasX?"":x.compsReq?"מחיר המכירה והתשואה יתמלאו לבד כשיגיעו נתוני רשות המיסים, בדרך כלל בתוך כשעה.":"לא נמצאו מספיק עסקאות דומות, וצריך להזין מחיר מכירה."}${canEdit(x)?`<div class="row" style="margin-top:8px"><button type="button" class="btn ghost" data-qdone="${esc(x.id)}">מעבר על התוכנית ואישור</button></div>`:""}</div>`);
   const row=h.querySelector(".sx-act"),pick=re=>{const n=[...act.children].find(n=>re.test(n.textContent.trim())&&/^(BUTTON|A)$/.test(n.tagName));if(n)row.append(n)};
   if(ps)row.insertAdjacentHTML("beforeend",`<button type="button" class="btn" data-sxpdeal="${esc(x.id)}">תוכנית עסקית</button>`);
   pick(/^✓ בדקתי/);pick(/פרסום עכשיו/);pick(/^🔗/);pick(/^📲/);pick(/^עריכה$/);
-  const keep=["d-ext","d-rev","d-quick"].map($);v.prepend(h);h.after(...keep.filter(Boolean));
+  const keep=["d-ext","d-rev",...(ap?[]:["d-quick"])].map($);v.prepend(h);h.after(...keep.filter(Boolean));
   const chk=sxFold("chk","מה חסר, בדיקות ושיפוץ",[$("d-top")]);if(stop.length)v.append(chk);
-  v.append(sxFold("plan","תוכנית עסקית, תמונות ומסמכים",[doc]),sxFold("inv","לקוחות שמתאימים",[side[1]],`(${nm})`),sxFold("flow","שלב העסקה ומסמכי הנכס",[$("d-flow")],esc(fl)),...(stop.length?[]:[chk]),sxFold("score","ציון NEXSUS",[side[0]]),sxFold("fin","רווח NEXSUS בעסקה",[$("d-fin")]),sxFold("act","עוד פעולות ושליחה",[act,side[2]]));
+  v.append(sxFold("plan","תוכנית עסקית, תמונות ומסמכים",[doc]),sxFold("inv","לקוחות שמתאימים",[side[1]],`(${nm})`),sxFold("flow","שלב העסקה ומסמכי הנכס",[$("d-flow")],esc(fl)),...(stop.length?[]:[chk]),sxFold("score","ציון NEXSUS",[side[0]]),sxFold("fin","רווח NEXSUS בעסקה",[$("d-fin")]),sxFold("act","עוד פעולות ושליחה",[ap?$("d-quick"):null,act,side[2]]));
   old.forEach(n=>n&&n.remove())}
 {const _od=openDeal;openDeal=function(id,keep){if(!keep)sxLastOpen=id;if(!sxActive()){_od(id,keep);return}
   const ae=document.activeElement;if(keep&&ae&&$("v-deal").contains(ae)&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName))return;
-  if(!keep||sxDId!==id)sxDOpen=new Set();sxDId=id;const y=scrollY;_od(id,keep);if(curDeal===id){try{sxDeal(id)}catch(e){console.error(e)}if(keep)scrollTo(0,y)}}}
+  if(!keep||sxDId!==id)sxDOpen=new Set(sxQFresh?["plan"]:[]);sxQFresh=false;sxDId=id;const y=scrollY;_od(id,keep);if(curDeal===id){try{sxDeal(id)}catch(e){console.error(e)}if(keep)scrollTo(0,y)}}}
 
 /* business plan, from a deal or from a client (nadav 2027-01-02). A client's plan is the existing per-client version (x18ClientVer): a private copy, the deal itself never changes */
 let sxPlanFor=null,sxPInv=null,sxLastOpen=null;
@@ -5209,8 +5212,8 @@ function sxPlanDeal(id){const x=sxDealOf(id);if(!x)return;const L=investors.filt
   sxSheet(`<h2>תוכנית עסקית</h2><p class="sx-none">${sxDName(x)}</p>${sxIt(`data-sxpo="${esc(id)}"`,"התוכנית של הדירה","בלי שיוך ללקוח","big")}<h3>תוכנית מותאמת ללקוח, לפי ההון והמס שלו</h3><div class="sx-list">${L.sort((a,b)=>f.has(b.id)-f.has(a.id)).map(row).join("")||'<p class="sx-none">עוד אין לך לקוחות.</p>'}</div>`)}
 function sxPlanShow(id){sxDOpen.add("plan");openDeal(id,true);setTimeout(()=>{const d=$("d-doc"),f=d&&d.closest("details");if(f)f.scrollIntoView({block:"start"})},150)}
 /* the automatic lines of "הנחות" (mortgage, equity, purchase tax, gains tax) follow the client's numbers; lines that a person wrote stay as they are */
-async function sxPlanText(key,src){const ref=db.collection("private/"+me+"/versions").doc(key),g=await ref.get(),v=g&&g.exists?g.data():null;if(!v||!v.data||!v.data.assume)return;const L=d=>String(autoGen({...BLANK,...d}).assume||"").split("\n"),k=l=>(/^(משכנתא|ללא משכנתא|הון עצמי|ללא מס רכישה|מס רכישה|מס שבח)/.exec(l)||[""])[0].replace("ללא ",""),was=L(src),now=Object.fromEntries(L(v.data).map(l=>[k(l),l]));
-  const t=v.data.assume.split("\n").map(l=>was.includes(l)&&k(l)?now[k(l)]||l:l).join("\n");if(t!==v.data.assume)await ref.set(JSON.parse(JSON.stringify({...v,data:{...v.data,assume:t},updatedAt:Date.now()})))}
+async function sxPlanText(key,src){const ref=db.collection("private/"+me+"/versions").doc(key),g=await ref.get(),v=g&&g.exists?g.data():null;if(!v||!v.data)return;const had="autoPlan" in v.data||"incomplete" in v.data;delete v.data.autoPlan;delete v.data.incomplete;delete v.data.autoSc;const L=d=>String(autoGen({...BLANK,...d}).assume||"").split("\n"),k=l=>(/^(משכנתא|ללא משכנתא|הון עצמי|ללא מס רכישה|מס רכישה|מס שבח)/.exec(l)||[""])[0].replace("ללא ",""),was=L(src),now=Object.fromEntries(L(v.data).map(l=>[k(l),l]));
+  const t=String(v.data.assume||"").split("\n").map(l=>was.includes(l)&&k(l)?now[k(l)]||l:l).join("\n");if(had||t!==String(v.data.assume||""))await ref.set(JSON.parse(JSON.stringify({...v,data:{...v.data,assume:t},updatedAt:Date.now()})))}
 async function sxPlanOpen(dealId,invId){const x=sxDealOf(dealId),key=dealId+"~"+invId;if(!x||!sxCanPlan(investors.find(z=>z.id===invId)))return;sxClose();
   try{openDeal(dealId);if(myVers[key])x18VkSet(dealId,key);else{x18VkSet(dealId,"");/* copy from the deal, never from another client's version */const src={...verOf(x)};await x18ClientVer(x,invId);await sxPlanText(key,src)}sxPlanShow(dealId)}catch(e){console.error(e);toast("יצירת התוכנית נכשלה")}}
 function sxPlanNote(){let n=$("sx-pnote");if(!n){n=document.createElement("div");n.id="sx-pnote";n.className="sx-note";$("bform").closest(".build").before(n)}const i=sxPlanFor&&investors.find(z=>z.id===sxPlanFor);n.hidden=!i;n.innerHTML=i?`<b>תוכנית חדשה עבור ${esc(i.alias||"לקוח")}.</b> ממלאים את פרטי הדירה ושומרים. אחרי השמירה נפתחת תוכנית עם ההון והמס של הלקוח. הנתונים שלו לא נשמרים בעסקה עצמה.`:""}
@@ -5235,11 +5238,46 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
     d.addEventListener("toggle",()=>{d.open?sxIOpen.add(i.id):sxIOpen.delete(i.id)});c.replaceWith(d);if(sxCanPlan(i))d.lastChild.insertAdjacentHTML("beforeend",`<button type="button" class="btn sx-plan" data-sxpinv="${esc(i.id)}">תוכנית עסקית ללקוח</button>`);d.lastChild.append(c)}
   if(!shown)cs.innerHTML='<p class="sx-none">עוד אין לך לקוחות. מתחילים בכפתור "לקוח חדש".</p>'}}
 
+/* a new deal builds its own business plan (nadav 2027-01-02: "a new deal must have a business plan", "built automatically").
+   Costs and rent are estimated here; the sale price comes from the Tax Authority pull (compsReq) that the comps bot answers about once an hour.
+   Estimates are marked, can be changed by hand, and nothing goes to a client until a person went over the plan and saved it */
+let sxQFresh=false;
+const sxR=(v,n)=>Math.round(v/n)*n,sxHasSc=x=>+x.s1p>0||+x.s2p>0||+x.s3p>0,sxCheckPlan=x=>!!(x&&x.autoPlan&&x.incomplete);
+function sxAutoSc(x){if(!x||!x.autoPlan||sxHasSc(x)||!(+x.price>0))return x;const c=compsCalc({...x,cond:x.cond==="fix"&&+x.reno>0?"renovated":x.cond||"standard"});if(c.used.length<3||!(c.total>0))return x;
+  const v=sxR(c.total,1000),t=`לפי ${c.used.length} עסקאות מרשות המיסים${x.kind==="ur"?", שווי היום בלי דירת התמורה":""}. הערכה אוטומטית`;
+  return {...x,s1n:P21_SC[0],s1p:sxR(v*.9,1000),s1m:24,s1r:"10% מתחת לשווי השוק ושנה יותר. "+t,s2n:P21_SC[1],s2p:v,s2m:12,s2r:"מכירה בשווי השוק. "+t,autoSc:true}}
+function sxAuto(d){const o={},w=[];if(+d.price>0){o.broker=Math.max(20000,Math.round(d.price*.02));w.push(["תיווך",ils(o.broker)+" + מע״מ","2%, לפחות 20,000 ₪"]);o.lawyer=5000;w.push(["עורך דין",ils(5000),"הערכה"])}
+  if(d.cond==="fix"){const k=x18PkDefault(d,"reno"),q=k.id&&x18PL().reno.pk.find(z=>z.id===k.id);if(q){o.reno=+q.base;w.push(["שיפוץ",ils(q.base),"מחירון השיפוצים, "+q.name])}}
+  if(+d.propSqm>0&&d.city){const a=[...deals,...watchDeals].filter((x,j,l)=>l.findIndex(y=>y.id===x.id)===j&&+x.rent>0&&+x.propSqm>0&&!(x.autoPlan&&x.autoPlan.rent)&&zNorm(x.city||"")===zNorm(d.city)).map(x=>x.rent/x.propSqm).sort((m,n)=>m-n);
+    if(a.length>1){const h=a.length>>1,md=a.length%2?a[h]:(a[h-1]+a[h])/2;o.rent=sxR(md*d.propSqm,50);w.push(["שכירות לחודש",ils(o.rent),`לפי ${a.length} דירות בעיר בחדר העסקאות`])}}
+  return {o,w}}
+const sxQN=id=>+(($(id)||{}).value||0)||0;
+function sxQD(){const o=x18QRead(),sp=o.atype==="splitApt",d={...BLANK,...P20_NEW,address:o.address,city:o.city,price:o.price,kind:o.kind,assetType:o.atype,split:sp,...(sp?P25_DEF:{}),cond:$("q-kind").dataset.cond||"standard",propSqm:o.sqm,rooms:o.rooms,qRooms:o.rooms,floor:o.floor||""};return d}
+function sxQFields(){const one=$("q-ptax").value==="single",sale=sxQN("q-psale");return {broker:sxQN("q-pbroker"),brokerVat:true,lawyer:sxQN("q-plawyer"),reno:sxQN("q-preno"),rent:sxQN("q-prent"),taxKind:one?"single":"extra",aptKind:one?"single":"second",ltv:one?75:50,...(sale?{s2p:sale,s2m:sxQN("q-pmonths")||12,s2r:"הוזן ידנית"}:{})}}
+function sxQPlan(){const box=$("sx-qpr");if(!box)return;const d0=sxQD(),{o,w}=sxAuto(d0);for(const [k,id] of [["broker","q-pbroker"],["lawyer","q-plawyer"],["reno","q-preno"],["rent","q-prent"]]){const e=$(id);if(e&&!e.dataset.touched)e.value=o[k]||""}
+  if(!(d0.price>0)){box.innerHTML='<p class="sx-none">ממלאים מחיר, והתוכנית נבנית לבד.</p>';$("sx-qpf").innerHTML="";return}
+  const d={...d0,...sxQFields()},b=plan(d),e=x18Eq(b),q=b.sc[0],hand={"תיווך":"q-pbroker","עורך דין":"q-plawyer","שיפוץ":"q-preno","שכירות לחודש":"q-prent"},auto=w.filter(z=>!$(hand[z[0]]).dataset.touched),no=[!d.rent&&"שכירות",d.cond==="fix"&&!d.reno&&"שיפוץ"].filter(Boolean);
+  box.innerHTML=`<div class="sx-nums"><span>הון עצמי נדרש<b>${ils(e.min)}</b></span><span>משכנתא<b>${ils(b.loan)}</b></span><span>החזר חודשי<b>${ils(b.P)}</b></span><span>מס רכישה<b>${ils(b.tax)}</b></span><span>רווח לפני מס<b>${q?ils(Math.round(q.profit)):"בבדיקה"}</b></span><span>תשואה על ההון<b>${q?pct(q.roe):"בבדיקה"}</b></span></div>
+  ${q?"":'<p class="sx-none"><b>מחיר המכירה נבדק לבד.</b> אחרי השמירה המערכת מושכת עסקאות מרשות המיסים, בדרך כלל בתוך כשעה, ומשלימה את הרווח והתשואה.</p>'}
+  ${auto.length?`<p class="sx-none" style="margin-top:8px">המערכת מילאה: ${auto.map(z=>`${z[0]} ${z[1]} (${esc(z[2])})`).join(" · ")}</p>`:""}${no.length?`<p class="sx-none" style="margin-top:8px">חסר, ולא נכלל בחישוב: ${no.join(", ")}.</p>`:""}`;
+  const f=$("sx-qpf");f.innerHTML=f.closest("details").open?p20Simple(d):""}
+function sxQBox(after){const n=(id,l)=>`<label class="f">${l}<input id="${id}" type="number" inputmode="decimal" step="any"></label>`,s=document.createElement("section");s.className="sx-qp";s.id="sx-qp";
+  s.innerHTML=`<h2>תוכנית עסקית</h2><div id="sx-qpr" aria-live="polite"></div><details class="sx-f"><summary>שינוי הנתונים <small>לא חובה</small></summary><div class="b"><div class="grid2">${n("q-prent","שכירות לחודש (₪)")}${n("q-preno","שיפוץ (₪)")}${n("q-pbroker","תיווך לפני מע״מ (₪)")}${n("q-plawyer","עורך דין (₪)")}<label class="f">הדירה תהיה לרוכש<select id="q-ptax"><option value="extra">דירה נוספת</option><option value="single">דירה יחידה</option></select></label>${n("q-psale","מחיר מכירה צפוי (₪)")}${n("q-pmonths","מכירה בעוד כמה חודשים")}</div><p class="hint">בלי מחיר מכירה, המערכת קובעת אותו לפי רשות המיסים.</p></div></details><details class="sx-f" id="sx-qpd"><summary>התוכנית המלאה</summary><div class="b" id="sx-qpf"></div></details>`;
+  after.after(s);$("sx-qpd").addEventListener("toggle",sxQPlan);sxQPlan()}
+document.addEventListener("input",e=>{if(e.target.id&&e.target.id.startsWith("q-"))sxQPlan()});document.addEventListener("change",e=>{if(e.target.id&&e.target.id.startsWith("q-"))sxQPlan()});
+{const _qa=qApply,_xf=x18QFill,_xe=x18QExtra,_nm=x18Norm,_bi=x18BuyerIssues;qApply=function(){_qa();sxQPlan()};x18QFill=function(o){_xf(o);sxQPlan()};
+  x18QExtra=function(){const b=_xe();if(!$("sx-qp"))return b;const o=x18QRead(),d={...sxQD(),...sxQFields()},now=Date.now(),by=(profiles[me]&&profiles[me].name)||"",g=autoGen(d),f=sxQFields(),T={};for(const k of AUTOK)if(g[k]&&!["notes","summary"].includes(k))T[k]=g[k];
+    sxQFresh=true;return {...b,...T,...f,...(o.price?{autoPlan:{at:now,rent:!$("q-prent").dataset.touched&&!!f.rent}}:{}),...(o.address&&o.city?{compsReq:{at:now,by,auto:true}}:{})}};
+  x18Norm=function(x){return sxAutoSc(_nm(x))};
+  /* an unchecked automatic plan never publishes itself when it reaches the target price */
+  {const _pw=publishWatch;publishWatch=async function(d,auto){if(auto&&sxCheckPlan(d))return;return _pw(d,auto)}}
+  x18BuyerIssues=function(d){const a=_bi(d);return sxCheckPlan(d)?[{block:true,t:"התוכנית נבנתה אוטומטית. עוברים עליה ושומרים לפני שליחה ללקוח."},...a]:a}}
+
 /* new deal: paste + the six basics; the rest folded */
 {const _rq=renderQuick;renderQuick=function(){const box=$("quick-body"),was=box&&box.dataset.ready;_rq();if(!sxActive()||was||!$("q-text"))return;
   const g=$("q-address").closest(".grid2"),d=document.createElement("details");d.className="sx-f";d.style.marginTop="12px";d.innerHTML='<summary>פרטים נוספים <small>לא חובה</small></summary><div class="b"><div class="grid2"></div></div>';const t=d.querySelector(".grid2");
   for(const i of ["q-floor","q-kind","q-atype","q-link","q-lmsg","q-brkw","q-src"]){const e=$(i);if(e)t.append(e.closest("label")||e)}
-  const n=$("q-notes").closest("label");n.style.marginTop="";n.style.gridColumn="1/-1";t.append(n);g.after(d)}}
+  const n=$("q-notes").closest("label");n.style.marginTop="";n.style.gridColumn="1/-1";t.append(n);g.after(d);sxQBox(d)}}
 /* client form: the basics and a phone; everything else in one fold. Saving and its checks are unchanged */
 {const _if=invForm;invForm=function(x){_if(x);if(!sxActive())return;const f=$("iform"),top=f.querySelector(".x18-imain"),sv=$("i-save");if(!top||!sv)return;
   const ph=$("i-phone");if(ph)top.append(ph.closest("[data-only]")||ph.closest("label"));const h=f.querySelector("h2");if(h)h.textContent=x?"עריכת לקוח":"לקוח חדש";
