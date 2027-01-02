@@ -16,7 +16,7 @@ begin
   if jsonb_typeof(s->'ver')='object' then d := d || ((s->'ver') - array['ownerId','photos','docs','videos','id']); end if;
   d := d - array['agentName','agentPhone','agreeNote','ownerId','marketLink','approved','flowLog','soldPrice','buyerInv','coopName','coopPhone','coopFee',
                  'qText','qPhone','qFiles','compsReq','compsOff','groupName','reviewBy','reviewNote','visibility',
-                 'sxPlans','sxMainN','autoPlan','aiReview','drvDocs','drvSrc'];
+                 'sxPlans','sxMainN','autoPlan','aiReview','aiAppraisal','apprReq','drvDocs','drvSrc'];
   if jsonb_typeof(d->'hotRec')='object' then d := jsonb_set(d,'{hotRec}',(d->'hotRec') - 'by'); end if;
   return jsonb_build_object('deal', d || jsonb_build_object('id', s->>'dealId'), 'agent', coalesce(s->'agent','{}'::jsonb), 'at', s->'at');
 end $function$;
