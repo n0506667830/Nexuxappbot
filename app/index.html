@@ -1377,6 +1377,9 @@ body.sx:not(.shop){scroll-padding-bottom:170px}html:has(body.sx){scroll-padding-
 .sx-qp [hidden]{display:none!important}
 .sx-none.late{color:var(--bad)}.sx-note ul{margin:8px 0;padding-inline-start:20px}.sx-note li{margin:4px 0}#sxf-co[hidden]{display:none}
 /* SX-END */
+/* ===== DRV: documents from Google Drive ===== */
+.drv{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line)}.drv-l{list-style:none;margin:8px 0;padding:0;display:grid;gap:10px}.drv-f{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:8px;overflow-wrap:anywhere}.drv-f .row{gap:8px;flex-wrap:nowrap;width:100%}.drv-f select{flex:1;min-width:0;min-height:44px}.drv-f .btn{min-height:44px}.drv-f a{color:var(--ok);font-weight:700}
+/* DRV-END */
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap">
 
@@ -5373,6 +5376,32 @@ document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.c
   box.append(sxFold("opps","סינון, אזורים והדבקת מודעה",mv))}}
 sxBody();
 /* SX-END */
+/* ===== DRV: documents from Google Drive (nadav 2027-01-02) =====
+   Lists the deal's folder ("address, city"), and copies the chosen files into the deal. The six property documents go to their usual slots;
+   the rest (renovation rendering, quotes, other) are kept in drvDocs, for the team only */
+const DRV_K=[...DOCS,["render","הדמיה לשיפוץ"],["quote","הצעת מחיר"],["other","מסמך אחר"]],drvSlot=k=>DOCS.some(d=>d[0]===k);
+const DRV_E={off:"החיבור ל־Google Drive עוד לא הופעל.",no_address:"כדי למצוא את התיקייה צריך כתובת ועיר בעסקה.",auth:"רק מי שיכול לערוך את העסקה יכול למשוך מסמכים.",too_big:"הקובץ גדול מדי (עד 20MB).",type:"אפשר לצרף רק PDF ותמונות.",save:"השמירה נכשלה. מנסים שוב.",drive:"לא הצלחנו להגיע ל־Drive. מנסים שוב עוד רגע."};
+const drvGuess=n=>{n=String(n||"");return /נסח|טאבו|tabu/i.test(n)?"tabu":/תשריט/.test(n)?"condo":/שכירות/.test(n)?"lease":/ארנונה/.test(n)?"arnona":/גרמושקה|היתר/.test(n)?"permit":/מסוכן/.test(n)?"danger":/הדמי|render/i.test(n)?"render":/הצעת|הצעות|quote/i.test(n)?"quote":"other"};
+const drvOk=f=>/^(application\/(pdf|vnd\.google-apps\.(document|spreadsheet|presentation))|image\/(jpeg|png|webp|heic|heif))$/.test(f.mime||"");
+let drvSt={};
+async function drvCall(b){let a=null;try{a=await C.use("drive")}catch(e){}if(!a)return {ok:false,code:"off"};try{return await a.call(b)||{ok:false,code:"drive"}}catch(e){return {ok:false,code:"drive"}}}
+function drvDraw(x){const box=$("d-drv");if(!box)return;const s=drvSt.id===x.id?drvSt:{},L=x.drvDocs||[],kn=k=>(DRV_K.find(z=>z[0]===k)||[,"מסמך"])[1],src=x.drvSrc||{},has=f=>L.some(d=>src[d.id]===f.id)||DOCS.some(([k])=>x.docs&&x.docs[k]&&src[x.docs[k]]===f.id);
+  const files=(s.files||[]).map(f=>`<li class="drv-f"><b>${esc(f.name)}</b>${has(f)?'<span class="tag ok">✓ כבר בעסקה</span>':!drvOk(f)?'<span class="hint">רק PDF ותמונות</span>':`<div class="row"><select data-drvk="${esc(f.id)}" aria-label="סוג המסמך ${esc(f.name)}">${DRV_K.map(([k,n])=>`<option value="${k}"${k===drvGuess(f.name)?" selected":""}>${n}</option>`).join("")}</select><button type="button" class="btn" data-drvget="${esc(f.id)}"${s.busy?" disabled":""}>${s.busy===f.id?"מצרף…":"צירוף"}</button></div>`}</li>`).join("");
+  box.innerHTML=`${L.length?`<ul class="drv-l">${L.map(d=>`<li class="drv-f"><span>${kn(d.k)} · <a href="/_blob/${encodeURIComponent(d.id)}" target="_blank" rel="noopener">✓ ${esc(d.n)}</a></span><button type="button" class="btn ghost" data-drvrm="${esc(d.id)}" aria-label="הסרת ${esc(d.n)}">הסרה</button></li>`).join("")}</ul>`:""}<button type="button" class="btn ghost" data-drvls="1"${s.load?" disabled":""}>${s.load?"מחפש בתיקייה…":s.files?"רענון מ־Drive":"משיכת מסמכים מ־Google Drive"}</button>
+  <div role="status">${s.err?`<p class="hint">${s.err==="no_folder"?`אין עדיין תיקייה לעסקה. ב־Drive, בתוך "עסקאות", פותחים תיקייה בשם <b>${esc(s.folder||"")}</b> ושמים בה את המסמכים.`:s.err==="dup_folder"?`יש ב־Drive שתי תיקיות בשם <b>${esc(s.folder||"")}</b>. משאירים אחת ומנסים שוב.`:esc(DRV_E[s.err]||DRV_E.drive)}</p>`:""}${s.files?(files?`<p class="hint">מהתיקייה "${esc(s.folder)}". בודקים את סוג המסמך ולוחצים צירוף.</p><ul class="drv-l">${files}</ul>`:`<p class="hint">התיקייה "${esc(s.folder)}" ריקה.</p>`):""}</div>`}
+async function drvAct(b,x){const d=b.dataset;
+  if(d.drvls){drvSt={id:x.id,load:1};drvDraw(x);const r=await drvCall({op:"list",deal:x.id});if(drvSt.id!==x.id)return;drvSt={id:x.id,folder:r.folder||"",...(r.ok?{files:r.files||[]}:{err:r.code||"drive"})};drvDraw(x);return}
+  if(d.drvrm){if(!await askConfirmDrv("להסיר את המסמך מהעסקה? הקובץ ב־Drive נשאר."))return;await drvSave(x,{drvDocs:(x.drvDocs||[]).filter(z=>z.id!==d.drvrm)});return}
+  const f=(drvSt.files||[]).find(z=>z.id===d.drvget),k=($("d-drv").querySelector(`[data-drvk="${CSS.escape(d.drvget)}"]`)||{}).value||"other";if(!f)return;
+  if(drvSlot(k)&&(x.docs||{})[k]&&!await askConfirmDrv(`כבר יש בעסקה ${DRV_K.find(z=>z[0]===k)[1]}. להחליף אותו?`))return;
+  drvSt={...drvSt,busy:f.id,err:""};drvDraw(x);const r=await drvCall({op:"get",deal:x.id,id:f.id});drvSt={...drvSt,busy:"",err:r.ok?"":r.code||"drive"};if(!r.ok){drvDraw(x);return}
+  const now=deals.find(z=>z.id===x.id)||x,n=String(r.name||f.name).slice(0,80),src={...(now.drvSrc||{}),[r.id]:f.id};
+  if(drvSlot(k)){const nd={...(now.docs||{}),[k]:r.id,[k+"_name"]:n};delete nd[k+"_na"];await drvSave(x,{docs:nd,drvSrc:src})}else await drvSave(x,{drvDocs:[...(now.drvDocs||[]),{id:r.id,n,k,at:Date.now()}].slice(-40),drvSrc:src})}
+const askConfirmDrv=t=>appConfirm(t,"כן","ביטול");
+async function drvSave(x,p){try{await db.collection("deals").doc(x.id).update(p);Object.assign(x,p);toast("מסמכי העסקה עודכנו")}catch(e){console.error(e);toast("העדכון נכשל")}renderPDocs(x)}
+{const _rp=renderPDocs;renderPDocs=function(x){_rp(x);const p=$("d-pdocs"),det=p&&p.querySelector("details");if(!det||!canEdit(x)||!db)return;const b=document.createElement("div");b.id="d-drv";b.className="drv";det.querySelector("h3").before(b);if(drvSt.id===x.id)det.open=true;drvDraw(x);b.onclick=e=>{const t=e.target.closest("[data-drvls],[data-drvget],[data-drvrm]");if(t)drvAct(t,x)}};
+  const _pc=publicCopy;publicCopy=function(d){const c=_pc(d);delete c.drvDocs;delete c.drvSrc;return c}}
+/* DRV-END */
 /* start */
 buildForm();p20Form();fillForm({...BLANK,...P20_NEW});renderPreview();
 {const lab=$("f-comps").closest("label");lab.insertAdjacentHTML("afterend",`<div class="row" style="margin-top:6px;align-items:center"><label class="btn ghost" style="cursor:pointer">ייבוא קובץ מרשות המיסים (Excel / CSV)<input type="file" id="f-compsfile" accept=".xlsx,.xls,.csv" hidden></label><span class="hint" id="f-compsmsg" style="margin:0">באתר רשות המיסים: מחפשים את הרחוב או השכונה, מורידים את העסקאות לאקסל ומעלים כאן. המערכת לוקחת שנתיים אחורה ושטח דומה (עד 25% מהנכס).</span></div>`);
