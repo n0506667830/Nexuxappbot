@@ -24,3 +24,6 @@ In the client copy, its one write of its own is refreshing the automatic tax and
 
 ## Documents from Google Drive
 The deal page lists the deal's Drive folder (named "address, city") and copies chosen files into the deal: property documents into their slots, renderings and quotes into `drvDocs` (team only). The page (`DRV` block) calls the edge function `supabase/functions/drive-docs`, which checks that the caller may edit the deal, names the folder from the deal itself and talks to an Apps Script in the owner's account. Its key is generated inside the database vault and never leaves the server (`supabase/drive-key.sql`); the script holds only the key's SHA-256. Until the script's address is set the button says the connection is off.
+
+## Academy practice
+"עוד" → "תרגול" (`TRN` block, view `train`): guided simulations, three short drills and personal progress, for team members with a role. It is drawn in a shadow root so its styles stay apart from the app. The texts are course material and are not in this repo: after sign-in they load from the document `train/content`. Results are saved per user in `private/<me>/train`. `supabase/academy-training.sql` adds the access rule; run it and upload the texts when the feature is released. Free conversation with a simulated client is not included, because it needs a server-side model call.
