@@ -32,7 +32,7 @@ create or replace function public.drive_wanted() returns table(deal text, asset 
       ('arnona', 'מחזיק ארנונה'), ('permit', 'גרמושקה והיתר בנייה'), ('danger', 'אישור מבנה מסוכן'), ('other', 'מסמך אחר')) k(k, n))
   select distinct on (id, asset) id, asset, name, folder, null::text from f where asset ~ '^[0-9a-f]{32}$' and not coalesce(d->'drvSrc' ? asset, false)
   union all
-  select id, 'details:' || md5(t), 'פרטי העסקה ' || to_char(now() at time zone 'Asia/Jerusalem', 'YYYY-MM-DD'), folder, t from (select id, folder, public.drive_deal_text(d) t from x) z
+  select id, 'details:' || md5(t), 'פרטי העסקה ' || to_char(now() at time zone 'Asia/Jerusalem', 'YYYY-MM-DD'), folder, t from (select id, folder, 'מזהה עסקה: ' || id || E'\n' || public.drive_deal_text(d) t from x) z
     where not exists (select 1 from public.drive_files s where s.deal = z.id and s.asset like 'details:%' and s.asset <> 'details:' || md5(z.t) and s.state = 'ok' and s.at > now() - interval '1 day')
 $$;
 -- what still waits: new, stuck for 15 minutes, or failed (up to 6 tries, half an hour apart)
