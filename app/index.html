@@ -1377,6 +1377,10 @@ body.sx:not(.shop){scroll-padding-bottom:170px}html:has(body.sx){scroll-padding-
 .sx-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}.sx-row.on{border:2px solid #A9643A}
 .sx-qp [hidden]{display:none!important}
 .sx-none.late{color:var(--bad)}.sx-note ul{margin:8px 0;padding-inline-start:20px}.sx-note li{margin:4px 0}#sxf-co[hidden]{display:none}
+/* appraisal numbers and the non-standard price mark (nadav 2027-01-02) */
+#sx-appr .sx-nums b{white-space:nowrap}.tag.mid.cns.cns,.doc .tag.mid.cns.cns{color:#4E5853;border-color:#4E5853}
+@media(max-width:700px){#sx-appr .sx-nums{grid-template-columns:minmax(0,1fr);gap:6px}#sx-appr .sx-nums span{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}}
+#sx-fappr{max-width:760px}#sx-fappr .sx-act>*{flex:0 1 260px}
 /* SX-END */
 /* ===== DRV: documents from Google Drive ===== */
 .drv{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line)}.drv-l{list-style:none;margin:8px 0;padding:0;display:grid;gap:10px}.drv-f{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:8px;overflow-wrap:anywhere}.drv-f .row{gap:8px;flex-wrap:nowrap;width:100%}.drv-f select{flex:1;min-width:0;min-height:44px}.drv-f .btn{min-height:44px}.drv-f a{color:var(--ok);font-weight:700}
@@ -5227,7 +5231,10 @@ function sxDeal(id){const v=$("v-deal"),x=deals.find(d=>d.id===id)||watchDeals.f
   {const t=document.createElement("div"),ai=x.aiReview,N=ai&&Array.isArray(ai.notes)?ai.notes.filter(Boolean).slice(0,8):[];t.innerHTML=sxPBox(x,y)+(N.length?`<div class="sx-note" id="sx-ai"><b>הערות השמאי (AI)</b>${+ai.at?` <small>${new Date(+ai.at).toLocaleDateString("he-IL")}</small>`:""}<ul>${N.map(n=>`<li>${esc(String(n).slice(0,400))}</li>`).join("")}</ul><small>הערות בלבד. המספרים בתוכנית לא השתנו.</small></div>`:"");t.insertAdjacentHTML("beforeend",sxAppr(x));if(t.innerHTML)h.after(t)}const chk=sxFold("chk","מה חסר, בדיקות ושיפוץ",[$("d-top")]);if(stop.length)v.append(chk);
   v.append(sxFold("plan","תוכנית עסקית, תמונות ומסמכים",[doc]),sxFold("inv","לקוחות שמתאימים",[side[1]],`(${nm})`),sxFold("flow","שלב העסקה ומסמכי הנכס",[$("d-flow")],esc(fl)),...(stop.length?[]:[chk]),sxFold("score","ציון NEXSUS",[side[0]]),sxFold("fin","רווח NEXSUS בעסקה",[$("d-fin")]),sxFold("act","עוד פעולות ושליחה",[ap?$("d-quick"):null,act,side[2]]));
   old.forEach(n=>n&&n.remove())}
-{const _od=openDeal;openDeal=function(id,keep){if(!keep)sxLastOpen=id;if(!sxActive()){_od(id,keep);return}
+/* the full view gets the same button and report, under its row of buttons */
+function sxFullAppr(id){if(shop||clientTok||viewOnly||curDeal!==id||!$("d-ext"))return;const x=deals.find(d=>d.id===id)||watchDeals.find(d=>d.id===id),o=$("sx-fappr");if(o)o.remove();if(!x)return;
+  const h=sxAppr(x)||(x.address&&canEdit(x)?`<div class="sx-act"><button type="button" class="btn ghost" data-sxappr="${esc(x.id)}">דוח שמאי נקסוס</button></div>`:"");if(h)$("d-ext").insertAdjacentHTML("beforebegin",`<div id="sx-fappr">${h}</div>`)}
+{const _od=openDeal;openDeal=function(id,keep){if(!keep)sxLastOpen=id;if(!sxActive()){_od(id,keep);sxFullAppr(id);return}
   const ae=document.activeElement;if(keep&&ae&&$("v-deal").contains(ae)&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName))return;
   if(!keep||sxDId!==id)sxDOpen=new Set(sxQFresh?["plan"]:[]);sxQFresh=false;sxDId=id;const y=scrollY;_od(id,keep);if(curDeal===id){try{sxDeal(id)}catch(e){console.error(e)}if(keep)scrollTo(0,y)}}}
 
