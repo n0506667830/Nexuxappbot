@@ -5181,6 +5181,12 @@ function sxDealRow(x){const b=plan(x),kn=(KINDS.find(k=>k[0]===x.kind)||[,""])[1
   const L=(q?uq([...pub,...all]):S[sxF][1]).filter(x=>!q||[x.address,x.city,agentOf(x)].join(" ").includes(q)).sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0));
   $("deal-list").innerHTML=`<div class="sx-list">${L.map(sxDealRow).join("")||`<p class="sx-none">${q?"לא נמצאה עסקה כזו.":"אין כאן עסקאות."}</p>`}</div>`}}
 
+/* internal appraisal of the office's AI appraiser (aiAppraisal): a value range and the documents it asks the agent for. Team only, changes no number */
+function sxAppr(x){const a=x&&x.aiAppraisal;if(!a||typeof a!=="object")return"";const v=+a.value||0,p=+x.price||0,ls=(l,f)=>(Array.isArray(l)?l:[]).filter(Boolean).slice(0,10).map(f).join(""),
+  N=ls(a.notes,n=>`<li>${esc(String(n).slice(0,400))}</li>`),D=ls(a.docs,o=>`<li><b>${esc(String(o.k||"").slice(0,60))}</b>${o.why?`: ${esc(String(o.why).slice(0,160))}`:""}</li>`),df=v&&p?Math.round((1-p/v)*100):null;
+  return `<div class="sx-note" id="sx-appr"><b>דוח שמאי פנימי (AI)</b>${+a.at?` <small>${new Date(+a.at).toLocaleDateString("he-IL")}</small>`:""}`+
+    (v?`<div class="sx-nums"><span>שווי משוער<b>${ils(v)}</b></span><span>טווח<b>${ils(+a.low||0)} – ${ils(+a.high||0)}</b></span><span>ודאות<b>${{high:"גבוהה",mid:"בינונית",low:"נמוכה"}[a.conf]||"–"}</b></span></div><p>לפי ${+a.n||0} עסקאות${+a.sqm?`, ${+a.sqm} מ״ר`:""}${+a.pps?` × ${ils(+a.pps)} למ״ר`:""}.${df===null?"":df>0?` המחיר נמוך מהשווי ב-${df}%.`:df<0?` המחיר גבוה מהשווי ב-${-df}%.`:" המחיר בגובה השווי."}</p>`:`<p>אין עדיין שווי. חסרים נתונים.</p>`)+
+    (+a.newValue?`<p>שווי הדירה החדשה בפרויקט: <b>${ils(+a.newValue)}</b></p>`:"")+(D?`<b>השמאי מבקש מהסוכן:</b><ul>${D}</ul>`:"")+(N?`<b>הערות:</b><ul>${N}</ul>`:"")+`<small>הערכה פנימית לצוות, לא שומה של שמאי מקרקעין ולא ללקוח.</small></div>`}
 /* deal page: the numbers, the main buttons, and everything else folded by subject */
 function sxFold(k,t,nodes,sub){const d=document.createElement("details");d.className="sx-f";d.open=sxDOpen.has(k);d.innerHTML=`<summary>${t}${sub?` <small>${sub}</small>`:""}</summary><div class="b"></div>`;nodes.filter(Boolean).forEach(n=>d.lastChild.append(n));d.addEventListener("toggle",()=>{d.open?sxDOpen.add(k):sxDOpen.delete(k)});return d}
 function sxDeal(id){const v=$("v-deal"),x=deals.find(d=>d.id===id)||watchDeals.find(d=>d.id===id);if(!x||!$("d-act"))return;
@@ -5195,7 +5201,7 @@ function sxDeal(id){const v=$("v-deal"),x=deals.find(d=>d.id===id)||watchDeals.f
   if(ps)row.insertAdjacentHTML("beforeend",`<button type="button" class="btn" data-sxpdeal="${esc(x.id)}">תוכנית עסקית</button>`);
   pick(/^✓ בדקתי/);pick(/פרסום עכשיו/);pick(/^🔗/);pick(/^📲/);pick(/^עריכה$/);
   const keep=["d-ext","d-rev",...(ap?[]:["d-quick"])].map($);v.prepend(h);h.after(...keep.filter(Boolean));
-  {const t=document.createElement("div"),ai=x.aiReview,N=ai&&Array.isArray(ai.notes)?ai.notes.filter(Boolean).slice(0,8):[];t.innerHTML=sxPBox(x,y)+(N.length?`<div class="sx-note" id="sx-ai"><b>הערות השמאי (AI)</b>${+ai.at?` <small>${new Date(+ai.at).toLocaleDateString("he-IL")}</small>`:""}<ul>${N.map(n=>`<li>${esc(String(n).slice(0,400))}</li>`).join("")}</ul><small>הערות בלבד. המספרים בתוכנית לא השתנו.</small></div>`:"");if(t.innerHTML)h.after(t)}const chk=sxFold("chk","מה חסר, בדיקות ושיפוץ",[$("d-top")]);if(stop.length)v.append(chk);
+  {const t=document.createElement("div"),ai=x.aiReview,N=ai&&Array.isArray(ai.notes)?ai.notes.filter(Boolean).slice(0,8):[];t.innerHTML=sxPBox(x,y)+(N.length?`<div class="sx-note" id="sx-ai"><b>הערות השמאי (AI)</b>${+ai.at?` <small>${new Date(+ai.at).toLocaleDateString("he-IL")}</small>`:""}<ul>${N.map(n=>`<li>${esc(String(n).slice(0,400))}</li>`).join("")}</ul><small>הערות בלבד. המספרים בתוכנית לא השתנו.</small></div>`:"");t.insertAdjacentHTML("beforeend",sxAppr(x));if(t.innerHTML)h.after(t)}const chk=sxFold("chk","מה חסר, בדיקות ושיפוץ",[$("d-top")]);if(stop.length)v.append(chk);
   v.append(sxFold("plan","תוכנית עסקית, תמונות ומסמכים",[doc]),sxFold("inv","לקוחות שמתאימים",[side[1]],`(${nm})`),sxFold("flow","שלב העסקה ומסמכי הנכס",[$("d-flow")],esc(fl)),...(stop.length?[]:[chk]),sxFold("score","ציון NEXSUS",[side[0]]),sxFold("fin","רווח NEXSUS בעסקה",[$("d-fin")]),sxFold("act","עוד פעולות ושליחה",[ap?$("d-quick"):null,act,side[2]]));
   old.forEach(n=>n&&n.remove())}
 {const _od=openDeal;openDeal=function(id,keep){if(!keep)sxLastOpen=id;if(!sxActive()){_od(id,keep);return}
@@ -5249,7 +5255,7 @@ async function sxFGo(b){const f=sxFRead(),m=$("sxf-msg"),{x,dealId,invId,key,ed}
   b.disabled=true;try{const text=sxFText(String(x.assume||""),x,{...x,...f.data});
     if(ed){const r=await x18VerSave(key,dealId,{...f.data,...(text!==String(x.assume||"")?{assume:text}:{})},{why,forInv:(myVers[key]||{}).forInv||null});sxClose();toast(r==="pending"?"השינוי נשלח לאישור נדב. עד אז הנתונים הקודמים נשארים":"התוכנית של הלקוח עודכנה");sxPlanShow(dealId);return}
     const d=sxDealOf(dealId);sxClose();openDeal(dealId);x18VkSet(dealId,"");/* copy from the deal, never from another client's version */await x18ClientVer(d,invId);
-    const ref=db.collection("private/"+me+"/versions").doc(key),g=await ref.get(),v=g.data(),data={...v.data,...f.data,assume:text};for(const k of ["autoPlan","incomplete","autoSc","sxPlans","sxMainN","aiReview"])delete data[k];
+    const ref=db.collection("private/"+me+"/versions").doc(key),g=await ref.get(),v=g.data(),data={...v.data,...f.data,assume:text};for(const k of ["autoPlan","incomplete","autoSc","sxPlans","sxMainN","aiReview","aiAppraisal"])delete data[k];
     await ref.set(JSON.parse(JSON.stringify({...v,data,updatedAt:Date.now()})));sxPlanShow(dealId)}
   catch(e){console.error(e);b.disabled=false;if(m.isConnected)m.textContent="השמירה נכשלה.";else toast("יצירת התוכנית נכשלה")}}
 /* the automatic lines of "הנחות" (mortgage, equity, purchase tax, gains tax, completing loan) follow the client's numbers; lines that a person wrote stay as they are */
@@ -5352,7 +5358,7 @@ document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.c
   x18QExtra=function(){const b=_xe();if(!$("sx-qp"))return b;const o=x18QRead(),f=sxQFields(sxQP[0]),d={...sxQD(),...f},now=Date.now(),by=(profiles[me]&&profiles[me].name)||"",g=autoGen(d),T={},L=sxQP.map(sxQOf);for(const k of AUTOK)if(g[k]&&!["notes","summary"].includes(k))T[k]=g[k];
     sxQFresh=true;return {...b,...T,...f,...(o.price?{autoPlan:{at:now},sxMainN:L[0].n,...(L.length>1?{sxPlans:L.slice(1).map(p=>({...p,ok:false}))}:{})}:{}),...(o.address&&o.city?{compsReq:{at:now,by,auto:true}}:{})}};
   x18Norm=function(x){return sxAutoSc(_nm(x))};
-  {const _pc=publicCopy;publicCopy=function(d){const c=_pc(d);for(const k of ["sxPlans","sxMainN","autoPlan","aiReview"])delete c[k];return c}}
+  {const _pc=publicCopy;publicCopy=function(d){const c=_pc(d);for(const k of ["sxPlans","sxMainN","autoPlan","aiReview","aiAppraisal"])delete c[k];return c}}
   /* an unchecked automatic plan never publishes itself when it reaches the target price */
   {const _pw=publishWatch;publishWatch=async function(d,auto){if(auto&&sxCheckPlan(d))return;return _pw(d,auto)}}
   x18BuyerIssues=function(d){const a=_bi(d);return sxCheckPlan(d)?[{block:true,t:"התוכנית נבנתה אוטומטית. עוברים עליה ושומרים לפני שליחה ללקוח."},...a]:a}}
